@@ -1,0 +1,146 @@
+:root {
+  --ground: #d9e3e8;
+  --ink: #10243a;
+  --picked: #a3320b;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: Archivo, sans-serif;
+}
+
+main {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(24px, 5vw, 64px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 56px;
+}
+
+h1 {
+  margin: 0;
+  max-width: 11.5em;
+  font-size: clamp(44px, 8vw, 104px);
+  font-weight: 600;
+  font-stretch: 75%;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Every line shares the row below the years, so the row is always as tall as
+   the longest line and nothing moves when the year changes. */
+.years {
+  --columns: 13;
+  --line-row: 2;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+}
+
+.years label {
+  position: relative; /* Holds the hidden radio, so focusing it does not scroll the page. */
+  box-sizing: border-box;
+  margin-right: -1px; /* Overlap the next year so no seam shows in the line. */
+  min-height: 60px;
+  padding-top: 12px;
+  border-top: 6px solid var(--ink);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.years p {
+  grid-row: var(--line-row);
+  grid-column: 1 / -1;
+  max-width: 34em;
+  margin: 28px 0 0;
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.4;
+  text-wrap: pretty;
+  visibility: hidden;
+}
+
+.years label:has(input:checked) {
+  border-top-color: var(--picked);
+  color: var(--picked);
+  font-weight: 700;
+}
+
+.years label:has(input:checked) + p {
+  visibility: visible;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px 40px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+footer p {
+  margin: 0;
+  max-width: 42em;
+}
+
+nav {
+  display: flex;
+  gap: 28px;
+}
+
+a {
+  padding: 8px 0;
+  color: var(--ink);
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  color: var(--picked);
+}
+
+a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* An outline here would cross the next year's digits. */
+.years label:has(input:focus-visible) {
+  text-decoration: underline 3px;
+  text-underline-offset: 6px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .years {
+    --columns: 7;
+    --line-row: 3;
+  }
+}
+
+@media (max-width: 520px) {
+  .years {
+    --columns: 5;
+    --line-row: 4;
+  }
+}
