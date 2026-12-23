@@ -118,5 +118,15 @@ part "White eaves, beams and soffits" {
   }
   head = extrude(head_shape, 1.7 * k)
 
+  // boxed end of the garage eave, where it steps up to the kitchen eave under the same roof slope
+  sketch eave_step_shape on yz(308 * k) {
+    s0 = polygon(scaled([[-110, 78.6], [-110, 83.95], [-86, 96.25], [-86, 89.85], [-97.1, 84.16], [-97.1, 78.6]], by: k))
+  }
+  eave_step = extrude(eave_step_shape, 13.5 * k)
+  sketch frieze_step_shape on yz(308.05 * k) {
+    s0 = polygon(scaled([[-97.1, 83], [-97.1, 84.1], [-86, 89.8], [-86, 90.15], [-71.25, 90.15], [-71.25, 83]], by: k))
+  }
+  frieze_step = extrude(frieze_step_shape, 1.1 * k)
+
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

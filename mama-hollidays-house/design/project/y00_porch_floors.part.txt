@@ -1,5 +1,5 @@
 partdown 2
-part "Concrete porch and garage floors" {
+part "Concrete porch floors" {
   material "Concrete" (density: 0.0024 g/mm3)
   color "#b3b0aa"
   made by cast
@@ -21,14 +21,6 @@ part "Concrete porch and garage floors" {
     s0 = rect(112 * k, 114.1 * k, center: [358.9 * k, 331.65 * k])
   }
   corner_2 = extrude(corner_2_shape, 2.43 * k)
-  sketch garage_shape on xy(-28 * k) {
-    s0 = rect(297.8 * k, 294.8 * k, center: [154 * k, 55.5 * k])
-  }
-  garage = extrude(garage_shape, 7.8 * k)
-  sketch garage_apron_shape on xy(-29 * k) {
-    s0 = rect(59.4 * k, 247 * k, center: [-30.3 * k, 55.5 * k])
-  }
-  garage_apron = extrude(garage_apron_shape, 8.2 * k)
 
   // steps down from the storm door; a guess, because the floor is about 2 ft above the yard
   sketch step_1_shape on xy(-32 * k) {

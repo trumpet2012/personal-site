@@ -1,0 +1,9 @@
+partdown 2
+part "Concrete garage floor and ramp" {
+  material "Concrete" (density: 0.0024 g/mm3)
+  color "#b3b0aa"
+  made by cast
+  // inches, on the axes of the brick house. The ramp starts level with the garage floor and ends at the ground, which falls toward the back
+  shape = import("y00_garage_floor.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

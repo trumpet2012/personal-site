@@ -95,5 +95,23 @@ part "Brick walls of the 2000 house" {
   }
   step_3 = extrude(step_3_shape, 31 * k)
 
+  // brick steps from the middle of the back porch down to the yard. Trent remembers them; no photo shows them, so the sizes are guesses
+  sketch back_step_1_shape on xy(-52 * k) {
+    s0 = rect(72 * k, 11.48 * k, center: [692 * k, 537.76 * k])
+  }
+  back_step_1 = extrude(back_step_1_shape, 44.6 * k)
+  sketch back_step_2_shape on xy(-52 * k) {
+    s0 = rect(72 * k, 11.48 * k, center: [692 * k, 549.26 * k])
+  }
+  back_step_2 = extrude(back_step_2_shape, 37.2 * k)
+  sketch back_step_3_shape on xy(-52 * k) {
+    s0 = rect(72 * k, 11.48 * k, center: [692 * k, 560.76 * k])
+  }
+  back_step_3 = extrude(back_step_3_shape, 29.8 * k)
+  sketch back_step_4_shape on xy(-52 * k) {
+    s0 = rect(72 * k, 11.48 * k, center: [692 * k, 572.26 * k])
+  }
+  back_step_4 = extrude(back_step_4_shape, 22.4 * k)
+
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
