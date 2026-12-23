@@ -1,0 +1,76 @@
+partdown 2
+part "Dark bricks in the gables" {
+  material "Clay brick" (density: 0.0019 g/mm3)
+  color "#64372f"
+  made by "lay brick"
+  or made by cast
+  // every number below is an inch, measured from the photos of the brick house; x runs east from the garage, y to the back, z up from the floor
+  let k = 25.4
+
+  // scattered like those in the walls
+  sketch west_shape on yz(-0.07 * k) {
+    s0 = rect(7.6 * k, 2.25 * k, center: [107.8 * k, 95.54 * k])
+    s1 = rect(7.6 * k, 2.25 * k, center: [143.8 * k, 92.88 * k])
+    s2 = rect(7.6 * k, 2.25 * k, center: [11.8 * k, 106.21 * k])
+    s3 = rect(7.6 * k, 2.25 * k, center: [39.8 * k, 108.88 * k])
+    s4 = rect(7.6 * k, 2.25 * k, center: [63.8 * k, 103.55 * k])
+    s5 = rect(7.6 * k, 2.25 * k, center: [87.8 * k, 103.55 * k])
+    s6 = rect(7.6 * k, 2.25 * k, center: [75.8 * k, 90.21 * k])
+    s7 = rect(7.6 * k, 2.25 * k, center: [159.8 * k, 87.54 * k])
+    s8 = rect(7.6 * k, 2.25 * k, center: [143.8 * k, 103.55 * k])
+    s9 = rect(7.6 * k, 2.25 * k, center: [75.8 * k, 100.88 * k])
+    s10 = rect(7.6 * k, 2.25 * k, center: [-0.2 * k, 98.21 * k])
+    s11 = rect(7.6 * k, 2.25 * k, center: [31.8 * k, 92.88 * k])
+    s12 = rect(7.6 * k, 2.25 * k, center: [-12.2 * k, 100.88 * k])
+    s13 = rect(7.6 * k, 2.25 * k, center: [87.8 * k, 98.21 * k])
+    s14 = rect(7.6 * k, 2.25 * k, center: [147.8 * k, 106.21 * k])
+    s15 = rect(7.6 * k, 2.25 * k, center: [71.8 * k, 92.88 * k])
+    s16 = rect(7.6 * k, 2.25 * k, center: [78.8 * k, 129.55 * k])
+    s17 = rect(7.6 * k, 2.25 * k, center: [98.8 * k, 126.88 * k])
+    s18 = rect(7.6 * k, 2.25 * k, center: [70.8 * k, 113.54 * k])
+    s19 = rect(7.6 * k, 2.25 * k, center: [94.8 * k, 124.21 * k])
+    s20 = rect(7.6 * k, 2.25 * k, center: [86.8 * k, 118.88 * k])
+    s21 = rect(7.6 * k, 2.25 * k, center: [22.8 * k, 118.88 * k])
+    s22 = rect(7.6 * k, 2.25 * k, center: [98.8 * k, 132.21 * k])
+    s23 = rect(7.6 * k, 2.25 * k, center: [38.8 * k, 124.21 * k])
+  }
+  west = extrude(west_shape, 0.07 * k)
+  sketch east_shape on yz(1126 * k) {
+    s0 = rect(7.6 * k, 2.25 * k, center: [63.8 * k, 95.54 * k])
+    s1 = rect(7.6 * k, 2.25 * k, center: [235.8 * k, 103.54 * k])
+    s2 = rect(7.6 * k, 2.25 * k, center: [223.8 * k, 100.88 * k])
+    s3 = rect(7.6 * k, 2.25 * k, center: [291.8 * k, 108.88 * k])
+    s4 = rect(7.6 * k, 2.25 * k, center: [179.8 * k, 119.55 * k])
+    s5 = rect(7.6 * k, 2.25 * k, center: [87.8 * k, 106.21 * k])
+    s6 = rect(7.6 * k, 2.25 * k, center: [83.8 * k, 98.21 * k])
+    s7 = rect(7.6 * k, 2.25 * k, center: [123.8 * k, 114.21 * k])
+    s8 = rect(7.6 * k, 2.25 * k, center: [179.8 * k, 103.54 * k])
+    s9 = rect(7.6 * k, 2.25 * k, center: [99.8 * k, 114.21 * k])
+    s10 = rect(7.6 * k, 2.25 * k, center: [143.8 * k, 116.88 * k])
+    s11 = rect(7.6 * k, 2.25 * k, center: [159.8 * k, 100.88 * k])
+    s12 = rect(7.6 * k, 2.25 * k, center: [159.8 * k, 95.54 * k])
+    s13 = rect(7.6 * k, 2.25 * k, center: [159.8 * k, 116.88 * k])
+    s14 = rect(7.6 * k, 2.25 * k, center: [67.8 * k, 103.54 * k])
+    s15 = rect(7.6 * k, 2.25 * k, center: [303.8 * k, 116.88 * k])
+    s16 = rect(7.6 * k, 2.25 * k, center: [243.8 * k, 108.88 * k])
+    s17 = rect(7.6 * k, 2.25 * k, center: [263.8 * k, 106.21 * k])
+    s18 = rect(7.6 * k, 2.25 * k, center: [131.8 * k, 119.55 * k])
+    s19 = rect(7.6 * k, 2.25 * k, center: [123.8 * k, 108.88 * k])
+    s20 = rect(7.6 * k, 2.25 * k, center: [155.8 * k, 144.88 * k])
+    s21 = rect(7.6 * k, 2.25 * k, center: [127.8 * k, 131.54 * k])
+    s22 = rect(7.6 * k, 2.25 * k, center: [235.8 * k, 150.21 * k])
+    s23 = rect(7.6 * k, 2.25 * k, center: [239.8 * k, 126.21 * k])
+    s24 = rect(7.6 * k, 2.25 * k, center: [131.8 * k, 155.55 * k])
+    s25 = rect(7.6 * k, 2.25 * k, center: [211.8 * k, 139.55 * k])
+    s26 = rect(7.6 * k, 2.25 * k, center: [127.8 * k, 142.21 * k])
+    s27 = rect(7.6 * k, 2.25 * k, center: [215.8 * k, 163.55 * k])
+    s28 = rect(7.6 * k, 2.25 * k, center: [163.8 * k, 155.55 * k])
+    s29 = rect(7.6 * k, 2.25 * k, center: [227.8 * k, 128.88 * k])
+    s30 = rect(7.6 * k, 2.25 * k, center: [211.8 * k, 134.21 * k])
+    s31 = rect(7.6 * k, 2.25 * k, center: [211.8 * k, 160.88 * k])
+    s32 = rect(7.6 * k, 2.25 * k, center: [191.8 * k, 158.21 * k])
+  }
+  east = extrude(east_shape, 0.07 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,109 @@
+partdown 2
+part "Screen frames and door posts on the porch" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#e4e5e2"
+  made by saw then "nail" then coat
+  or made by cnc_router
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // the porch was open in the 1950s-60s photos, so this frame came later
+  sketch door_posts_shape on xy(44.55 * k) {
+    s0 = rect(3.6 * k, 3.5 * k, center: [209.2 * k, -70.25 * k])
+    s1 = rect(3.5 * k, 3.5 * k, center: [243.65 * k, -70.25 * k])
+  }
+  door_posts = extrude(door_posts_shape, 73.42 * k)
+
+  // why: the screens are tacked near the outer face with thin strips over them, so they read dark even from the side
+  sketch strips_shape on xy(44.55 * k) {
+    s0 = rect(2.4 * k, 0.5 * k, center: [34.6 * k, -71.4 * k])
+    s1 = rect(2.4 * k, 0.5 * k, center: [58.7 * k, -71.4 * k])
+    s2 = rect(2.4 * k, 0.5 * k, center: [82.7 * k, -71.4 * k])
+    s3 = rect(2.4 * k, 0.5 * k, center: [106.5 * k, -71.4 * k])
+    s4 = rect(2.4 * k, 0.5 * k, center: [131 * k, -71.4 * k])
+    s5 = rect(2.4 * k, 0.5 * k, center: [155 * k, -71.4 * k])
+    s6 = rect(2.4 * k, 0.5 * k, center: [297.8 * k, -71.4 * k])
+    s7 = rect(2.4 * k, 0.5 * k, center: [321.8 * k, -71.4 * k])
+    s8 = rect(2.4 * k, 0.5 * k, center: [345.9 * k, -71.4 * k])
+    s9 = rect(2.4 * k, 0.5 * k, center: [370.2 * k, -71.4 * k])
+    s10 = rect(2.4 * k, 0.5 * k, center: [394.5 * k, -71.4 * k])
+    s11 = rect(2.4 * k, 0.5 * k, center: [418.9 * k, -71.4 * k])
+    s12 = rect(0.5 * k, 2.2 * k, center: [0.6 * k, -21.3 * k])
+    s13 = rect(0.5 * k, 2.2 * k, center: [0.6 * k, -42.1 * k])
+    s14 = rect(0.5 * k, 2.8 * k, center: [455.4 * k, -2.6 * k])
+    s15 = rect(0.5 * k, 2.8 * k, center: [0.6 * k, -2.6 * k])
+  }
+  strips = extrude(strips_shape, 73.42 * k)
+  sketch studs_shape on xy(44.55 * k) {
+    s0 = rect(2.4 * k, 1.88 * k, center: [34.6 * k, -69.94 * k])
+    s1 = rect(2.4 * k, 1.88 * k, center: [58.7 * k, -69.94 * k])
+    s2 = rect(2.4 * k, 1.88 * k, center: [82.7 * k, -69.94 * k])
+    s3 = rect(2.4 * k, 1.88 * k, center: [106.5 * k, -69.94 * k])
+    s4 = rect(2.4 * k, 1.88 * k, center: [131 * k, -69.94 * k])
+    s5 = rect(2.4 * k, 1.88 * k, center: [155 * k, -69.94 * k])
+    s6 = rect(2.4 * k, 1.88 * k, center: [297.8 * k, -69.94 * k])
+    s7 = rect(2.4 * k, 1.88 * k, center: [321.8 * k, -69.94 * k])
+    s8 = rect(2.4 * k, 1.88 * k, center: [345.9 * k, -69.94 * k])
+    s9 = rect(2.4 * k, 1.88 * k, center: [370.2 * k, -69.94 * k])
+    s10 = rect(2.4 * k, 1.88 * k, center: [394.5 * k, -69.94 * k])
+    s11 = rect(2.4 * k, 1.88 * k, center: [418.9 * k, -69.94 * k])
+    s12 = rect(1.88 * k, 2.2 * k, center: [2.06 * k, -21.3 * k])
+    s13 = rect(1.88 * k, 2.2 * k, center: [2.06 * k, -42.1 * k])
+    s14 = rect(1.88 * k, 2.8 * k, center: [2.06 * k, -2.6 * k])
+    s15 = rect(1.88 * k, 2.8 * k, center: [453.94 * k, -2.6 * k])
+  }
+  studs = extrude(studs_shape, 73.42 * k)
+
+  // the east end has two uprights; above the rail they are set back behind the screen and bare
+  sketch east_strips_shape on xy(44.55 * k) {
+    s0 = rect(0.5 * k, 2 * k, center: [455.4 * k, -42.7 * k])
+    s1 = rect(0.5 * k, 2 * k, center: [455.4 * k, -22.4 * k])
+  }
+  east_strips = extrude(east_strips_shape, 29.05 * k)
+  sketch east_studs_shape on xy(44.55 * k) {
+    s0 = rect(1.88 * k, 2 * k, center: [453.94 * k, -42.7 * k])
+    s1 = rect(1.88 * k, 2 * k, center: [453.94 * k, -22.4 * k])
+  }
+  east_studs = extrude(east_studs_shape, 29.05 * k)
+  sketch east_posts_shape on xy(75.1 * k) {
+    s0 = rect(2.48 * k, 2.6 * k, center: [453.64 * k, -42.8 * k])
+    s1 = rect(2.48 * k, 2.6 * k, center: [453.64 * k, -22.5 * k])
+  }
+  east_posts = extrude(east_posts_shape, 42.87 * k)
+
+  // rail across the screens
+  sketch rail_shape on xy(73.4 * k) {
+    s0 = rect(166.5 * k, 0.65 * k, center: [94.45 * k, -71.47 * k])
+    s1 = rect(18.6 * k, 0.65 * k, center: [198.1 * k, -71.47 * k])
+    s2 = rect(18 * k, 0.65 * k, center: [254.4 * k, -71.47 * k])
+    s3 = rect(167.8 * k, 0.65 * k, center: [358.6 * k, -71.47 * k])
+    s4 = rect(0.65 * k, 62.5 * k, center: [0.53 * k, -32.45 * k])
+    s5 = rect(0.65 * k, 62.4 * k, center: [455.48 * k, -32.4 * k])
+  }
+  rail = extrude(rail_shape, 1.6 * k)
+  sketch rail_back_shape on xy(73.4 * k) {
+    s0 = rect(166.5 * k, 1.88 * k, center: [94.45 * k, -69.94 * k])
+    s1 = rect(18.6 * k, 1.88 * k, center: [198.1 * k, -69.94 * k])
+    s2 = rect(18 * k, 1.88 * k, center: [254.4 * k, -69.94 * k])
+    s3 = rect(167.8 * k, 1.88 * k, center: [358.6 * k, -69.94 * k])
+    s4 = rect(1.88 * k, 62.5 * k, center: [2.06 * k, -32.45 * k])
+    s5 = rect(1.88 * k, 62.4 * k, center: [453.94 * k, -32.4 * k])
+  }
+  rail_back = extrude(rail_back_shape, 1.6 * k)
+  sketch bottom_strip_shape on xy(44.55 * k) {
+    s0 = rect(166.5 * k, 0.5 * k, center: [94.45 * k, -71.4 * k])
+    s1 = rect(167.8 * k, 0.5 * k, center: [358.6 * k, -71.4 * k])
+    s2 = rect(0.5 * k, 62.5 * k, center: [0.6 * k, -32.45 * k])
+    s3 = rect(0.5 * k, 62.4 * k, center: [455.4 * k, -32.4 * k])
+  }
+  bottom_strip = extrude(bottom_strip_shape, 2.05 * k)
+  sketch bottom_rail_shape on xy(44.55 * k) {
+    s0 = rect(166.5 * k, 1.88 * k, center: [94.45 * k, -69.94 * k])
+    s1 = rect(167.8 * k, 1.88 * k, center: [358.6 * k, -69.94 * k])
+    s2 = rect(1.88 * k, 62.5 * k, center: [2.06 * k, -32.45 * k])
+    s3 = rect(1.88 * k, 62.4 * k, center: [453.94 * k, -32.4 * k])
+  }
+  bottom_rail = extrude(bottom_rail_shape, 2.05 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 2
+part "Old grey posts by the back steps" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#6e6c66"
+  made by saw
+  or made by carve
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  sketch posts_shape on xy(5 * k) {
+    s0 = rect(5.5 * k, 6 * k, center: [178.75 * k, 432.4 * k])
+  }
+  posts = extrude(posts_shape, 39.8 * k)
+  sketch post_top_shape on xy(40.3 * k) {
+    s0 = rect(4.8 * k, 3.4 * k, center: [185.4 * k, 428.9 * k])
+  }
+  post_top = extrude(post_top_shape, 6.7 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

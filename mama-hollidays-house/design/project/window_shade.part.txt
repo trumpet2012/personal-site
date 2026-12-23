@@ -1,0 +1,15 @@
+partdown 2
+part "Window with pale blinds" {
+  material "Window glass" (density: 0.0025 g/mm3)
+  color "#a09c8e"
+  made by "float"
+  param width: length = 889 in 508..1524 "Width over the casing"
+  param height: length = 1625.6 in 762..2286 "Height over the casing"
+  let k = 29.21
+
+  // the blinds show pale through the glass in the two east windows of the main house
+  sketch pane_plan on xy(-2 * k) { pane = rect(width - 10 * k, height - 11 * k, center: [0, height / 2]) }
+  pane = extrude(pane_plan, 0.5 * k)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

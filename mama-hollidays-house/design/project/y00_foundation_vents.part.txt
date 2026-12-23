@@ -1,0 +1,25 @@
+partdown 2
+part "Black foundation vents" {
+  material "Cast iron" (density: 0.0072 g/mm3)
+  color "#1f2022"
+  bought
+  // every number below is an inch, measured from the photos of the brick house; x runs east from the garage, y to the back, z up from the floor
+  let k = 25.4
+  sketch front_east_shape on xz(-2 * k) {
+    s0 = rect(15.6 * k, 7.6 * k, center: [872 * k, -17 * k])
+    s1 = rect(15.6 * k, 7.6 * k, center: [1058 * k, -17 * k])
+  }
+  front_east = extrude(front_east_shape, 1.5 * k)
+  sketch front_kitchen_shape on xz(68 * k) {
+    s0 = rect(15.6 * k, 7.6 * k, center: [360 * k, -17 * k])
+    s1 = rect(15.6 * k, 7.6 * k, center: [497 * k, -17 * k])
+  }
+  front_kitchen = extrude(front_kitchen_shape, 1.5 * k)
+  sketch back_shape on xz(-387.5 * k) {
+    s0 = rect(15.6 * k, 7.6 * k, center: [954 * k, -17 * k])
+    s1 = rect(15.6 * k, 7.6 * k, center: [1066 * k, -17 * k])
+  }
+  back = extrude(back_shape, 1.5 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

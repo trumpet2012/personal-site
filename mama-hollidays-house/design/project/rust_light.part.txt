@@ -1,0 +1,9 @@
+partdown 2
+part "Faint rust on the tin roofs" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#a6938b"
+  bought
+  // a thin film on the sheets, placed where the 1998 photos show the rust; the shed roof is a guess
+  shape = import("rust_light.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

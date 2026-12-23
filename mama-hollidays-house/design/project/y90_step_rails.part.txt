@@ -1,0 +1,38 @@
+partdown 2
+part "Dark green handrails, about 1990" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#3f5a4c"
+  made by saw then "nail" then coat
+  or made by cnc_router
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  // the same rails before the blue paint
+
+  // two sloping rails on each side, from the porch posts down to a post by the bottom step; the west pair is mostly behind bushes in 1998, so it is drawn to match the east pair
+  sketch top_rail_west_shape on yz(183.7 * k) {
+    s0 = polygon(scaled([[-72.05, 75.4], [-116.6, 48.6], [-116.6, 47.1], [-72.05, 73.9]], by: k))
+  }
+  top_rail_west = extrude(top_rail_west_shape, 3.8 * k)
+  sketch low_rail_west_shape on yz(184.95 * k) {
+    s0 = polygon(scaled([[-72.05, 60.5], [-113.4, 34], [-113.4, 30.8], [-72.05, 57.3]], by: k))
+  }
+  low_rail_west = extrude(low_rail_west_shape, 1.3 * k)
+  sketch post_west_shape on xy(13 * k) {
+    s0 = rect(3.4 * k, 3.4 * k, center: [185.6 * k, -114.5 * k])
+  }
+  post_west = extrude(post_west_shape, 33.2 * k)
+  sketch top_rail_east_shape on yz(262.3 * k) {
+    s0 = polygon(scaled([[-72.05, 75.4], [-116.6, 48.6], [-116.6, 47.1], [-72.05, 73.9]], by: k))
+  }
+  top_rail_east = extrude(top_rail_east_shape, 3.8 * k)
+  sketch low_rail_east_shape on yz(263.55 * k) {
+    s0 = polygon(scaled([[-72.05, 60.5], [-113.4, 34], [-113.4, 30.8], [-72.05, 57.3]], by: k))
+  }
+  low_rail_east = extrude(low_rail_east_shape, 1.3 * k)
+  sketch post_east_shape on xy(13 * k) {
+    s0 = rect(3.4 * k, 3.4 * k, center: [264.2 * k, -114.5 * k])
+  }
+  post_east = extrude(post_east_shape, 33.2 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

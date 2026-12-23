@@ -1,0 +1,9 @@
+partdown 2
+part "Trees and scrub behind the pasture" {
+  material "Leaves" (density: 0.0003 g/mm3)
+  color "#4a5a38"
+  bought
+  // where the rough ground lies comes from the aerial; each bush is an estimate
+  shape = import("treeline.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,9 @@
+partdown 2
+part "Low shrubs round the 2000 house" {
+  material "Leaves" (density: 0.0003 g/mm3)
+  color "#4d6a3a"
+  bought
+  // places from the photos of the porch side; each leaf cluster is chance
+  shape = import("y00_shrubs.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

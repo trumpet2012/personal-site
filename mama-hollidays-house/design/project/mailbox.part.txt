@@ -1,0 +1,25 @@
+partdown 2
+part "White mailbox" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#dcdcd6"
+  made by stamp then bend
+  or made by form
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // large country box, door toward the road; the lettering on it is left out
+  sketch box_shape on xz(920.2 * k) {
+    s0 = rect(9 * k, 5.4 * k, center: [-817 * k, 28.54 * k]) + circle(r: 4.5 * k, center: [-817 * k, 31.24 * k])
+  }
+  box = extrude(box_shape, 21.6 * k)
+  sketch door_lip_shape on xy(25.89 * k) {
+    s0 = rect(9.2 * k, 0.55 * k, center: [-817 * k, -942.12 * k])
+  }
+  door_lip = extrude(door_lip_shape, 1.65 * k)
+  sketch door_catch_shape on xy(35.14 * k) {
+    s0 = rect(1.8 * k, 0.9 * k, center: [-817 * k, -942.05 * k])
+  }
+  door_catch = extrude(door_catch_shape, 1.8 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,29 @@
+partdown 2
+part "Metal awning over the back door, 1976" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#d9dcd6"
+  made by form then "bolt"
+  or made by bend
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // nearly flat metal roof with a deep edge band; its corners come from two photos that agree within about 8 in
+  sketch deck_shape on xz(-435 * k) {
+    s0 = polygon(scaled([[-61, 107.1], [177, 113.55], [177, 112.35], [-61, 105.9]], by: k))
+  }
+  deck = extrude(deck_shape, 193 * k)
+  sketch edge_north_shape on xz(-436 * k) {
+    s0 = polygon(scaled([[-62, 108.3], [177, 114.75], [177, 107.35], [-62, 100.9]], by: k))
+  }
+  edge_north = extrude(edge_north_shape, 1 * k)
+  sketch edge_south_shape on xz(-242 * k) {
+    s0 = polygon(scaled([[-62, 108.3], [177, 114.75], [177, 107.35], [-62, 100.9]], by: k))
+  }
+  edge_south = extrude(edge_south_shape, 1 * k)
+  sketch edge_west_shape on xy(100.9 * k) {
+    s0 = rect(1.02 * k, 193 * k, center: [-61.51 * k, 338.5 * k])
+  }
+  edge_west = extrude(edge_west_shape, 7.4 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

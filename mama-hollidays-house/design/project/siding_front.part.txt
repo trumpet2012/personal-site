@@ -1,0 +1,52 @@
+partdown 2
+part "Front wall behind the porch" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#a9b0a8"
+  made by saw then "nail" then coat
+  or made by cnc_router
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // seen through the screens in two photos: grey boards, a window each side and a wide door opening; the west window and the door are partly hidden there
+  sketch clapboards_shape on yz(4.1 * k) {
+    s0 = polygon(scaled([[-0.95, 44], [-0.3, 48.4], [-0.95, 48.4], [-0.3, 52.8], [-0.95, 52.8], [-0.3, 57.2], [-0.95, 57.2], [-0.3, 61.6], [-0.95, 61.6], [-0.3, 66], [-0.95, 66], [-0.3, 70.4], [-0.95, 70.4], [-0.3, 74.8], [-0.95, 74.8], [-0.3, 79.2], [-0.95, 79.2], [-0.3, 83.6], [-0.95, 83.6], [-0.3, 88], [-0.95, 88], [-0.3, 92.4], [-0.95, 92.4], [-0.3, 96.8], [-0.95, 96.8], [-0.3, 101.2], [-0.95, 101.2], [-0.3, 105.6], [-0.95, 105.6], [-0.3, 110], [-0.95, 110], [-0.3, 114.4], [-0.95, 114.4], [-0.3, 118.8], [-0.95, 118.8], [-0.3, 123.2], [-0.95, 123.2], [-0.3, 127.6], [-0.95, 127.6], [-0.3, 132], [-0.95, 132], [-0.3, 136.4], [-0.95, 136.4], [-0.3, 140.8], [-0.95, 140.8], [-0.3, 145.2], [-0.95, 145.2], [-0.3, 149.6], [-0.95, 149.6], [-0.3, 154], [-0.95, 154], [-0.3, 158.4], [-0.95, 158.4], [-0.3, 160], [4, 160], [4, 44]], by: k))
+  }
+  clapboards = extrude(clapboards_shape, 447.8 * k)
+  sketch laps_shape on xz {
+    s0 = rect(448 * k, 0.75 * k, center: [228 * k, 48.02 * k])
+    s1 = rect(448 * k, 0.75 * k, center: [228 * k, 52.42 * k])
+    s2 = rect(448 * k, 0.75 * k, center: [228 * k, 56.83 * k])
+    s3 = rect(448 * k, 0.75 * k, center: [228 * k, 61.23 * k])
+    s4 = rect(448 * k, 0.75 * k, center: [228 * k, 65.62 * k])
+    s5 = rect(448 * k, 0.75 * k, center: [228 * k, 70.03 * k])
+    s6 = rect(448 * k, 0.75 * k, center: [228 * k, 74.43 * k])
+    s7 = rect(448 * k, 0.75 * k, center: [228 * k, 78.83 * k])
+    s8 = rect(448 * k, 0.75 * k, center: [228 * k, 83.22 * k])
+    s9 = rect(448 * k, 0.75 * k, center: [228 * k, 87.62 * k])
+    s10 = rect(448 * k, 0.75 * k, center: [228 * k, 92.03 * k])
+    s11 = rect(448 * k, 0.75 * k, center: [228 * k, 96.43 * k])
+    s12 = rect(448 * k, 0.75 * k, center: [228 * k, 100.83 * k])
+    s13 = rect(448 * k, 0.75 * k, center: [228 * k, 105.23 * k])
+    s14 = rect(448 * k, 0.75 * k, center: [228 * k, 109.62 * k])
+    s15 = rect(448 * k, 0.75 * k, center: [228 * k, 114.03 * k])
+    s16 = rect(448 * k, 0.75 * k, center: [228 * k, 118.43 * k])
+    s17 = rect(448 * k, 0.75 * k, center: [228 * k, 122.83 * k])
+    s18 = rect(448 * k, 0.75 * k, center: [228 * k, 127.23 * k])
+    s19 = rect(448 * k, 0.75 * k, center: [228 * k, 131.62 * k])
+    s20 = rect(448 * k, 0.75 * k, center: [228 * k, 136.03 * k])
+    s21 = rect(448 * k, 0.75 * k, center: [228 * k, 140.43 * k])
+    s22 = rect(448 * k, 0.75 * k, center: [228 * k, 144.82 * k])
+    s23 = rect(448 * k, 0.75 * k, center: [228 * k, 149.23 * k])
+    s24 = rect(448 * k, 0.75 * k, center: [228 * k, 153.62 * k])
+  }
+  laps = cut(laps_shape)
+  color laps.walls "#7b827b"
+  sketch openings_shape on xz {
+    s0 = rect(57 * k, 81 * k, center: [228.5 * k, 83.5 * k])
+    s1 = rect(31 * k, 54 * k, center: [87.5 * k, 95 * k])
+    s2 = rect(31 * k, 55 * k, center: [357.5 * k, 94.5 * k])
+  }
+  openings = cut(openings_shape)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,17 @@
+partdown 2
+part "Black plastic over the back windows" {
+  material "Polyethylene sheet" (density: 0.00095 g/mm3)
+  color "#26292d"
+  made by cut
+  or made by "tape"
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  sketch plastic_shape on xz(-509.9 * k) {
+    s0 = polygon(scaled([[371.5, 62], [409.5, 62], [409, 90], [413.5, 100], [413, 118], [371.5, 118]], by: k))
+    s1 = polygon(scaled([[327.5, 62.5], [327.5, 121.5], [292, 121.5], [281, 110], [281, 99], [264, 90], [262.6, 58], [290, 58], [291, 62]], by: k))
+    s2 = polygon(scaled([[222.6, 74.4], [252.9, 74.4], [253.8, 113.4], [228, 114.4], [226, 96]], by: k))
+  }
+  plastic = extrude(plastic_shape, 0.7 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 2
+part "White bucket under the porch end" {
+  material "Polyethylene" (density: 0.00095 g/mm3)
+  color "#dfe3e2"
+  made by mold
+  or made by form
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  sketch pail_shape on xz(27.2 * k) {
+    s0 = polygon(scaled([[-9.5, 16.66], [-6.37, 16.66], [-5.36, 24.46], [-4.9, 24.46], [-4.9, 26.66], [-5.59, 26.66], [-5.82, 24.66], [-9.5, 24.66]], by: k))
+  }
+  pail = revolve(pail_shape, axis: y, at: -9.5 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

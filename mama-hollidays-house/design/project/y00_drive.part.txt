@@ -1,0 +1,9 @@
+partdown 2
+part "Sandy drive in front of the 2000 house" {
+  material "Soil" (density: 0.0015 g/mm3)
+  color "#cdb8a0"
+  bought
+  // edges traced on the ground from five photos; the small bare patches are only like those in the photos
+  shape = import("y00_drive.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

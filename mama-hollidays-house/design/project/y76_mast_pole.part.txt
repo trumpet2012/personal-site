@@ -1,0 +1,17 @@
+partdown 2
+part "Antenna pole, 1970s to 1990s" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#8a8378"
+  made by saw
+  or made by carve
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // square wood pole beside the west wall, placed from three photos
+  sketch pole_shape on xy(5.22 * k) {
+    s0 = rect(5.4 * k, 5.4 * k, center: [-24 * k, 213 * k])
+  }
+  pole = extrude(pole_shape, 177.78 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

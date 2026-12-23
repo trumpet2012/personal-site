@@ -1,0 +1,40 @@
+partdown 2
+part "Porch floor, posts and screen frames" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#e4e5e2"
+  made by saw then "nail" then coat
+  or made by cnc_router
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // floor and the wide white sill round it
+  sketch floor_shape on xy(41 * k) {
+    s0 = rect(455 * k, 69.8 * k, center: [228 * k, -36.1 * k])
+  }
+  floor = extrude(floor_shape, 3 * k)
+  sketch sill_shape on xy(36 * k) {
+    s0 = rect(456 * k, 2 * k, center: [228 * k, -71 * k])
+    s1 = rect(2 * k, 69.8 * k, center: [1 * k, -36.1 * k])
+    s2 = rect(2 * k, 69.8 * k, center: [455 * k, -36.1 * k])
+  }
+  sill = extrude(sill_shape, 7 * k)
+  sketch sill_cap_shape on xy(43 * k) {
+    s0 = rect(458 * k, 5 * k, center: [228 * k, -70.5 * k])
+    s1 = rect(4 * k, 67.8 * k, center: [1 * k, -35.1 * k])
+    s2 = rect(4 * k, 67.8 * k, center: [455 * k, -35.1 * k])
+  }
+  sill_cap = extrude(sill_cap_shape, 1.5 * k)
+
+  // wide boxed posts at the corners and either side of the door bay
+  sketch posts_shape on xy(44 * k) {
+    s0 = rect(11.2 * k, 4 * k, center: [5.6 * k, -70 * k])
+    s1 = rect(3.4 * k, 8.3 * k, center: [1.7 * k, -67.85 * k])
+    s2 = rect(13.5 * k, 4 * k, center: [449.25 * k, -70 * k])
+    s3 = rect(3.4 * k, 8.4 * k, center: [454.3 * k, -67.8 * k])
+    s4 = rect(11.1 * k, 4 * k, center: [183.25 * k, -70 * k])
+    s5 = rect(11.3 * k, 4 * k, center: [269.05 * k, -70 * k])
+  }
+  posts = extrude(posts_shape, 73.97 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

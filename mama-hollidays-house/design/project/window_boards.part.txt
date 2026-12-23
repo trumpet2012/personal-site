@@ -1,0 +1,17 @@
+partdown 2
+part "White boards patched over the back windows" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#e2e6e4"
+  made by saw
+  or made by cnc_router
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  sketch boards_shape on xz(-510.7 * k) {
+    s0 = rect(37 * k, 11 * k, center: [390.1 * k, 119.1 * k])
+    s1 = rect(17.2 * k, 10.6 * k, center: [244.8 * k, 108.9 * k])
+    s2 = rect(5 * k, 47.4 * k, center: [325.1 * k, 97.7 * k])
+  }
+  boards = extrude(boards_shape, 0.7 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

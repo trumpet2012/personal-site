@@ -1,0 +1,39 @@
+partdown 2
+part "Wire fence posts" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#7a6a58"
+  made by saw
+  or made by carve
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // one line along the top of the ditch bank, one round the cattle lot; spacing from the 1970s view
+  line_1_post_1 = tube(along: [[-1772 * k, -768 * k, -0.16 * k], [-1773.2 * k, -769.2 * k, 49.84 * k]], d: 4 * k, bend: 0)
+  line_1_post_2 = tube(along: [[-1927.27 * k, -768 * k, -0.16 * k], [-1927.27 * k, -767.4 * k, 50.84 * k]], d: 4 * k, bend: 0)
+  line_1_post_3 = tube(along: [[-2082.55 * k, -768 * k, -0.16 * k], [-2081.35 * k, -768.6 * k, 51.84 * k]], d: 4 * k, bend: 0)
+  line_1_post_4 = tube(along: [[-2237.82 * k, -768 * k, -0.16 * k], [-2238.42 * k, -766.8 * k, 52.84 * k]], d: 4 * k, bend: 0)
+  line_1_post_5 = tube(along: [[-2393.09 * k, -768 * k, -0.16 * k], [-2392.49 * k, -768 * k, 53.84 * k]], d: 4 * k, bend: 0)
+  line_1_post_6 = tube(along: [[-2548.36 * k, -768 * k, -0.16 * k], [-2549.56 * k, -769.2 * k, 54.84 * k]], d: 4 * k, bend: 0)
+  line_1_post_7 = tube(along: [[-2703.64 * k, -768 * k, -0.16 * k], [-2703.64 * k, -767.4 * k, 55.84 * k]], d: 4 * k, bend: 0)
+  line_1_post_8 = tube(along: [[-2858.91 * k, -768 * k, -0.16 * k], [-2857.71 * k, -768.6 * k, 49.84 * k]], d: 4 * k, bend: 0)
+  line_1_post_9 = tube(along: [[-3014.18 * k, -768 * k, -0.16 * k], [-3014.78 * k, -766.8 * k, 50.84 * k]], d: 4 * k, bend: 0)
+  line_1_post_10 = tube(along: [[-3169.45 * k, -768 * k, -0.16 * k], [-3168.85 * k, -768 * k, 51.84 * k]], d: 4 * k, bend: 0)
+  line_1_post_11 = tube(along: [[-3324.73 * k, -768 * k, -0.16 * k], [-3325.93 * k, -769.2 * k, 52.84 * k]], d: 4 * k, bend: 0)
+  line_1_post_12 = tube(along: [[-3480 * k, -768 * k, -0.16 * k], [-3480 * k, -767.4 * k, 53.84 * k]], d: 4 * k, bend: 0)
+  line_2_post_1 = tube(along: [[-1214 * k, 410 * k, -6.24 * k], [-1215.2 * k, 408.8 * k, 43.76 * k]], d: 4 * k, bend: 0)
+  line_2_post_2 = tube(along: [[-1326 * k, 426 * k, -6.31 * k], [-1326 * k, 426.6 * k, 44.69 * k]], d: 4 * k, bend: 0)
+  line_2_post_3 = tube(along: [[-1438 * k, 442 * k, -6.32 * k], [-1436.8 * k, 441.4 * k, 45.68 * k]], d: 4 * k, bend: 0)
+  line_2_post_4 = tube(along: [[-1550 * k, 458 * k, -6.31 * k], [-1550.6 * k, 459.2 * k, 46.69 * k]], d: 4 * k, bend: 0)
+  line_2_post_5 = tube(along: [[-1662.5 * k, 468.25 * k, -6.39 * k], [-1661.9 * k, 468.25 * k, 47.61 * k]], d: 4 * k, bend: 0)
+  line_2_post_6 = tube(along: [[-1775 * k, 478.5 * k, -6.44 * k], [-1776.2 * k, 477.3 * k, 48.56 * k]], d: 4 * k, bend: 0)
+  line_2_post_7 = tube(along: [[-1887.5 * k, 488.75 * k, -6.39 * k], [-1887.5 * k, 489.35 * k, 49.61 * k]], d: 4 * k, bend: 0)
+  line_2_post_8 = tube(along: [[-2000 * k, 499 * k, -6.24 * k], [-1998.8 * k, 498.4 * k, 43.76 * k]], d: 4 * k, bend: 0)
+  line_2_post_9 = tube(along: [[-2115.33 * k, 505.33 * k, -6.07 * k], [-2115.93 * k, 506.53 * k, 44.93 * k]], d: 4 * k, bend: 0)
+  line_2_post_10 = tube(along: [[-2230.67 * k, 511.67 * k, -5.91 * k], [-2230.07 * k, 511.67 * k, 46.09 * k]], d: 4 * k, bend: 0)
+  line_2_post_11 = tube(along: [[-2346 * k, 518 * k, -5.79 * k], [-2347.2 * k, 516.8 * k, 47.21 * k]], d: 4 * k, bend: 0)
+  line_2_post_12 = tube(along: [[-2352.67 * k, 395.33 * k, -6.46 * k], [-2352.67 * k, 395.93 * k, 47.54 * k]], d: 4 * k, bend: 0)
+  line_2_post_13 = tube(along: [[-2359.33 * k, 272.67 * k, -7 * k], [-2358.13 * k, 272.07 * k, 48 * k]], d: 4 * k, bend: 0)
+  line_2_post_14 = tube(along: [[-2366 * k, 150 * k, -7.23 * k], [-2366.6 * k, 151.2 * k, 48.77 * k]], d: 4 * k, bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

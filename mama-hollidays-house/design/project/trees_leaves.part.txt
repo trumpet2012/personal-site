@@ -1,0 +1,9 @@
+partdown 2
+part "Trees behind and beside the house" {
+  material "Leaves" (density: 0.0003 g/mm3)
+  color "#4b6135"
+  bought
+  // rough: two big trees are placed from the shots, the rest from the aerial
+  shape = import("trees_leaves.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

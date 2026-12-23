@@ -1,0 +1,9 @@
+partdown 2
+part "Darker drive dirt" {
+  material "Soil" (density: 0.0015 g/mm3)
+  color "#ae9a86"
+  bought
+  // damp and trodden bands in the drive, their exact outlines are estimates
+  shape = import("dirt_dark.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

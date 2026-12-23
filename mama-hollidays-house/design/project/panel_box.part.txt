@@ -1,0 +1,18 @@
+partdown 2
+part "Electrical panel on the front wall" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#6d736d"
+  made by bend
+  or made by weld
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // grey box with a pipe down to the floor, seen through the screens
+  sketch box_shape on xy(81 * k) {
+    s0 = rect(12 * k, 4.05 * k, center: [410.5 * k, -3.17 * k])
+  }
+  box = extrude(box_shape, 19 * k)
+  pipe = tube(along: [[410.3 * k, -2.6 * k, 81.2 * k], [410.3 * k, -2.6 * k, 44.4 * k]], d: 2.4 * k, bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

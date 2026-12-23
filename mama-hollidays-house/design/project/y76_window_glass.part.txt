@@ -1,0 +1,19 @@
+partdown 2
+part "Back gable window glass, 1976" {
+  material "Window glass" (density: 0.0025 g/mm3)
+  color "#8f948c"
+  made by "float"
+  or made by cut
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // pale curtains show behind the glass
+  sketch panes_shape on xz(-509.3 * k) {
+    s0 = rect(23.3 * k, 49 * k, center: [395 * k, 95 * k])
+    s1 = rect(23.3 * k, 49 * k, center: [306 * k, 95 * k])
+    s2 = rect(23.3 * k, 49 * k, center: [244.8 * k, 95 * k])
+  }
+  panes = extrude(panes_shape, 0.28 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

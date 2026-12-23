@@ -1,0 +1,16 @@
+partdown 2
+part "Curtained glass by the back door" {
+  material "Window glass" (density: 0.0025 g/mm3)
+  color "#6d6f6b"
+  made by "float"
+  or made by cut
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  sketch panes_shape on yz(190.2 * k) {
+    s0 = rect(23.6 * k, 47.2 * k, center: [410.8 * k, 89.6 * k])
+    s1 = rect(51.6 * k, 47.2 * k, center: [338.4 * k, 89.6 * k])
+  }
+  panes = extrude(panes_shape, 0.25 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

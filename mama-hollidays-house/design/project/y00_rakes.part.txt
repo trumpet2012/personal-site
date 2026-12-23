@@ -1,0 +1,52 @@
+partdown 2
+part "White boards up the roof ends" {
+  material "Vinyl" (density: 0.0014 g/mm3)
+  color "#eeeeea"
+  made by bend then "nail"
+  // every number below is an inch, measured from the photos of the brick house; x runs east from the garage, y to the back, z up from the floor
+  let k = 25.4
+  sketch garage_west_shape on yz(-10.2 * k) {
+    s0 = polygon(scaled([[-110, 84], [64, 173.18], [219, 86.5], [219, 80], [64, 166.68], [-110, 77.5]], by: k))
+  }
+  garage_west = extrude(garage_west_shape, 1.2 * k)
+  sketch center_east_shape on yz(825 * k) {
+    s0 = polygon(scaled([[-87, 95.79], [151, 217.76], [402, 95.5], [402, 89], [151, 211.26], [-87, 89.29]], by: k))
+  }
+  center_east = extrude(center_east_shape, 1.2 * k)
+  sketch center_west_shape on yz(245.8 * k) {
+    s0 = polygon(scaled([[68, 175.22], [151, 217.76], [402, 95.5], [402, 89], [151, 211.26], [68, 168.72]], by: k))
+  }
+  center_west = extrude(center_west_shape, 1.2 * k)
+  sketch east_end_shape on yz(1136 * k) {
+    s0 = polygon(scaled([[-11, 97.6], [186, 200.71], [402, 95.5], [402, 89], [186, 194.21], [-11, 91.1]], by: k))
+  }
+  east_end = extrude(east_end_shape, 1.2 * k)
+  sketch porch_shape on xz(-530.2 * k) {
+    s0 = polygon(scaled([[538, 98], [693, 164], [848, 98], [848, 91.5], [693, 157.5], [538, 91.5]], by: k))
+  }
+  porch = extrude(porch_shape, 1.2 * k)
+
+  // boards under the roof ends
+  sketch under_garage_shape on yz(-9 * k) {
+    s0 = polygon(scaled([[-110, 84], [64, 173.18], [219, 86.5], [219, 85.5], [64, 172.18], [-110, 83]], by: k))
+  }
+  under_garage = extrude(under_garage_shape, 9 * k)
+  sketch under_center_shape on yz(816.6 * k) {
+    s0 = polygon(scaled([[-87, 95.79], [151, 217.76], [402, 95.5], [402, 94.5], [151, 216.76], [-87, 94.79]], by: k))
+  }
+  under_center = extrude(under_center_shape, 8.4 * k)
+  sketch under_center_west_shape on yz(247 * k) {
+    s0 = polygon(scaled([[68, 175.22], [151, 217.76], [402, 95.5], [402, 94.5], [151, 216.76], [68, 174.22]], by: k))
+  }
+  under_center_west = extrude(under_center_west_shape, 9 * k)
+  sketch under_east_shape on yz(1126 * k) {
+    s0 = polygon(scaled([[-11, 97.6], [186, 200.71], [402, 95.5], [402, 94.5], [186, 199.71], [-11, 96.6]], by: k))
+  }
+  under_east = extrude(under_east_shape, 10 * k)
+  sketch under_porch_shape on xz(-529 * k) {
+    s0 = polygon(scaled([[538, 98], [693, 164], [848, 98], [848, 97], [693, 163], [538, 97]], by: k))
+  }
+  under_porch = extrude(under_porch_shape, 8 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,9 @@
+partdown 2
+part "Rows of green crop" {
+  material "Leaves" (density: 0.0003 g/mm3)
+  color "#6f8445"
+  bought
+  // the aerial shows the planted field; the rows and their height are estimates
+  shape = import("crop_rows.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,22 @@
+partdown 2
+part "Pasture shelter roof" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#d3d4cf"
+  made by form then "nail"
+  or made by bend
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // low roof where the sandy track ends; size from the aerial, height rough
+  sketch roof_shape on yz(434 * k) {
+    s0 = polygon(scaled([[2486, 64.6], [2720, 80.6], [2720, 78.8], [2486, 62.8]], by: k))
+  }
+  roof = extrude(roof_shape, 284 * k)
+  sketch seams_shape on yz(436 * k) {
+    s0 = polygon(scaled([[2486, 65.4], [2720, 81.4], [2720, 79.6], [2486, 63.6]], by: k))
+  }
+  seams = extrude(seams_shape, 0.8 * k)
+  more_seams = repeat(seams, count: 14, by: [21.46 * k, 0, 0])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

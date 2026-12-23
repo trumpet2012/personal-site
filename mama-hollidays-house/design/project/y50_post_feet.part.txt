@@ -1,0 +1,18 @@
+partdown 2
+part "Porch post feet, 1950s-60s" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#e4e5e2"
+  made by saw then "nail" then coat
+  or made by cnc_router
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // small base block at the foot of each square post, seen on the post by the steps
+  sketch feet_shape on xy(44.55 * k) {
+    s0 = rect(12.5 * k, 5.4 * k, center: [183.25 * k, -70 * k])
+    s1 = rect(12.7 * k, 5.4 * k, center: [269.05 * k, -70 * k])
+  }
+  feet = extrude(feet_shape, 2.05 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

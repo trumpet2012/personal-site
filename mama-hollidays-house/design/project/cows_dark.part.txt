@@ -1,0 +1,9 @@
+partdown 2
+part "Dark cattle" {
+  material "Soft" (density: 0.001 g/mm3)
+  color "#2b2826"
+  bought
+  // plain shapes, where the aerial shows cattle grazing; the farthest are moved in to the edge of the land
+  shape = import("cows_dark.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

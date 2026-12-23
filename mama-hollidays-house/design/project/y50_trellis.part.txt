@@ -1,0 +1,28 @@
+partdown 2
+part "Vine trellis by the front door, 1950s-60s" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#8d8272"
+  made by saw then "nail"
+  or made by cnc_router
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // narrow wood ladder trellis against the wall, east of the door
+  sketch uprights_shape on xy(44.1 * k) {
+    s0 = rect(1.6 * k, 1.6 * k, center: [279.4 * k, -2.4 * k])
+    s1 = rect(1.6 * k, 1.6 * k, center: [286.8 * k, -2.4 * k])
+  }
+  uprights = extrude(uprights_shape, 83.9 * k)
+  sketch rungs_shape on xz(3.25 * k) {
+    s0 = rect(12.2 * k, 1.6 * k, center: [283.1 * k, 54.8 * k])
+    s1 = rect(12.2 * k, 1.6 * k, center: [283.1 * k, 66.8 * k])
+    s2 = rect(12.2 * k, 1.6 * k, center: [283.1 * k, 78.8 * k])
+    s3 = rect(12.2 * k, 1.6 * k, center: [283.1 * k, 90.8 * k])
+    s4 = rect(12.2 * k, 1.6 * k, center: [283.1 * k, 102.8 * k])
+    s5 = rect(12.2 * k, 1.6 * k, center: [283.1 * k, 114.8 * k])
+    s6 = rect(12.2 * k, 1.6 * k, center: [283.1 * k, 125.8 * k])
+  }
+  rungs = extrude(rungs_shape, 0.8 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,22 @@
+partdown 2
+part "Rusty tin sheet at the shed corner" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#c4bfb6"
+  made by form
+  or made by bend
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // a long bent sheet standing in front of the open base, pale above and rusted below
+  sketch sheet_shape on yz(-7 * k) {
+    s0 = polygon(scaled([[241, 18], [240, 30], [172, 26], [150, 21], [150, 18]], by: k))
+  }
+  sheet = extrude(sheet_shape, 0.8 * k)
+  sketch rusted_shape on yz(-7 * k) {
+    s0 = polygon(scaled([[242.5, 7], [241, 17.9], [150, 17.9], [148, 7]], by: k))
+  }
+  rusted = extrude(rusted_shape, 0.8 * k)
+  // the lower half is a separate strip, so it can be told apart
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

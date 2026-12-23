@@ -1,0 +1,9 @@
+partdown 2
+part "Fallen brick at the chimney foot" {
+  material "Clay brick" (density: 0.0019 g/mm3)
+  color "#7a4434"
+  bought
+  // the low spread of brick in the video and the south-east photo
+  shape = import("brick_heap.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

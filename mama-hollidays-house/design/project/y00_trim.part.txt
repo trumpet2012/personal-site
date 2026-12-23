@@ -1,0 +1,122 @@
+partdown 2
+part "White eaves, beams and soffits" {
+  material "Vinyl" (density: 0.0014 g/mm3)
+  color "#eeeeea"
+  made by bend then "nail"
+  // every number below is an inch, measured from the photos of the brick house; x runs east from the garage, y to the back, z up from the floor
+  let k = 25.4
+  sketch face_garage_shape on xy(78.6 * k) {
+    s0 = rect(331.5 * k, 1 * k, center: [155.75 * k, -109.5 * k])
+  }
+  face_garage = extrude(face_garage_shape, 5.5 * k)
+  sketch face_center_shape on xy(90.39 * k) {
+    s0 = rect(504.5 * k, 1 * k, center: [573.75 * k, -86.5 * k])
+  }
+  face_center = extrude(face_center_shape, 5.5 * k)
+  sketch face_east_shape on xy(92.2 * k) {
+    s0 = rect(311 * k, 1 * k, center: [981.5 * k, -10.5 * k])
+  }
+  face_east = extrude(face_east_shape, 5.5 * k)
+  sketch face_back_shape on xy(90.1 * k) {
+    s0 = rect(891 * k, 1 * k, center: [691.5 * k, 401.5 * k])
+  }
+  face_back = extrude(face_back_shape, 5.5 * k)
+  sketch face_garage_back_shape on xy(81.1 * k) {
+    s0 = rect(256 * k, 1 * k, center: [118 * k, 218.5 * k])
+  }
+  face_garage_back = extrude(face_garage_back_shape, 5.5 * k)
+
+  // boards under the eaves
+  sketch soffit_garage_shape on xy(79.2 * k) {
+    s0 = rect(331.5 * k, 11.9 * k, center: [155.75 * k, -103.05 * k])
+  }
+  soffit_garage = extrude(soffit_garage_shape, 0.8 * k)
+  sketch ceiling_garage_shape on xy(79.2 * k) {
+    s0 = rect(297.8 * k, 294.8 * k, center: [154 * k, 55.5 * k])
+  }
+  ceiling_garage = extrude(ceiling_garage_shape, 0.8 * k)
+  sketch soffit_garage_back_shape on xy(81.1 * k) {
+    s0 = rect(256 * k, 9.9 * k, center: [118 * k, 213.05 * k])
+  }
+  soffit_garage_back = extrude(soffit_garage_back_shape, 0.8 * k)
+  sketch soffit_kitchen_shape on xy(90.2 * k) {
+    s0 = rect(239 * k, 15.9 * k, center: [423.5 * k, -78.05 * k])
+  }
+  soffit_kitchen = extrude(soffit_kitchen_shape, 0.8 * k)
+  sketch ceiling_porch_shape on xy(90.2 * k) {
+    s0 = rect(283 * k, 85.9 * k, center: [684.5 * k, -43.05 * k])
+  }
+  ceiling_porch = extrude(ceiling_porch_shape, 0.8 * k)
+  sketch soffit_east_shape on xy(90.2 * k) {
+    s0 = rect(311 * k, 9.9 * k, center: [981.5 * k, -5.05 * k])
+  }
+  soffit_east = extrude(soffit_east_shape, 0.8 * k)
+  sketch soffit_back_shape on xy(89.8 * k) {
+    s0 = rect(722 * k, 12.9 * k, center: [776 * k, 394.55 * k])
+  }
+  soffit_back = extrude(soffit_back_shape, 0.8 * k)
+  sketch ceiling_corner_shape on xy(89.8 * k) {
+    s0 = rect(56.9 * k, 192.9 * k, center: [274.45 * k, 304.55 * k])
+  }
+  ceiling_corner = extrude(ceiling_corner_shape, 0.8 * k)
+  sketch ceiling_corner_2_shape on xy(89.8 * k) {
+    s0 = rect(112 * k, 126.4 * k, center: [358.9 * k, 337.8 * k])
+  }
+  ceiling_corner_2 = extrude(ceiling_corner_2_shape, 0.8 * k)
+
+  // beam on the porch columns
+  sketch beam_front_shape on xy(85 * k) {
+    s0 = rect(274.4 * k, 9.5 * k, center: [679.3 * k, -65.25 * k])
+  }
+  beam_front = extrude(beam_front_shape, 5.2 * k)
+  sketch beam_front_end_shape on xy(85 * k) {
+    s0 = rect(8.5 * k, 60.3 * k, center: [812.25 * k, -30.35 * k])
+  }
+  beam_front_end = extrude(beam_front_end_shape, 5.2 * k)
+  sketch frieze_kitchen_shape on xy(86.5 * k) {
+    s0 = rect(233.9 * k, 1.1 * k, center: [425.05 * k, -70.65 * k])
+  }
+  frieze_kitchen = extrude(frieze_kitchen_shape, 3.7 * k)
+  sketch frieze_east_shape on xy(88 * k) {
+    s0 = rect(309.4 * k, 1.1 * k, center: [971.3 * k, -0.65 * k])
+  }
+  frieze_east = extrude(frieze_east_shape, 2.2 * k)
+  sketch frieze_garage_shape on xy(75 * k) {
+    s0 = rect(308 * k, 1.1 * k, center: [154 * k, -97.65 * k])
+  }
+  frieze_garage = extrude(frieze_garage_shape, 4.2 * k)
+
+  // back porch beam and ceiling
+  sketch beam_back_shape on xy(92.5 * k) {
+    s0 = rect(286 * k, 12 * k, center: [693 * k, 520 * k])
+  }
+  beam_back = extrude(beam_back_shape, 6.5 * k)
+  sketch ceiling_back_shape on xy(99 * k) {
+    s0 = rect(306 * k, 126.9 * k, center: [693 * k, 465.55 * k])
+  }
+  ceiling_back = extrude(ceiling_back_shape, 0.8 * k)
+  sketch beam_back_left_shape on xy(92.5 * k) {
+    s0 = rect(8 * k, 111.9 * k, center: [554 * k, 458.05 * k])
+  }
+  beam_back_left = extrude(beam_back_left_shape, 6.5 * k)
+  sketch beam_back_right_shape on xy(92.5 * k) {
+    s0 = rect(8 * k, 111.9 * k, center: [832 * k, 458.05 * k])
+  }
+  beam_back_right = extrude(beam_back_right_shape, 6.5 * k)
+
+  // trim round the car opening
+  sketch jamb_1_shape on xy(-24 * k) {
+    s0 = rect(5.8 * k, 1.5 * k, center: [2.5 * k, -59.35 * k])
+  }
+  jamb_1 = extrude(jamb_1_shape, 97 * k)
+  sketch jamb_2_shape on xy(-24 * k) {
+    s0 = rect(5.8 * k, 1.5 * k, center: [2.5 * k, 170.35 * k])
+  }
+  jamb_2 = extrude(jamb_2_shape, 97 * k)
+  sketch head_shape on xy(71.4 * k) {
+    s0 = rect(5.8 * k, 228.2 * k, center: [2.5 * k, 55.5 * k])
+  }
+  head = extrude(head_shape, 1.7 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 2
+part "Black hanging pot" {
+  material "Polyethylene" (density: 0.00095 g/mm3)
+  color "#2d2f2d"
+  made by mold
+  or made by turn
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // on its wires from a hook under the shelf
+  sketch pot_shape on xz(-361.8 * k) {
+    s0 = polygon(scaled([[184.4, 43], [186.37, 43], [187.01, 46.59], [187.3, 46.59], [187.3, 47.6], [186.87, 47.6], [186.72, 46.68], [184.4, 46.68]], by: k))
+  }
+  pot = revolve(pot_shape, axis: y, at: 184.4 * k)
+  wires = tube(along: [[184.4 * k, 364.4 * k, 47.3 * k], [184.4 * k, 361.8 * k, 58 * k], [184.4 * k, 359.2 * k, 47.3 * k]], d: 0.3 * k, bend: 0)
+  hook = tube(along: [[184.4 * k, 361.8 * k, 57.9 * k], [184.4 * k, 361.8 * k, 62 * k], [187.9 * k, 361.8 * k, 64 * k]], d: 0.45 * k, bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

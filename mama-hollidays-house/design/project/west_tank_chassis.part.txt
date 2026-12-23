@@ -1,0 +1,35 @@
+partdown 2
+part "Red trailer under the cream tank" {
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#8e3a2b"
+  made by weld
+  or made by bend
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  sketch rails_shape on xy(33.62 * k) {
+    s0 = polygon(scaled([[-241.25, 326.21], [-185.55, 365.21], [-188.41, 369.31], [-244.12, 330.31]], by: k))
+    s1 = polygon(scaled([[-255.59, 346.69], [-199.88, 385.69], [-202.75, 389.79], [-258.45, 350.79]], by: k))
+    s2 = polygon(scaled([[-241.25, 326.21], [-237.15, 329.08], [-254.36, 353.65], [-258.45, 350.79]], by: k))
+    s3 = polygon(scaled([[-189.64, 362.35], [-185.55, 365.21], [-202.75, 389.79], [-206.85, 386.92]], by: k))
+    s4 = polygon(scaled([[-215.44, 344.28], [-211.35, 347.15], [-228.56, 371.72], [-232.65, 368.85]], by: k))
+  }
+  rails = extrude(rails_shape, 5 * k)
+  sketch cradle_shape on xy(38.62 * k) {
+    s0 = polygon(scaled([[-236.58, 340.47], [-233.3, 342.76], [-240.19, 352.59], [-243.46, 350.3]], by: k))
+    s1 = polygon(scaled([[-203.81, 363.41], [-200.54, 365.7], [-207.42, 375.53], [-210.7, 373.24]], by: k))
+  }
+  cradle = extrude(cradle_shape, 2.3 * k)
+  axle_1 = tube(along: [[-224.86 * k, 325.48 * k, 22.22 * k], [-253.54 * k, 366.43 * k, 22.22 * k]], d: 3 * k, bend: 0)
+  sketch post_1_shape on xy(21.62 * k) {
+    s0 = polygon(scaled([[-233.38, 334.16], [-230.11, 336.45], [-245.02, 357.75], [-248.3, 355.46]], by: k))
+  }
+  post_1 = extrude(post_1_shape, 12.1 * k)
+  axle_2 = tube(along: [[-190.46 * k, 349.57 * k, 22.22 * k], [-219.14 * k, 390.52 * k, 22.22 * k]], d: 3 * k, bend: 0)
+  sketch post_2_shape on xy(21.62 * k) {
+    s0 = polygon(scaled([[-198.98, 358.25], [-195.7, 360.54], [-210.62, 381.84], [-213.89, 379.55]], by: k))
+  }
+  post_2 = extrude(post_2_shape, 12.1 * k)
+  drawbar = tube(along: [[-248.21 * k, 339.65 * k, 34.62 * k], [-280.98 * k, 316.7 * k, 24.62 * k]], d: 3.2 * k, bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

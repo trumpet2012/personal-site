@@ -1,0 +1,17 @@
+partdown 2
+part "Front eave board" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#4f5552"
+  made by saw then "nail" then coat
+  or made by cnc_router
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // dark weathered board between the porch roof and the main eave
+  sketch fascia_shape on xy(164.8 * k) {
+    s0 = rect(458 * k, 2 * k, center: [228 * k, -2 * k])
+  }
+  fascia = extrude(fascia_shape, 5.4 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,32 @@
+partdown 2
+part "Swing seat and top bar" {
+  material "Steel tube" (density: 0.00785 g/mm3)
+  color "#3f332b"
+  made by weld
+  or made by bend
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  top_bar = tube(along: [[-232.24 * k, -56.4 * k, 80 * k], [-170.68 * k, -67.8 * k, 80 * k]], d: 2.8 * k, wall: 0.083 * k, bend: 0)
+  side_1 = tube(along: [[-222.32 * k, -67.39 * k, 35.5 * k], [-219.04 * k, -49.69 * k, 33 * k], [-218.06 * k, -44.38 * k, 51.5 * k]], d: 1.4 * k, wall: 0.065 * k, bend: 1 * k)
+  chain_1 = tube(along: [[-218.08 * k, -44.48 * k, 51 * k], [-220.68 * k, -58.54 * k, 80 * k]], d: 0.6 * k, bend: 0)
+  chain_front_1 = tube(along: [[-222.32 * k, -67.39 * k, 35.5 * k], [-220.68 * k, -58.54 * k, 80 * k]], d: 0.6 * k, bend: 0)
+  side_2 = tube(along: [[-184.96 * k, -74.31 * k, 35.5 * k], [-181.68 * k, -56.61 * k, 33 * k], [-180.7 * k, -51.3 * k, 51.5 * k]], d: 1.4 * k, wall: 0.065 * k, bend: 1 * k)
+  chain_2 = tube(along: [[-180.71 * k, -51.4 * k, 51 * k], [-183.32 * k, -65.46 * k, 80 * k]], d: 0.6 * k, bend: 0)
+  chain_front_2 = tube(along: [[-184.96 * k, -74.31 * k, 35.5 * k], [-183.32 * k, -65.46 * k, 80 * k]], d: 0.6 * k, bend: 0)
+  slat_1 = tube(along: [[-222.14 * k, -66.41 * k, 35.4 * k], [-184.77 * k, -73.33 * k, 35.4 * k]], d: 1.25 * k, wall: 0.065 * k, bend: 0)
+  slat_2 = tube(along: [[-221.41 * k, -62.47 * k, 34.8 * k], [-184.05 * k, -69.39 * k, 34.8 * k]], d: 1.25 * k, wall: 0.065 * k, bend: 0)
+  slat_3 = tube(along: [[-220.68 * k, -58.54 * k, 34.25 * k], [-183.32 * k, -65.46 * k, 34.25 * k]], d: 1.25 * k, wall: 0.065 * k, bend: 0)
+  slat_4 = tube(along: [[-219.95 * k, -54.61 * k, 33.7 * k], [-182.59 * k, -61.53 * k, 33.7 * k]], d: 1.25 * k, wall: 0.065 * k, bend: 0)
+  slat_5 = tube(along: [[-219.23 * k, -50.67 * k, 33.2 * k], [-181.86 * k, -57.59 * k, 33.2 * k]], d: 1.25 * k, wall: 0.065 * k, bend: 0)
+  slat_6 = tube(along: [[-218.79 * k, -48.31 * k, 37.8 * k], [-181.42 * k, -55.23 * k, 37.8 * k]], d: 1.25 * k, wall: 0.065 * k, bend: 0)
+  slat_7 = tube(along: [[-218.57 * k, -47.13 * k, 42 * k], [-181.21 * k, -54.05 * k, 42 * k]], d: 1.25 * k, wall: 0.065 * k, bend: 0)
+  slat_8 = tube(along: [[-218.35 * k, -45.95 * k, 46.1 * k], [-180.99 * k, -52.87 * k, 46.1 * k]], d: 1.25 * k, wall: 0.065 * k, bend: 0)
+  slat_9 = tube(along: [[-218.13 * k, -44.77 * k, 50.3 * k], [-180.77 * k, -51.69 * k, 50.3 * k]], d: 1.25 * k, wall: 0.065 * k, bend: 0)
+  web_1 = tube(along: [[-214.45 * k, -68.85 * k, 35.5 * k], [-211.18 * k, -51.15 * k, 33 * k], [-210.19 * k, -45.84 * k, 51.5 * k]], d: 1 * k, wall: 0.065 * k, bend: 1 * k)
+  web_2 = tube(along: [[-207.57 * k, -70.12 * k, 35.5 * k], [-204.29 * k, -52.42 * k, 33 * k], [-203.31 * k, -47.11 * k, 51.5 * k]], d: 1 * k, wall: 0.065 * k, bend: 1 * k)
+  web_3 = tube(along: [[-199.71 * k, -71.58 * k, 35.5 * k], [-196.43 * k, -53.88 * k, 33 * k], [-195.44 * k, -48.57 * k, 51.5 * k]], d: 1 * k, wall: 0.065 * k, bend: 1 * k)
+  web_4 = tube(along: [[-192.82 * k, -72.85 * k, 35.5 * k], [-189.55 * k, -55.15 * k, 33 * k], [-188.56 * k, -49.84 * k, 51.5 * k]], d: 1 * k, wall: 0.065 * k, bend: 1 * k)
+  frame top_bar_axis = place(origin: [-202 * k, -62 * k, 80 * k], z: [0.983282, -0.182089, 0], x: [0, 0, 1])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

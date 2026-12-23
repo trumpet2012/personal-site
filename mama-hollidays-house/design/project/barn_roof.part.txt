@@ -1,0 +1,22 @@
+partdown 2
+part "Open barn roof" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#a9a19c"
+  made by form then "nail"
+  or made by bend
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // low roof, each side easing to a flatter slope half way down; seams about 2 ft apart
+  sketch roof_shape on yz(-1198 * k) {
+    s0 = polygon(scaled([[-63, 73.46], [62, 97.71], [177, 127.84], [292, 97.71], [417, 73.46], [417, 71.66], [292, 95.91], [177, 126.04], [62, 95.91], [-63, 71.66]], by: k))
+  }
+  roof = extrude(roof_shape, 462 * k)
+  sketch seams_shape on yz(-1196 * k) {
+    s0 = polygon(scaled([[-63, 74.36], [62, 98.61], [177, 128.74], [292, 98.61], [417, 74.36], [417, 73.06], [292, 97.31], [177, 127.44], [62, 97.31], [-63, 73.06]], by: k))
+  }
+  seams = extrude(seams_shape, 0.8 * k)
+  more_seams = repeat(seams, count: 23, by: [20.77 * k, 0, 0])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

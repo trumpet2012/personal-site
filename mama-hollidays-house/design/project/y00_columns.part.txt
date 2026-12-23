@@ -1,0 +1,81 @@
+partdown 2
+part "White porch columns" {
+  material "Vinyl" (density: 0.0014 g/mm3)
+  color "#f2f2ef"
+  bought
+  // every number below is an inch, measured from the photos of the brick house; x runs east from the garage, y to the back, z up from the floor
+  let k = 25.4
+  sketch base_1_shape on xy(0 * k) {
+    s0 = circle(d: 10.6 * k, center: [600.7 * k, -65.2 * k])
+  }
+  base_1 = extrude(base_1_shape, 1.6 * k)
+  sketch foot_1_shape on xy(1.6 * k) {
+    s0 = circle(d: 9.6 * k, center: [600.7 * k, -65.2 * k])
+  }
+  foot_1 = extrude(foot_1_shape, 1.8 * k)
+  sketch shaft_1_shape on xy(3.4 * k) {
+    s0 = circle(d: 7.8 * k, center: [600.7 * k, -65.2 * k])
+  }
+  shaft_1 = extrude(shaft_1_shape, 76.2 * k)
+  sketch neck_1_shape on xy(79.6 * k) {
+    s0 = circle(d: 8.8 * k, center: [600.7 * k, -65.2 * k])
+  }
+  neck_1 = extrude(neck_1_shape, 1.4 * k)
+  sketch cap_1_shape on xy(81 * k) {
+    s0 = circle(d: 10.6 * k, center: [600.7 * k, -65.2 * k])
+  }
+  cap_1 = extrude(cap_1_shape, 3.9 * k)
+  sketch base_2_shape on xy(0 * k) {
+    s0 = circle(d: 10.6 * k, center: [704 * k, -65.2 * k])
+  }
+  base_2 = extrude(base_2_shape, 1.6 * k)
+  sketch foot_2_shape on xy(1.6 * k) {
+    s0 = circle(d: 9.6 * k, center: [704 * k, -65.2 * k])
+  }
+  foot_2 = extrude(foot_2_shape, 1.8 * k)
+  sketch shaft_2_shape on xy(3.4 * k) {
+    s0 = circle(d: 7.8 * k, center: [704 * k, -65.2 * k])
+  }
+  shaft_2 = extrude(shaft_2_shape, 76.2 * k)
+  sketch neck_2_shape on xy(79.6 * k) {
+    s0 = circle(d: 8.8 * k, center: [704 * k, -65.2 * k])
+  }
+  neck_2 = extrude(neck_2_shape, 1.4 * k)
+  sketch cap_2_shape on xy(81 * k) {
+    s0 = circle(d: 10.6 * k, center: [704 * k, -65.2 * k])
+  }
+  cap_2 = extrude(cap_2_shape, 3.9 * k)
+  sketch base_3_shape on xy(0 * k) {
+    s0 = circle(d: 10.6 * k, center: [809 * k, -65.2 * k])
+  }
+  base_3 = extrude(base_3_shape, 1.6 * k)
+  sketch foot_3_shape on xy(1.6 * k) {
+    s0 = circle(d: 9.6 * k, center: [809 * k, -65.2 * k])
+  }
+  foot_3 = extrude(foot_3_shape, 1.8 * k)
+  sketch shaft_3_shape on xy(3.4 * k) {
+    s0 = circle(d: 7.8 * k, center: [809 * k, -65.2 * k])
+  }
+  shaft_3 = extrude(shaft_3_shape, 76.2 * k)
+  sketch neck_3_shape on xy(79.6 * k) {
+    s0 = circle(d: 8.8 * k, center: [809 * k, -65.2 * k])
+  }
+  neck_3 = extrude(neck_3_shape, 1.4 * k)
+  sketch cap_3_shape on xy(81 * k) {
+    s0 = circle(d: 10.6 * k, center: [809 * k, -65.2 * k])
+  }
+  cap_3 = extrude(cap_3_shape, 3.9 * k)
+
+  // square posts at the back; their finish is a guess, the photos show them before they were covered
+  sketch back_posts_shape on xy(0 * k) {
+    s0 = rect(6 * k, 6 * k, center: [822 * k, 519.5 * k])
+    s1 = rect(6 * k, 6 * k, center: [557.5 * k, 519.5 * k])
+  }
+  back_posts = extrude(back_posts_shape, 92.4 * k)
+  sketch corner_post_shape on xy(0 * k) {
+    s0 = rect(6 * k, 6 * k, center: [263 * k, 383.5 * k])
+  }
+  corner_post = extrude(corner_post_shape, 89.7 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

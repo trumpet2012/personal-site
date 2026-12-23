@@ -1,0 +1,40 @@
+partdown 2
+part "Enclosed end of the back entry" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#dfe4e3"
+  made by saw then "nail" then coat
+  or made by cnc_router
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // why: these newer boards are a little wider than the rest of the house
+  sketch clapboards_shape on xz(-508 * k) {
+    s0 = polygon(scaled([[189.05, 34.4], [189.7, 39.18], [189.05, 39.18], [189.7, 43.96], [189.05, 43.96], [189.7, 48.74], [189.05, 48.74], [189.7, 53.52], [189.05, 53.52], [189.7, 58.3], [189.05, 58.3], [189.7, 63.08], [189.05, 63.08], [189.7, 67.86], [189.05, 67.86], [189.7, 72.64], [189.05, 72.64], [189.7, 77.42], [189.05, 77.42], [189.7, 82.2], [189.05, 82.2], [189.7, 86.98], [189.05, 86.98], [189.7, 91.76], [189.05, 91.76], [189.7, 96.54], [189.05, 96.54], [189.7, 101.32], [189.05, 101.32], [189.7, 106.1], [189.05, 106.1], [189.7, 110.88], [189.05, 110.88], [189.7, 115.66], [189.05, 115.66], [189.7, 118.5], [194, 118.5], [194, 34.4]], by: k))
+  }
+  clapboards = extrude(clapboards_shape, 78 * k)
+
+  // why: a narrow shaded groove under each lap, so the board lines run unbroken as they do in the footage
+  sketch laps_shape on xz {
+    s0 = rect(1.36 * k, 0.75 * k, center: [189.38 * k, 38.8 * k])
+    s1 = rect(1.36 * k, 0.75 * k, center: [189.38 * k, 43.59 * k])
+    s2 = rect(1.36 * k, 0.75 * k, center: [189.38 * k, 48.36 * k])
+    s3 = rect(1.36 * k, 0.75 * k, center: [189.38 * k, 53.14 * k])
+    s4 = rect(1.36 * k, 0.75 * k, center: [189.38 * k, 57.92 * k])
+    s5 = rect(1.36 * k, 0.75 * k, center: [189.38 * k, 62.7 * k])
+    s6 = rect(1.36 * k, 0.75 * k, center: [189.38 * k, 67.48 * k])
+    s7 = rect(1.36 * k, 0.75 * k, center: [189.38 * k, 72.27 * k])
+    s8 = rect(1.36 * k, 0.75 * k, center: [189.38 * k, 77.05 * k])
+    s9 = rect(1.36 * k, 0.75 * k, center: [189.38 * k, 81.83 * k])
+    s10 = rect(1.36 * k, 0.75 * k, center: [189.38 * k, 86.61 * k])
+    s11 = rect(1.36 * k, 0.75 * k, center: [189.38 * k, 91.38 * k])
+    s12 = rect(1.36 * k, 0.75 * k, center: [189.38 * k, 96.16 * k])
+    s13 = rect(1.36 * k, 0.75 * k, center: [189.38 * k, 100.94 * k])
+    s14 = rect(1.36 * k, 0.75 * k, center: [189.38 * k, 105.72 * k])
+    s15 = rect(1.36 * k, 0.75 * k, center: [189.38 * k, 110.5 * k])
+    s16 = rect(1.36 * k, 0.75 * k, center: [189.38 * k, 115.28 * k])
+  }
+  laps = cut(laps_shape)
+  color laps.walls "#8b9194"
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,9 @@
+partdown 2
+part "Brush pile" {
+  material "Green oak" (density: 0.001 g/mm3)
+  color "#857c70"
+  bought
+  // grey branches on the heap, drawn to its outline, not stick by stick
+  shape = import("brush_pile.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,50 @@
+partdown 2
+part "White doors and door frames" {
+  material "Vinyl" (density: 0.0014 g/mm3)
+  color "#f1f1ee"
+  bought
+  // every number below is an inch, measured from the photos of the brick house; x runs east from the garage, y to the back, z up from the floor
+  let k = 25.4
+
+  // front: white glass storm door
+  sketch front_frame_shape on xz(-1 * k) {
+    s0 = rect(35.5 * k, 86 * k, center: [568.75 * k, 43 * k]) - rect(30.3 * k, 82.4 * k, center: [568.75 * k, 42.2 * k])
+  }
+  front_frame = extrude(front_frame_shape, 2.2 * k)
+  sketch front_storm_shape on xz(0.2 * k) {
+    s0 = rect(30.1 * k, 82.1 * k, center: [568.75 * k, 42.25 * k]) - rect(24.3 * k, 71 * k, center: [568.75 * k, 44.5 * k])
+  }
+  front_storm = extrude(front_storm_shape, 1 * k)
+
+  // back porch door, glass in small panes
+  sketch back_frame_shape on xz(-388.6 * k) {
+    s0 = rect(39.5 * k, 86 * k, center: [688.75 * k, 43 * k]) - rect(34.3 * k, 82.4 * k, center: [688.75 * k, 42.2 * k])
+  }
+  back_frame = extrude(back_frame_shape, 2.2 * k)
+  sketch back_leaf_shape on xz(-387.6 * k) {
+    s0 = rect(33.9 * k, 82 * k, center: [688.75 * k, 42.2 * k]) - rect(7.17 * k, 10.4 * k, center: [680.78 * k, 29.6 * k]) - rect(7.17 * k, 10.4 * k, center: [680.78 * k, 40.8 * k]) - rect(7.17 * k, 10.4 * k, center: [680.78 * k, 52 * k]) - rect(7.17 * k, 10.4 * k, center: [680.78 * k, 63.2 * k]) - rect(7.17 * k, 10.4 * k, center: [680.78 * k, 74.4 * k]) - rect(7.17 * k, 10.4 * k, center: [688.75 * k, 29.6 * k]) - rect(7.17 * k, 10.4 * k, center: [688.75 * k, 40.8 * k]) - rect(7.17 * k, 10.4 * k, center: [688.75 * k, 52 * k]) - rect(7.17 * k, 10.4 * k, center: [688.75 * k, 63.2 * k]) - rect(7.17 * k, 10.4 * k, center: [688.75 * k, 74.4 * k]) - rect(7.17 * k, 10.4 * k, center: [696.72 * k, 29.6 * k]) - rect(7.17 * k, 10.4 * k, center: [696.72 * k, 40.8 * k]) - rect(7.17 * k, 10.4 * k, center: [696.72 * k, 52 * k]) - rect(7.17 * k, 10.4 * k, center: [696.72 * k, 63.2 * k]) - rect(7.17 * k, 10.4 * k, center: [696.72 * k, 74.4 * k])
+  }
+  back_leaf = extrude(back_leaf_shape, 1.4 * k)
+
+  // garage back door, plain white
+  sketch garage_frame_shape on xz(-208.6 * k) {
+    s0 = rect(37.5 * k, 89 * k, center: [279.25 * k, 36.5 * k]) - rect(32.3 * k, 85.4 * k, center: [279.25 * k, 35.7 * k])
+  }
+  garage_frame = extrude(garage_frame_shape, 2.2 * k)
+  sketch garage_leaf_shape on xz(-207.6 * k) {
+    s0 = rect(31.9 * k, 85 * k, center: [279.25 * k, 35.7 * k])
+  }
+  garage_leaf = extrude(garage_leaf_shape, 1.4 * k)
+
+  // side door onto the corner porch
+  sketch side_frame_shape on yz(414.4 * k) {
+    s0 = rect(36 * k, 84 * k, center: [318 * k, 42 * k]) - rect(30.8 * k, 80.4 * k, center: [318 * k, 41.2 * k])
+  }
+  side_frame = extrude(side_frame_shape, 2.2 * k)
+  sketch side_leaf_shape on yz(415.4 * k) {
+    s0 = rect(30.4 * k, 80 * k, center: [318 * k, 41.2 * k]) - rect(6 * k, 11.8 * k, center: [311.2 * k, 46.3 * k]) - rect(6 * k, 11.8 * k, center: [311.2 * k, 58.9 * k]) - rect(6 * k, 11.8 * k, center: [311.2 * k, 71.5 * k]) - rect(6 * k, 11.8 * k, center: [318 * k, 46.3 * k]) - rect(6 * k, 11.8 * k, center: [318 * k, 58.9 * k]) - rect(6 * k, 11.8 * k, center: [318 * k, 71.5 * k]) - rect(6 * k, 11.8 * k, center: [324.8 * k, 46.3 * k]) - rect(6 * k, 11.8 * k, center: [324.8 * k, 58.9 * k]) - rect(6 * k, 11.8 * k, center: [324.8 * k, 71.5 * k])
+  }
+  side_leaf = extrude(side_leaf_shape, 1.4 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

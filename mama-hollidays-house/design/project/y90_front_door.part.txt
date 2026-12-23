@@ -1,0 +1,20 @@
+partdown 2
+part "Dark green screen door frame, about 1990" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#3f5a4c"
+  made by saw then "nail" then coat
+  or made by cnc_router
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  // the same door before the blue paint
+
+  // blue screen door between the two door posts
+  sketch door_shape on xz(69.4 * k) {
+    s0 = rect(29.7 * k, 72.4 * k, center: [226.45 * k, 81.2 * k]) - rect(22.5 * k, 27 * k, center: [226.45 * k, 63.1 * k]) - rect(22.5 * k, 34 * k, center: [226.45 * k, 96 * k])
+  }
+  door = extrude(door_shape, 1.6 * k)
+  // a small metal fitting low on the east edge in the close-up is most likely a hinge
+  frame hinge = place(origin: [241.3 * k, -71 * k, 45 * k], z: [0, 0, 1], x: [1, 0, 0])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

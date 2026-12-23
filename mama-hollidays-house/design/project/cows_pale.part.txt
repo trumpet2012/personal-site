@@ -1,0 +1,9 @@
+partdown 2
+part "Pale cattle" {
+  material "Soft" (density: 0.001 g/mm3)
+  color "#d3bfa0"
+  bought
+  // plain shapes; pale ones show in the aerial and the 1970s pasture photos
+  shape = import("cows_pale.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 2
+part "Red trailer tires" {
+  material "Rubber" (density: 0.0011 g/mm3)
+  color "#3f403f"
+  made by mold
+  or made by "retread"
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  tire_1 = tube(along: [[-220.27 * k, 318.92 * k, 22.22 * k], [-224.86 * k, 325.48 * k, 22.22 * k]], d: 25.2 * k, bend: 0)
+  tire_2 = tube(along: [[-253.54 * k, 366.43 * k, 22.22 * k], [-258.13 * k, 372.99 * k, 22.22 * k]], d: 25.2 * k, bend: 0)
+  tire_3 = tube(along: [[-185.87 * k, 343.01 * k, 22.22 * k], [-190.46 * k, 349.57 * k, 22.22 * k]], d: 25.2 * k, bend: 0)
+  tire_4 = tube(along: [[-219.14 * k, 390.52 * k, 22.22 * k], [-223.73 * k, 397.08 * k, 22.22 * k]], d: 25.2 * k, bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

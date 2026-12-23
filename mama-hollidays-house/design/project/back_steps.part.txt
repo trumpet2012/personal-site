@@ -1,0 +1,69 @@
+partdown 2
+part "Blue back steps" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#80b9c5"
+  made by saw then "nail" then coat
+  or made by cnc_router
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // six wide steps with solid risers, counted in the square-on photo
+  sketch tread_1_shape on xy(38.7 * k) {
+    s0 = rect(11.8 * k, 71.2 * k, center: [181.9 * k, 393.1 * k])
+  }
+  tread_1 = extrude(tread_1_shape, 1.5 * k)
+  sketch riser_1_shape on xy(35.8 * k) {
+    s0 = rect(0.9 * k, 70.6 * k, center: [177.05 * k, 393.1 * k])
+  }
+  riser_1 = extrude(riser_1_shape, 2.9 * k)
+  sketch tread_2_shape on xy(34.3 * k) {
+    s0 = rect(10 * k, 70.7 * k, center: [172.5 * k, 393.05 * k])
+  }
+  tread_2 = extrude(tread_2_shape, 1.5 * k)
+  sketch riser_2_shape on xy(30.9 * k) {
+    s0 = rect(0.9 * k, 70.1 * k, center: [168.55 * k, 393.05 * k])
+  }
+  riser_2 = extrude(riser_2_shape, 3.4 * k)
+  sketch tread_3_shape on xy(29.4 * k) {
+    s0 = rect(10 * k, 69.9 * k, center: [164 * k, 392.95 * k])
+  }
+  tread_3 = extrude(tread_3_shape, 1.5 * k)
+  sketch riser_3_shape on xy(26.1 * k) {
+    s0 = rect(0.9 * k, 69.3 * k, center: [160.05 * k, 392.95 * k])
+  }
+  riser_3 = extrude(riser_3_shape, 3.3 * k)
+  sketch tread_4_shape on xy(24.6 * k) {
+    s0 = rect(10.5 * k, 69.1 * k, center: [155.25 * k, 392.85 * k])
+  }
+  tread_4 = extrude(tread_4_shape, 1.5 * k)
+  sketch riser_4_shape on xy(21.3 * k) {
+    s0 = rect(0.9 * k, 68.5 * k, center: [151.05 * k, 392.85 * k])
+  }
+  riser_4 = extrude(riser_4_shape, 3.3 * k)
+  sketch tread_5_shape on xy(19.8 * k) {
+    s0 = rect(10.5 * k, 68.1 * k, center: [146.25 * k, 392.95 * k])
+  }
+  tread_5 = extrude(tread_5_shape, 1.5 * k)
+  sketch riser_5_shape on xy(16.9 * k) {
+    s0 = rect(0.9 * k, 67.5 * k, center: [142.05 * k, 392.95 * k])
+  }
+  riser_5 = extrude(riser_5_shape, 2.9 * k)
+  sketch tread_6_shape on xy(15.4 * k) {
+    s0 = rect(10.5 * k, 66.4 * k, center: [137.25 * k, 392.8 * k])
+  }
+  tread_6 = extrude(tread_6_shape, 1.5 * k)
+  sketch riser_6_shape on xy(9.5 * k) {
+    s0 = rect(0.9 * k, 65.8 * k, center: [133.05 * k, 392.8 * k])
+  }
+  riser_6 = extrude(riser_6_shape, 5.9 * k)
+  sketch stringer_south_shape on xz(-362.5 * k) {
+    s0 = polygon(scaled([[187.6, 9.5], [187.6, 38.7], [177.5, 38.7], [177.5, 34.3], [169, 34.3], [169, 29.4], [160.5, 29.4], [160.5, 24.6], [151.5, 24.6], [151.5, 19.8], [142.5, 19.8], [142.5, 15.4], [133.5, 15.4], [133.5, 9.5]], by: k))
+  }
+  stringer_south = extrude(stringer_south_shape, 1.6 * k)
+  sketch stringer_north_shape on xz(-425 * k) {
+    s0 = polygon(scaled([[187.6, 9.5], [187.6, 38.7], [177.5, 38.7], [177.5, 34.3], [169, 34.3], [169, 29.4], [160.5, 29.4], [160.5, 24.6], [151.5, 24.6], [151.5, 19.8], [142.5, 19.8], [142.5, 15.4], [133.5, 15.4], [133.5, 9.5]], by: k))
+  }
+  stringer_north = extrude(stringer_north_shape, 1.6 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

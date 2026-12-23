@@ -1,0 +1,34 @@
+partdown 2
+part "Concrete porch and garage floors" {
+  material "Concrete" (density: 0.0024 g/mm3)
+  color "#b3b0aa"
+  made by cast
+  // every number below is an inch, measured from the photos of the brick house; x runs east from the garage, y to the back, z up from the floor
+  let k = 25.4
+  sketch front_shape on xy(-2.48 * k) {
+    s0 = rect(275.2 * k, 74.2 * k, center: [679.6 * k, -37.2 * k])
+  }
+  front = extrude(front_shape, 2.43 * k)
+  sketch back_shape on xy(-2.48 * k) {
+    s0 = rect(286 * k, 144.6 * k, center: [692 * k, 460.4 * k])
+  }
+  back = extrude(back_shape, 2.43 * k)
+  sketch corner_shape on xy(-2.48 * k) {
+    s0 = rect(53.9 * k, 180.6 * k, center: [275.95 * k, 298.4 * k])
+  }
+  corner = extrude(corner_shape, 2.43 * k)
+  sketch corner_2_shape on xy(-2.48 * k) {
+    s0 = rect(112 * k, 114.1 * k, center: [358.9 * k, 331.65 * k])
+  }
+  corner_2 = extrude(corner_2_shape, 2.43 * k)
+  sketch garage_shape on xy(-28 * k) {
+    s0 = rect(297.8 * k, 294.8 * k, center: [154 * k, 55.5 * k])
+  }
+  garage = extrude(garage_shape, 7.8 * k)
+  sketch garage_apron_shape on xy(-29 * k) {
+    s0 = rect(59.4 * k, 247 * k, center: [-30.3 * k, 55.5 * k])
+  }
+  garage_apron = extrude(garage_apron_shape, 8.2 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

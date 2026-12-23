@@ -1,0 +1,25 @@
+partdown 2
+part "Glass balls on the lightning rods" {
+  material "Glass" (density: 0.0025 g/mm3)
+  color "#58a6cc"
+  made by "blow"
+  or made by cast
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // two blue ones and a pale one, as in the south-east photo; the first photo shows them clearly
+  sketch ball_east_shape on xz(-84 * k) {
+    s0 = polygon(scaled([[443.7, 299.9], [443.85, 300], [444.43, 300.3], [444.9, 300.77], [445.2, 301.35], [445.3, 302], [445.2, 302.65], [444.9, 303.23], [444.43, 303.7], [443.85, 304], [443.7, 304.1]], by: k))
+  }
+  ball_east = revolve(ball_east_shape, axis: y, at: 443.2 * k)
+  sketch ball_wing_shape on xz(-372 * k) {
+    s0 = polygon(scaled([[355.5, 294.9], [355.65, 295], [356.23, 295.3], [356.7, 295.77], [357, 296.35], [357.1, 297], [357, 297.65], [356.7, 298.23], [356.23, 298.7], [355.65, 299], [355.5, 299.1]], by: k))
+  }
+  ball_wing = revolve(ball_wing_shape, axis: y, at: 355 * k)
+  sketch ball_west_shape on xz(-84 * k) {
+    s0 = polygon(scaled([[228.15, 297.9], [228.3, 298], [228.88, 298.3], [229.35, 298.77], [229.65, 299.35], [229.75, 300], [229.65, 300.65], [229.35, 301.23], [228.88, 301.7], [228.3, 302], [228.15, 302.1]], by: k))
+  }
+  ball_west = revolve(ball_west_shape, axis: y, at: 227.65 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

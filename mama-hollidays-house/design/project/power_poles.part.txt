@@ -1,0 +1,15 @@
+partdown 2
+part "Power poles" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#5a4c40"
+  made by saw
+  or made by carve
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // the near pole is fixed by two photos; the far one, beside the far bin, only roughly
+  pole_1 = tube(along: [[-765 * k, -520 * k, 0.83 * k], [-765 * k, -520 * k, 278.83 * k]], d: 8 * k, bend: 0)
+  pole_2 = tube(along: [[-2830 * k, 170 * k, -8.34 * k], [-2830 * k, 170 * k, 314.66 * k]], d: 8 * k, bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,34 @@
+partdown 2
+part "Short brick flue on the back wing, 1976" {
+  material "Clay brick" (density: 0.0019 g/mm3)
+  color "#8b4a3a"
+  made by "lay brick"
+  or made by cast
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // stands where the stovepipe came later
+  sketch flue_shape on xy(252 * k) {
+    s0 = rect(12.6 * k, 17.6 * k, center: [355 * k, 468 * k])
+  }
+  flue = extrude(flue_shape, 29 * k)
+  sketch top_course_shape on xy(279 * k) {
+    s0 = rect(14 * k, 19 * k, center: [355 * k, 468 * k])
+  }
+  top_course = extrude(top_course_shape, 4 * k)
+  sketch courses_shape on xz(-458.5 * k) {
+    s0 = rect(16 * k, 0.5 * k, center: [355 * k, 254.25 * k])
+    s1 = rect(16 * k, 0.5 * k, center: [355 * k, 256.95 * k])
+    s2 = rect(16 * k, 0.5 * k, center: [355 * k, 259.65 * k])
+    s3 = rect(16 * k, 0.5 * k, center: [355 * k, 262.35 * k])
+    s4 = rect(16 * k, 0.5 * k, center: [355 * k, 265.05 * k])
+    s5 = rect(16 * k, 0.5 * k, center: [355 * k, 267.75 * k])
+    s6 = rect(16 * k, 0.5 * k, center: [355 * k, 270.45 * k])
+    s7 = rect(16 * k, 0.5 * k, center: [355 * k, 273.15 * k])
+    s8 = rect(16 * k, 0.5 * k, center: [355 * k, 275.85 * k])
+  }
+  courses = cut(courses_shape, depth: 1.1 * k, both: true)
+  color courses.walls "#b7a596"
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

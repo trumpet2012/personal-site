@@ -1,0 +1,43 @@
+partdown 2
+part "Window glass of the 2000 house" {
+  material "Glass" (density: 0.0025 g/mm3)
+  color "#8d9ba3"
+  bought
+  // every number below is an inch, measured from the photos of the brick house; x runs east from the garage, y to the back, z up from the floor
+  let k = 25.4
+  sketch front_shape on xz(-1.9 * k) {
+    s0 = rect(28.5 * k, 70.5 * k, center: [672.25 * k, 51.25 * k])
+    s1 = rect(28 * k, 70.5 * k, center: [768.5 * k, 51.25 * k])
+    s2 = rect(28.5 * k, 70.5 * k, center: [871.75 * k, 51.25 * k])
+    s3 = rect(27.5 * k, 70.5 * k, center: [1029.75 * k, 51.25 * k])
+  }
+  front = extrude(front_shape, 0.25 * k)
+  sketch kitchen_shape on xz(68.1 * k) {
+    s0 = rect(28 * k, 32.5 * k, center: [405 * k, 67.75 * k])
+    s1 = rect(28 * k, 32.5 * k, center: [435 * k, 67.75 * k])
+  }
+  kitchen = extrude(kitchen_shape, 0.25 * k)
+  sketch garage_shape on xz(95.1 * k) {
+    s0 = rect(27.5 * k, 57 * k, center: [102.25 * k, 44 * k])
+    s1 = rect(27.5 * k, 57 * k, center: [205.75 * k, 44 * k])
+  }
+  garage = extrude(garage_shape, 0.25 * k)
+  sketch back_shape on xz(-386.35 * k) {
+    s0 = rect(30.5 * k, 58.5 * k, center: [981.75 * k, 57.75 * k])
+    s1 = rect(29.5 * k, 58.5 * k, center: [884.25 * k, 57.75 * k])
+    s2 = rect(27.5 * k, 70.5 * k, center: [740.75 * k, 49.75 * k])
+    s3 = rect(28.5 * k, 70.5 * k, center: [636.75 * k, 49.75 * k])
+    s4 = rect(28 * k, 70.5 * k, center: [485.5 * k, 49.75 * k])
+  }
+  back = extrude(back_shape, 0.25 * k)
+  sketch garage_back_shape on xz(-206.35 * k) {
+    s0 = rect(28 * k, 71.5 * k, center: [129 * k, 44.75 * k])
+  }
+  garage_back = extrude(garage_back_shape, 0.25 * k)
+  sketch corner_shape on xz(-272.85 * k) {
+    s0 = rect(29 * k, 35.5 * k, center: [341 * k, 61.75 * k])
+  }
+  corner = extrude(corner_shape, 0.25 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

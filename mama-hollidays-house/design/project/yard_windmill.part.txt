@@ -1,0 +1,41 @@
+partdown 2
+part "Yard windmill" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#cfd6d8"
+  made by laser then bend
+  or made by shear
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // twelve blades round a white disc, facing the drive
+  sketch blades_shape on yz(-146 * k) {
+    s0 = polygon(scaled([[58, 95.2], [64.4, 96.5], [64.4, 92.3], [58, 93.6]], by: k))
+    s1 = polygon(scaled([[57.06, 97.09], [61.96, 101.42], [64.06, 97.78], [57.86, 95.71]], by: k))
+    s2 = polygon(scaled([[55.31, 98.26], [57.38, 104.46], [61.02, 102.36], [56.69, 97.46]], by: k))
+    s3 = polygon(scaled([[53.2, 98.4], [51.9, 104.8], [56.1, 104.8], [54.8, 98.4]], by: k))
+    s4 = polygon(scaled([[51.31, 97.46], [46.98, 102.36], [50.62, 104.46], [52.69, 98.26]], by: k))
+    s5 = polygon(scaled([[50.14, 95.71], [43.94, 97.78], [46.04, 101.42], [50.94, 97.09]], by: k))
+    s6 = polygon(scaled([[50, 93.6], [43.6, 92.3], [43.6, 96.5], [50, 95.2]], by: k))
+    s7 = polygon(scaled([[50.94, 91.71], [46.04, 87.38], [43.94, 91.02], [50.14, 93.09]], by: k))
+    s8 = polygon(scaled([[52.69, 90.54], [50.62, 84.34], [46.98, 86.44], [51.31, 91.34]], by: k))
+    s9 = polygon(scaled([[54.8, 90.4], [56.1, 84], [51.9, 84], [53.2, 90.4]], by: k))
+    s10 = polygon(scaled([[56.69, 91.34], [61.02, 86.44], [57.38, 84.34], [55.31, 90.54]], by: k))
+    s11 = polygon(scaled([[57.86, 93.09], [64.06, 91.02], [61.96, 87.38], [57.06, 91.71]], by: k))
+  }
+  blades = extrude(blades_shape, 0.5 * k)
+  sketch hub_shape on yz(-146.6 * k) {
+    s0 = circle(r: 4.7 * k, center: [54 * k, 94.4 * k])
+  }
+  hub = extrude(hub_shape, 2 * k)
+  sketch axle_shape on yz(-144.7 * k) {
+    s0 = circle(r: 1.4 * k, center: [54 * k, 94.4 * k])
+  }
+  axle = extrude(axle_shape, 2.6 * k)
+  sketch hub_ring_shape on yz(-146.75 * k) {
+    s0 = circle(r: 3.9 * k, center: [54 * k, 94.4 * k]) - circle(r: 3.3 * k, center: [54 * k, 94.4 * k])
+  }
+  hub_ring = extrude(hub_ring_shape, 0.3 * k)
+  frame hub_axis = place(origin: [-145 * k, 54 * k, 94.4 * k], z: [1, 0, 0], x: [0, 0, 1])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

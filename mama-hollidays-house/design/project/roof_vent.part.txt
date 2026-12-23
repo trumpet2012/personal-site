@@ -1,0 +1,18 @@
+partdown 2
+part "Stovepipe on the back wing" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#383b3d"
+  made by bend then "weld"
+  or made by weld
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // height and widths from two photos: a 6.5 in pipe under a fat cap with three ribs
+  vent = tube(along: [[355 * k, 472 * k, 254 * k], [355 * k, 472 * k, 274 * k]], d: 5.7 * k, bend: 0)
+  sketch cap_shape on xz(-472 * k) {
+    s0 = polygon(scaled([[355, 273.6], [359.7, 273.6], [360.2, 274.1], [360.2, 275.3], [359.6, 275.7], [359.6, 276.1], [360.2, 276.5], [360.2, 277.7], [359.6, 278.1], [359.6, 278.5], [360, 278.9], [359.6, 280.3], [355, 280.9]], by: k))
+  }
+  cap = revolve(cap_shape, axis: y, at: 355 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

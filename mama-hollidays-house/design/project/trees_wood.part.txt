@@ -1,0 +1,9 @@
+partdown 2
+part "Tree trunks" {
+  material "Green oak" (density: 0.001 g/mm3)
+  color "#5d5348"
+  bought
+  // rough: mostly hidden in the shots
+  shape = import("trees_wood.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

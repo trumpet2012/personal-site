@@ -1,0 +1,44 @@
+partdown 2
+part "Pasture shelter posts" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#625a4e"
+  made by saw then "nail"
+  or made by cnc_router
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  sketch posts_1_shape on xy(-9.4 * k) {
+    s0 = rect(5.2 * k, 5.2 * k, center: [444 * k, 2496 * k])
+    s1 = rect(5.2 * k, 5.2 * k, center: [532 * k, 2496 * k])
+    s2 = rect(5.2 * k, 5.2 * k, center: [620 * k, 2496 * k])
+    s3 = rect(5.2 * k, 5.2 * k, center: [708 * k, 2496 * k])
+  }
+  posts_1 = extrude(posts_1_shape, 66.88 * k)
+  sketch beam_1_shape on xy(57.49 * k) {
+    s0 = rect(272 * k, 3.2 * k, center: [576 * k, 2496 * k])
+  }
+  beam_1 = extrude(beam_1_shape, 5.4 * k)
+  sketch posts_2_shape on xy(-9.4 * k) {
+    s0 = rect(5.2 * k, 5.2 * k, center: [444 * k, 2603 * k])
+    s1 = rect(5.2 * k, 5.2 * k, center: [532 * k, 2603 * k])
+    s2 = rect(5.2 * k, 5.2 * k, center: [620 * k, 2603 * k])
+    s3 = rect(5.2 * k, 5.2 * k, center: [708 * k, 2603 * k])
+  }
+  posts_2 = extrude(posts_2_shape, 74.2 * k)
+  sketch beam_2_shape on xy(64.8 * k) {
+    s0 = rect(272 * k, 3.2 * k, center: [576 * k, 2603 * k])
+  }
+  beam_2 = extrude(beam_2_shape, 5.4 * k)
+  sketch posts_3_shape on xy(-9.4 * k) {
+    s0 = rect(5.2 * k, 5.2 * k, center: [444 * k, 2710 * k])
+    s1 = rect(5.2 * k, 5.2 * k, center: [532 * k, 2710 * k])
+    s2 = rect(5.2 * k, 5.2 * k, center: [620 * k, 2710 * k])
+    s3 = rect(5.2 * k, 5.2 * k, center: [708 * k, 2710 * k])
+  }
+  posts_3 = extrude(posts_3_shape, 81.52 * k)
+  sketch beam_3_shape on xy(72.12 * k) {
+    s0 = rect(272 * k, 3.2 * k, center: [576 * k, 2710 * k])
+  }
+  beam_3 = extrude(beam_3_shape, 5.4 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

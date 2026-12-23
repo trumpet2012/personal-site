@@ -1,0 +1,43 @@
+partdown 2
+part "Lower back roofs" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#c0c8cd"
+  made by form then "nail"
+  or made by bend
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // over the shed room
+  sketch shed_sheet_shape on yz(-8 * k) {
+    s0 = polygon(scaled([[174, 154.9], [250.4, 117.6], [250.4, 115.8], [174, 153.1]], by: k))
+  }
+  shed_sheet = extrude(shed_sheet_shape, 280 * k)
+  sketch shed_seams_shape on yz(-8 * k) {
+    s0 = polygon(scaled([[174, 155.7], [250.4, 118.4], [250.4, 116.6], [174, 153.9]], by: k))
+  }
+  shed_seams = extrude(shed_seams_shape, 0.7 * k)
+  more_shed_seams = repeat(shed_seams, count: 26, by: [10.44 * k, 0, 0])
+
+  // valley: each roof stops where the other one covers it
+  sketch valley_shed_shape on xz {
+    s0 = polygon(scaled([[177.6, 90], [177.6, 115.36], [280, 160.01], [280, 90]], by: k))
+  }
+  valley_shed = cut(valley_shed_shape)
+
+  // over the back entry
+  sketch entry_sheet_shape on xz(-518 * k) {
+    s0 = polygon(scaled([[178.6, 117.6], [272.8, 159.2], [272.8, 157.4], [178.6, 115.8]], by: k))
+  }
+  entry_sheet = extrude(entry_sheet_shape, 342 * k)
+  sketch entry_seams_shape on xz(-518 * k) {
+    s0 = polygon(scaled([[178.6, 118.4], [272.8, 160], [272.8, 158.2], [178.6, 116.6]], by: k))
+  }
+  entry_seams = extrude(entry_seams_shape, 0.7 * k)
+  more_entry_seams = repeat(entry_seams, count: 32, by: [0, -10.44 * k, 0])
+  sketch valley_entry_shape on yz {
+    s0 = polygon(scaled([[173, 90], [173, 153.58], [250.6, 115.7], [250.6, 90]], by: k))
+  }
+  valley_entry = cut(valley_entry_shape)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,28 @@
+partdown 2
+part "Porch wall lantern" {
+  material "Aluminum" (density: 0.0027 g/mm3)
+  color "#dfe0dc"
+  bought
+  // every number below is an inch, measured from the photos of the brick house; x runs east from the garage, y to the back, z up from the floor
+  let k = 25.4
+
+  // right of the front door
+  sketch plate_shape on xy(66 * k) {
+    s0 = rect(4.4 * k, 0.7 * k, center: [604 * k, -0.45 * k])
+  }
+  plate = extrude(plate_shape, 9 * k)
+  sketch arm_shape on xy(73 * k) {
+    s0 = rect(1.2 * k, 4.2 * k, center: [604 * k, -2.9 * k])
+  }
+  arm = extrude(arm_shape, 1.2 * k)
+  sketch body_shape on xy(62.5 * k) {
+    s0 = rect(4.8 * k, 4.8 * k, center: [604 * k, -5 * k])
+  }
+  body = extrude(body_shape, 8.5 * k)
+  sketch top_shape on xy(71 * k) {
+    s0 = rect(6.4 * k, 6.4 * k, center: [604 * k, -5 * k])
+  }
+  top = extrude(top_shape, 2 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

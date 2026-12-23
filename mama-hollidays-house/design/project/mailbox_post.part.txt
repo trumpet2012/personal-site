@@ -1,0 +1,25 @@
+partdown 2
+part "Mailbox post" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#e4e3dd"
+  made by saw then "nail" then coat
+  or made by cnc_router
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // square white post with one slanted brace under the shelf
+  sketch post_shape on xy(-25.46 * k) {
+    s0 = rect(3.4 * k, 3.4 * k, center: [-817 * k, -922 * k])
+  }
+  post = extrude(post_shape, 50 * k)
+  sketch shelf_shape on xy(24.54 * k) {
+    s0 = rect(6 * k, 23.4 * k, center: [-817 * k, -931.3 * k])
+  }
+  shelf = extrude(shelf_shape, 1.3 * k)
+  sketch brace_shape on yz(-817.8 * k) {
+    s0 = polygon(scaled([[-923.7, 5.54], [-923.7, 9.04], [-937.5, 24.54], [-940.6, 24.54]], by: k))
+  }
+  brace = extrude(brace_shape, 1.6 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

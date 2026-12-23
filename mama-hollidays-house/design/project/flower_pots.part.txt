@@ -1,0 +1,23 @@
+partdown 2
+part "Clay flower pots" {
+  material "Terracotta" (density: 0.0019 g/mm3)
+  color "#a8573f"
+  made by turn
+  or made by cast
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  sketch pot_one_shape on xz(-417 * k) {
+    s0 = polygon(scaled([[146.5, 26.15], [148.81, 26.15], [149.56, 31.3], [149.9, 31.3], [149.9, 32.75], [149.39, 32.75], [149.22, 31.43], [146.5, 31.43]], by: k))
+  }
+  pot_one = revolve(pot_one_shape, axis: y, at: 146.5 * k)
+  sketch pot_two_shape on xz(-416.2 * k) {
+    s0 = polygon(scaled([[138, 21.35], [139.84, 21.35], [140.43, 25.56], [140.7, 25.56], [140.7, 26.75], [140.29, 26.75], [140.16, 25.67], [138, 25.67]], by: k))
+  }
+  pot_two = revolve(pot_two_shape, axis: y, at: 138 * k)
+  sketch pot_three_shape on xz(-333 * k) {
+    s0 = polygon(scaled([[150, 13.2], [152.18, 13.2], [152.88, 17.88], [153.2, 17.88], [153.2, 19.2], [152.72, 19.2], [152.56, 18], [150, 18]], by: k))
+  }
+  pot_three = revolve(pot_three_shape, axis: y, at: 150 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

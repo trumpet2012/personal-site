@@ -1,0 +1,9 @@
+partdown 2
+part "Fallen leaves on the bank" {
+  material "Soil" (density: 0.0015 g/mm3)
+  color "#a07d64"
+  bought
+  // along the roadside bank and round the oak
+  shape = import("leaf_litter.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

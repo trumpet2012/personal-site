@@ -1,0 +1,22 @@
+partdown 2
+part "Dark front door and door glass" {
+  material "Glass" (density: 0.0025 g/mm3)
+  color "#2b3036"
+  bought
+  // every number below is an inch, measured from the photos of the brick house; x runs east from the garage, y to the back, z up from the floor
+  let k = 25.4
+  sketch front_door_shape on xz(-4 * k) {
+    s0 = rect(30.3 * k, 82.4 * k, center: [568.75 * k, 42.2 * k])
+  }
+  front_door = extrude(front_door_shape, 1.6 * k)
+  sketch back_glass_shape on xz(-386.1 * k) {
+    s0 = rect(31.5 * k, 64 * k, center: [688.75 * k, 50 * k])
+  }
+  back_glass = extrude(back_glass_shape, 0.3 * k)
+  sketch side_glass_shape on yz(416.9 * k) {
+    s0 = rect(28 * k, 44 * k, center: [318 * k, 58 * k])
+  }
+  side_glass = extrude(side_glass_shape, 0.3 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

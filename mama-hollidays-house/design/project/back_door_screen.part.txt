@@ -1,0 +1,25 @@
+partdown 2
+part "Back door screen" {
+  material "Fiberglass screen" (density: 0.0006 g/mm3)
+  color "#43352c"
+  made by "weave"
+  or made by cut
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // reads brown because the inner door shows through it
+  sketch screen_shape on yz(189.92 * k) {
+    s0 = rect(26.8 * k, 68 * k, center: [381.4 * k, 75.4 * k])
+  }
+  screen = extrude(screen_shape, 0.25 * k)
+
+  // the glass above the curtains is dark
+  sketch dark_tops_shape on yz(189.93 * k) {
+    s0 = rect(20.8 * k, 4.4 * k, center: [410.6 * k, 110 * k])
+    s1 = rect(25.4 * k, 4.4 * k, center: [326.7 * k, 110 * k])
+    s2 = rect(22.2 * k, 4.4 * k, center: [352.3 * k, 110 * k])
+  }
+  dark_tops = extrude(dark_tops_shape, 0.2 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

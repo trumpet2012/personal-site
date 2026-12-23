@@ -1,0 +1,21 @@
+partdown 2
+part "Sash window" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#6aa3b0"
+  made by saw then "nail" then coat
+  or made by cnc_router
+  param width: length = 889 in 508..1524 "Width over the casing"
+  param height: length = 1625.6 in 762..2286 "Height over the casing"
+  let k = 29.21
+
+  // blue casing boards round the opening
+  sketch casing_plan on xy { ring = rect(width, height, center: [0, height / 2]) - rect(width - 8 * k, height - 9 * k, center: [0, height / 2 + 0.3 * k]) }
+  casing = extrude(casing_plan, 1.7 * k)
+  // sill board sticking out at the bottom
+  sketch sill_plan on xy { board = rect(width + 2 * k, 2 * k, center: [0, k]) }
+  sill = extrude(sill_plan, 3 * k)
+  // two sashes with the meeting rail between them
+  sketch sash_plan on xy(-1.4 * k) { sashes = rect(width - 7.6 * k, height - 8.6 * k, center: [0, height / 2 + 0.3 * k]) - rect(width - 11.5 * k, height / 2 - 6.6 * k, center: [0, height * 0.28 + 0.2 * k]) - rect(width - 11.5 * k, height / 2 - 6.6 * k, center: [0, height * 0.73]) }
+  sashes = extrude(sash_plan, 1.6 * k)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

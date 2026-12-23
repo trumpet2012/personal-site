@@ -1,0 +1,9 @@
+partdown 2
+part "Insect screens" {
+  material "Fiberglass screen" (density: 0.0006 g/mm3)
+  color "#2c2f2b"
+  bought
+  // drawn as fine open wire, so it reads dark and the wall behind only just shows; real screen wire is finer still
+  shape = import("porch_screens.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

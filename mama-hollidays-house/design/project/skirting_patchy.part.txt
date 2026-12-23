@@ -1,0 +1,19 @@
+partdown 2
+part "Half-rusted sheets" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#b5937c"
+  made by form
+  or made by bend
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  sketch sheet_shape on yz(435.65 * k) {
+    s0 = polygon(scaled([[174.6, 9], [174.6, 30.6], [184, 30.7], [187.6, 9]], by: k))
+  }
+  sheet = extrude(sheet_shape, 1 * k)
+  sketch entry_shape on yz(189.2 * k) {
+    s0 = polygon(scaled([[436.5, 13.6], [436.5, 32.9], [468.6, 32.9], [467.6, 13.6]], by: k))
+  }
+  entry = extrude(entry_shape, 0.9 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

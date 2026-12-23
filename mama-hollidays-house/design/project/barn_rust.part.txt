@@ -1,0 +1,105 @@
+partdown 2
+part "Rusty sheets on the barn roof" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#a5806f"
+  made by form then "nail"
+  or made by bend
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // which sheets had rusted is an estimate; the early 1990s photo from the drive shows them scattered over the south side
+  sketch sheet_south_high_1_1_shape on yz(-1194.4 * k) {
+    s0 = polygon(scaled([[175, 127.44], [81, 102.81], [81, 103.05], [175, 127.68]], by: k))
+  }
+  sheet_south_high_1_1 = extrude(sheet_south_high_1_1_shape, 18.77 * k)
+  sketch sheet_south_high_1_2_shape on yz(-882.81 * k) {
+    s0 = polygon(scaled([[175, 127.44], [81, 102.81], [81, 103.05], [175, 127.68]], by: k))
+  }
+  sheet_south_high_1_2 = extrude(sheet_south_high_1_2_shape, 18.77 * k)
+  sketch sheet_south_high_1_3_shape on yz(-841.26 * k) {
+    s0 = polygon(scaled([[175, 127.44], [81, 102.81], [81, 103.05], [175, 127.68]], by: k))
+  }
+  sheet_south_high_1_3 = extrude(sheet_south_high_1_3_shape, 18.77 * k)
+  sketch sheet_south_high_2_1_shape on yz(-1028.22 * k) {
+    s0 = polygon(scaled([[175, 127.44], [69, 99.67], [69, 99.91], [175, 127.68]], by: k))
+  }
+  sheet_south_high_2_1 = extrude(sheet_south_high_2_1_shape, 18.77 * k)
+  sketch sheet_south_high_3_1_shape on yz(-1048.99 * k) {
+    s0 = polygon(scaled([[147, 120.1], [81, 102.81], [81, 103.05], [147, 120.34]], by: k))
+  }
+  sheet_south_high_3_1 = extrude(sheet_south_high_3_1_shape, 18.77 * k)
+  sketch sheet_south_high_4_1_shape on yz(-1152.85 * k) {
+    s0 = polygon(scaled([[147, 120.1], [69, 99.67], [69, 99.91], [147, 120.34]], by: k))
+  }
+  sheet_south_high_4_1 = extrude(sheet_south_high_4_1_shape, 18.77 * k)
+  sketch sheet_south_low_1_1_shape on yz(-1090.54 * k) {
+    s0 = polygon(scaled([[58, 97.06], [-3, 85.22], [-3, 85.46], [58, 97.3]], by: k))
+  }
+  sheet_south_low_1_1 = extrude(sheet_south_low_1_1_shape, 18.77 * k)
+  sketch sheet_south_low_1_2_shape on yz(-945.13 * k) {
+    s0 = polygon(scaled([[58, 97.06], [-3, 85.22], [-3, 85.46], [58, 97.3]], by: k))
+  }
+  sheet_south_low_1_2 = extrude(sheet_south_low_1_2_shape, 18.77 * k)
+  sketch sheet_south_low_2_1_shape on yz(-986.67 * k) {
+    s0 = polygon(scaled([[58, 97.06], [-27, 80.57], [-27, 80.81], [58, 97.3]], by: k))
+  }
+  sheet_south_low_2_1 = extrude(sheet_south_low_2_1_shape, 18.77 * k)
+  sketch sheet_south_low_2_2_shape on yz(-924.35 * k) {
+    s0 = polygon(scaled([[58, 97.06], [-27, 80.57], [-27, 80.81], [58, 97.3]], by: k))
+  }
+  sheet_south_low_2_2 = extrude(sheet_south_low_2_2_shape, 18.77 * k)
+  sketch sheet_south_low_3_1_shape on yz(-1173.63 * k) {
+    s0 = polygon(scaled([[58, 97.06], [-51, 75.91], [-51, 76.15], [58, 97.3]], by: k))
+  }
+  sheet_south_low_3_1 = extrude(sheet_south_low_3_1_shape, 18.77 * k)
+  sketch sheet_south_low_4_1_shape on yz(-820.49 * k) {
+    s0 = polygon(scaled([[58, 97.06], [-62, 73.78], [-62, 74.02], [58, 97.3]], by: k))
+  }
+  sheet_south_low_4_1 = extrude(sheet_south_low_4_1_shape, 18.77 * k)
+  sketch sheet_north_high_1_1_shape on yz(-1194.4 * k) {
+    s0 = polygon(scaled([[179, 127.44], [225, 115.39], [225, 115.63], [179, 127.68]], by: k))
+  }
+  sheet_north_high_1_1 = extrude(sheet_north_high_1_1_shape, 18.77 * k)
+  sketch sheet_north_high_1_2_shape on yz(-945.13 * k) {
+    s0 = polygon(scaled([[179, 127.44], [225, 115.39], [225, 115.63], [179, 127.68]], by: k))
+  }
+  sheet_north_high_1_2 = extrude(sheet_north_high_1_2_shape, 18.77 * k)
+  sketch sheet_north_high_1_3_shape on yz(-820.49 * k) {
+    s0 = polygon(scaled([[179, 127.44], [225, 115.39], [225, 115.63], [179, 127.68]], by: k))
+  }
+  sheet_north_high_1_3 = extrude(sheet_north_high_1_3_shape, 18.77 * k)
+  sketch sheet_north_high_2_1_shape on yz(-1048.99 * k) {
+    s0 = polygon(scaled([[179, 127.44], [237, 112.24], [237, 112.48], [179, 127.68]], by: k))
+  }
+  sheet_north_high_2_1 = extrude(sheet_north_high_2_1_shape, 18.77 * k)
+  sketch sheet_north_high_3_1_shape on yz(-882.81 * k) {
+    s0 = polygon(scaled([[179, 127.44], [249, 109.1], [249, 109.34], [179, 127.68]], by: k))
+  }
+  sheet_north_high_3_1 = extrude(sheet_north_high_3_1_shape, 18.77 * k)
+  sketch sheet_north_high_4_1_shape on yz(-1132.08 * k) {
+    s0 = polygon(scaled([[179, 127.44], [285, 99.67], [285, 99.91], [179, 127.68]], by: k))
+  }
+  sheet_north_high_4_1 = extrude(sheet_north_high_4_1_shape, 18.77 * k)
+  sketch sheet_north_high_5_1_shape on yz(-903.58 * k) {
+    s0 = polygon(scaled([[207, 120.1], [261, 105.95], [261, 106.19], [207, 120.34]], by: k))
+  }
+  sheet_north_high_5_1 = extrude(sheet_north_high_5_1_shape, 18.77 * k)
+  sketch sheet_north_high_5_2_shape on yz(-862.04 * k) {
+    s0 = polygon(scaled([[207, 120.1], [261, 105.95], [261, 106.19], [207, 120.34]], by: k))
+  }
+  sheet_north_high_5_2 = extrude(sheet_north_high_5_2_shape, 18.77 * k)
+  sketch sheet_north_high_6_1_shape on yz(-841.26 * k) {
+    s0 = polygon(scaled([[207, 120.1], [285, 99.67], [285, 99.91], [207, 120.34]], by: k))
+  }
+  sheet_north_high_6_1 = extrude(sheet_north_high_6_1_shape, 18.77 * k)
+  sketch sheet_north_low_1_1_shape on yz(-965.9 * k) {
+    s0 = polygon(scaled([[296, 97.06], [369, 82.89], [369, 83.13], [296, 97.3]], by: k))
+  }
+  sheet_north_low_1_1 = extrude(sheet_north_low_1_1_shape, 18.77 * k)
+  sketch sheet_north_low_1_2_shape on yz(-758.17 * k) {
+    s0 = polygon(scaled([[296, 97.06], [369, 82.89], [369, 83.13], [296, 97.3]], by: k))
+  }
+  sheet_north_low_1_2 = extrude(sheet_north_low_1_2_shape, 18.77 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

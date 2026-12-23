@@ -1,0 +1,9 @@
+partdown 2
+part "Dirt drive and yard" {
+  material "Soil" (density: 0.0015 g/mm3)
+  color "#cbb9a4"
+  bought
+  // edges from the 1998 shots near the house and from the aerial further out
+  shape = import("dirt.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

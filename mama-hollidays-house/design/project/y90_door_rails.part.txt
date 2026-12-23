@@ -1,0 +1,19 @@
+partdown 2
+part "Dark green rails by the front door, about 1990" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#3f5a4c"
+  made by saw then "nail" then coat
+  or made by cnc_router
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  // the same rails before the blue paint
+
+  // blue bottom rails under the two narrow screens
+  sketch rails_shape on xy(44.6 * k) {
+    s0 = rect(18.4 * k, 0.55 * k, center: [198.1 * k, -71.43 * k])
+    s1 = rect(17.8 * k, 0.55 * k, center: [254.4 * k, -71.43 * k])
+  }
+  rails = extrude(rails_shape, 2.6 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 2
+part "Old stack pipe" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#6a4636"
+  made by bend
+  or made by weld
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  pipe = tube(along: [[261.5 * k, 512.2 * k, 136 * k], [260 * k, 512.2 * k, 44 * k], [246.5 * k, 513.5 * k, 33 * k], [245 * k, 513.5 * k, 8 * k]], d: 4.4 * k, bend: 4 * k)
+  joints = tube(along: [[260.8 * k, 512.2 * k, 92 * k], [260.8 * k, 512.2 * k, 95 * k]], d: 5.8 * k, bend: 0)
+  joint_low = tube(along: [[260.2 * k, 512.2 * k, 46.5 * k], [260.2 * k, 512.2 * k, 49.5 * k]], d: 5.8 * k, bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

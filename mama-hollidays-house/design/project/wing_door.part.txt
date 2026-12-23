@@ -1,0 +1,21 @@
+partdown 2
+part "Blue side door on the back wing" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#6aa3b0"
+  made by saw then "nail" then coat
+  or made by cnc_router
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // screen door with its frame; no steps to it show in any photo
+  sketch casing_shape on yz(436.95 * k) {
+    s0 = rect(37 * k, 73.2 * k, center: [402.1 * k, 83.8 * k]) - rect(28.6 * k, 69.7 * k, center: [402.5 * k, 81.95 * k])
+  }
+  casing = extrude(casing_shape, 1.6 * k)
+  sketch leaf_shape on yz(436.2 * k) {
+    s0 = rect(28 * k, 68.8 * k, center: [402.5 * k, 82 * k]) - rect(22.6 * k, 38.2 * k, center: [402.5 * k, 95.1 * k]) - rect(22.6 * k, 22.6 * k, center: [402.5 * k, 62.3 * k])
+  }
+  leaf = extrude(leaf_shape, 1.4 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

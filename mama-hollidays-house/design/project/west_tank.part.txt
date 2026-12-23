@@ -1,0 +1,15 @@
+partdown 2
+part "Cream tank" {
+  material "Polyethylene" (density: 0.00095 g/mm3)
+  color "#ecd3a4"
+  made by mold
+  or made by weld
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  tank = tube(along: [[-248.21 * k, 339.65 * k, 61.62 * k], [-195.79 * k, 376.35 * k, 61.62 * k]], d: 41 * k, bend: 0)
+  cap = tube(along: [[-222 * k, 358 * k, 80.62 * k], [-222 * k, 358 * k, 85.02 * k]], d: 13 * k, bend: 0)
+  strap = tube(along: [[-250.18 * k, 338.27 * k, 61.62 * k], [-193.82 * k, 377.73 * k, 61.62 * k]], d: 33 * k, bend: 0)
+  fitting = tube(along: [[-193.9 * k, 377.67 * k, 61.62 * k], [-192.51 * k, 378.65 * k, 61.62 * k]], d: 4 * k, bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

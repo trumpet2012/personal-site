@@ -1,0 +1,47 @@
+partdown 2
+part "Loose bricks by the chimney" {
+  material "Clay brick" (density: 0.0019 g/mm3)
+  color "#8d4c3c"
+  made by "lay brick"
+  or made by cast
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  sketch brick_1_shape on xy(12 * k) {
+    s0 = polygon(scaled([[458.28, 183.25], [464.85, 185.65], [463.72, 188.75], [457.15, 186.35]], by: k))
+  }
+  brick_1 = extrude(brick_1_shape, 2 * k)
+  sketch brick_2_shape on xy(11.6 * k) {
+    s0 = polygon(scaled([[466.69, 208.19], [468.5, 214.95], [465.31, 215.81], [463.5, 209.05]], by: k))
+  }
+  brick_2 = extrude(brick_2_shape, 2 * k)
+  sketch brick_3_shape on xy(13 * k) {
+    s0 = polygon(scaled([[487.14, 150.32], [493.21, 146.82], [494.86, 149.68], [488.79, 153.18]], by: k))
+  }
+  brick_3 = extrude(brick_3_shape, 2 * k)
+  sketch brick_4_shape on xy(12.4 * k) {
+    s0 = polygon(scaled([[487.01, 168.26], [491.51, 173.62], [488.99, 175.74], [484.49, 170.38]], by: k))
+  }
+  brick_4 = extrude(brick_4_shape, 2 * k)
+  sketch brick_5_shape on xy(11.5 * k) {
+    s0 = polygon(scaled([[458.66, 212.05], [465.63, 212.66], [465.34, 215.95], [458.37, 215.34]], by: k))
+  }
+  brick_5 = extrude(brick_5_shape, 2 * k)
+  sketch brick_6_shape on xy(14 * k) {
+    s0 = polygon(scaled([[493.68, 116.14], [497.18, 122.21], [494.32, 123.86], [490.82, 117.79]], by: k))
+  }
+  brick_6 = extrude(brick_6_shape, 2 * k)
+  sketch brick_7_shape on xy(12 * k) {
+    s0 = polygon(scaled([[468.19, 175.31], [474.95, 173.5], [475.81, 176.69], [469.05, 178.5]], by: k))
+  }
+  brick_7 = extrude(brick_7_shape, 2 * k)
+  sketch brick_8_shape on xy(13 * k) {
+    s0 = polygon(scaled([[460.38, -59.51], [465.74, -55.01], [463.62, -52.49], [458.26, -56.99]], by: k))
+  }
+  brick_8 = extrude(brick_8_shape, 2 * k)
+  sketch brick_9_shape on xy(12.6 * k) {
+    s0 = polygon(scaled([[464.13, -48.02], [470.47, -50.97], [471.87, -47.98], [465.53, -45.03]], by: k))
+  }
+  brick_9 = extrude(brick_9_shape, 2 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

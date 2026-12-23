@@ -1,0 +1,9 @@
+partdown 2
+part "Broken bricks round the oak" {
+  material "Clay brick" (density: 0.0019 g/mm3)
+  color "#96543f"
+  bought
+  // the ring seen in the front photo and the oak close-up, brick by brick placing is an estimate
+  shape = import("oak_bricks.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

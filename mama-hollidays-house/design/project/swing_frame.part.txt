@@ -1,0 +1,17 @@
+partdown 2
+part "Swing frame" {
+  material "Steel tube" (density: 0.00785 g/mm3)
+  color "#e3dcc4"
+  made by bend then weld
+  or made by saw then weld
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  leg_1 = tube(along: [[-226 * k, -25 * k, 16.72 * k], [-229 * k, -57 * k, 77.3 * k]], d: 2.2 * k, wall: 0.083 * k, bend: 0)
+  leg_2 = tube(along: [[-232 * k, -84 * k, 17.31 * k], [-229 * k, -57 * k, 77.3 * k]], d: 2.2 * k, wall: 0.083 * k, bend: 0)
+  leg_3 = tube(along: [[-170 * k, -37 * k, 17.13 * k], [-175 * k, -67 * k, 77.3 * k]], d: 2.2 * k, wall: 0.083 * k, bend: 0)
+  leg_4 = tube(along: [[-175 * k, -95 * k, 17.46 * k], [-175 * k, -67 * k, 77.3 * k]], d: 2.2 * k, wall: 0.083 * k, bend: 0)
+  brace_near = tube(along: [[-172.5 * k, -52 * k, 48.56 * k], [-175 * k, -81 * k, 48.73 * k]], d: 1.6 * k, wall: 0.065 * k, bend: 0)
+  brace_far = tube(along: [[-227.5 * k, -41 * k, 48.36 * k], [-230.5 * k, -70.5 * k, 48.66 * k]], d: 1.6 * k, wall: 0.065 * k, bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

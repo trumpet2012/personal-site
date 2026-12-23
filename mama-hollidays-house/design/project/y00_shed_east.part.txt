@@ -1,0 +1,32 @@
+partdown 2
+part "White shed east of the house" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#e4e4de"
+  made by saw then "nail" then coat
+  or made by cnc_router
+  // every number below is an inch, measured from the photos of the brick house; x runs east from the garage, y to the back, z up from the floor
+  let k = 25.4
+
+  // gable ends face the house and the east; it shows in five photos
+  sketch sides_shape on yz(1355.85 * k) {
+    s0 = rect(2 * k, 75.47 * k, center: [251.04 * k, -7.73 * k])
+    s1 = rect(2 * k, 75.47 * k, center: [320.97 * k, -7.73 * k])
+  }
+  sides = extrude(sides_shape, 132.7 * k)
+  sketch west_end_shape on yz(1355.85 * k) {
+    s0 = polygon(scaled([[250.04, -45.47], [321.97, -45.47], [321.97, 30], [286, 60], [250.04, 30]], by: k))
+  }
+  west_end = extrude(west_end_shape, 2 * k)
+  sketch east_end_shape on yz(1486.56 * k) {
+    s0 = polygon(scaled([[250.04, -45.47], [321.97, -45.47], [321.97, 30], [286, 60], [250.04, 30]], by: k))
+  }
+  east_end = extrude(east_end_shape, 2 * k)
+
+  // door toward the house
+  sketch door_shape on yz(1354.65 * k) {
+    s0 = rect(34 * k, 68 * k, center: [286 * k, -3.47 * k])
+  }
+  door = extrude(door_shape, 1.2 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

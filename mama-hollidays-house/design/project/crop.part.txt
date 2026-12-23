@@ -1,0 +1,9 @@
+partdown 2
+part "Field across the road" {
+  material "Soil" (density: 0.0015 g/mm3)
+  color "#66773f"
+  bought
+  // edges from the aerial
+  shape = import("crop.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 2
+part "Green bands on the yellow tank" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#3f8f72"
+  made by bend
+  or made by cut
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  band_1 = tube(along: [[963.14 * k, -333.98 * k, 60.39 * k], [964.95 * k, -335.85 * k, 60.39 * k]], d: 43.9 * k, wall: 0.35 * k, bend: 0)
+  band_2 = tube(along: [[979.12 * k, -350.52 * k, 60.39 * k], [980.93 * k, -352.39 * k, 60.39 * k]], d: 43.9 * k, wall: 0.35 * k, bend: 0)
+  band_3 = tube(along: [[995.17 * k, -367.14 * k, 60.39 * k], [996.97 * k, -369.01 * k, 60.39 * k]], d: 43.9 * k, wall: 0.35 * k, bend: 0)
+  band_4 = tube(along: [[1011.07 * k, -383.61 * k, 60.39 * k], [1012.88 * k, -385.48 * k, 60.39 * k]], d: 43.9 * k, wall: 0.35 * k, bend: 0)
+  band_5 = tube(along: [[1027.05 * k, -400.15 * k, 60.39 * k], [1028.86 * k, -402.02 * k, 60.39 * k]], d: 43.9 * k, wall: 0.35 * k, bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
