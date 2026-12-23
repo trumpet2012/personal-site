@@ -17,7 +17,8 @@ button{font:600 16px/1 "Public Sans",system-ui,sans-serif;color:inherit;cursor:p
 .top{background:var(--blue);color:#fff;padding:16px max(16px,3vw) 0}
 .top>*{max-width:1240px;margin-inline:auto}
 .head{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;justify-content:space-between;padding-bottom:12px}
-.head a{color:#fff}.head p{flex-basis:100%}
+.head a{color:#fff}.head .walk{justify-self:start;margin-top:8px;padding:0 18px;background:#fff;color:#173f49;font-weight:600;line-height:44px;text-decoration:none}
+#here{display:inline-block;margin-top:10px;font-weight:600;color:inherit;text-underline-offset:3px;line-height:44px}.head p{flex-basis:100%}
 #stage{position:relative;height:min(58vh,720px);min-height:300px;background:var(--deep);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 #gl{position:absolute;inset:0;width:100%;height:100%}
 #pane{position:absolute;overflow:hidden;pointer-events:none}
@@ -82,7 +83,7 @@ dialog button{flex:none}dialog div{padding:12px 16px;display:flex;gap:16px;justi
 </style></head><body>
 <div class="top">
  <div class="head"><h1>Mama Holliday’s old house</h1><a href="../">Trent Holliday</a>
-  <p>My great-grandparents’ farmhouse, rebuilt in 3D from family photos and a video from July 20, 1998, the last one before it was torn down. Pick a photo to see the model from the same spot, or pick a year to see what changed.</p></div>
+  <p>My great-grandparents’ farmhouse, rebuilt in 3D from family photos and a video from July 20, 1998, the last one before it was torn down. Pick a photo to see the model from the same spot, or pick a year to see what changed.</p><a class="walk" href="explore/">Walk around the farm</a></div>
  <div id="stage"><canvas id="gl" style="visibility:hidden"></canvas><div id="pane"><img id="photo" alt=""></div><div id="bar" style="display:none"></div><span class="tag" id="tp">Photo</span><span class="tag" id="tm" style="display:none">Model</span><div id="pins"></div><div id="load" role="status">Loading the model</div></div>
  <div class="tools">
   <div class="seg" id="modes" role="group" aria-label="How to compare"><button data-m="wipe">Slide</button><button data-m="fade">Fade</button><button data-m="side">Side by side</button><button data-m="free">Look around</button></div>
@@ -94,7 +95,7 @@ dialog button{flex:none}dialog div{padding:12px 16px;display:flex;gap:16px;justi
 </div>
 <div class="band">
  <div id="strip" aria-label="Photos and video frames"></div>
- <div id="info"><div><h2 id="name"></h2><p id="text"></p><small id="file"></small></div><div><div class="when" id="when"></div><div id="nav"><button id="prev">Previous</button><button id="next">Next</button></div></div></div>
+ <div id="info"><div><h2 id="name"></h2><p id="text"></p><small id="file"></small><br><a id="here">Stand here and look around</a></div><div><div class="when" id="when"></div><div id="nav"><button id="prev">Previous</button><button id="next">Next</button></div></div></div>
 </div>
 <div class="band" id="changes"><h2>What changed on the house</h2><p>Only changes that a photo proves are shown. Pick a stage to see it on the model.</p><div id="eras"></div></div>
 <div class="band"><h2>Other photos used</h2><p>These helped with shapes, colors and the land. Their camera spots were not worked out, so the model can't be lined up with them.</p><div id="more"></div></div>
@@ -131,7 +132,7 @@ function between(a,b,t){const pa=[a.eye[0]-HOUSE[0],a.eye[1]-HOUSE[1]],pb=[b.eye
  return{eye:[HOUSE[0]+Math.cos(g)*R,HOUSE[1]+Math.sin(g)*R,lerp(a.eye[2],b.eye[2],t)],yaw:a.yaw+turn(a.yaw,b.yaw)*t,pit:lerp(a.pit,b.pit,t),rol:lerp(a.rol,b.rol,t),f:lerp(a.f,b.f,t),cx:lerp(a.cx,b.cx,t),cy:lerp(a.cy,b.cy,t)}}
 function start(from){anim=from&&ready&&!calm?{from,t0:performance.now(),ms:1100}:null;dirty=true}
 function go(i,m){const from=cam;cur=(i+S.length)%S.length;const s=S[cur];zoom=1;pan=[0,0];if(m)mode=m;else if(mode==='free')mode='wipe';
- leaves=s.id!=='photo4488';skip=s.skip||[];setEra(s.era);$('leaves').checked=leaves;$('photo').src=s.img;$('photo').alt=s.label;$('name').textContent=s.label;$('text').textContent=s.text;$('when').textContent=s.when;$('file').textContent='From '+(s.file||'');
+ leaves=s.id!=='photo4488';skip=s.skip||[];setEra(s.era);$('leaves').checked=leaves;$('photo').src=s.img;$('photo').alt=s.label;$('name').textContent=s.label;$('text').textContent=s.text;$('when').textContent=s.when;$('file').textContent='From '+(s.file||'');$('here').href='explore/#'+s.id;
  [...$('strip').children].forEach((b,j)=>{b.setAttribute('aria-current',j===cur);if(j===cur){const q=$('strip');q.scrollTo({left:b.offsetLeft-q.offsetLeft-q.clientWidth/2+66,behavior:calm||!from?'auto':'smooth'})}});
  if(location.hash.slice(1)!==s.id)history.replaceState(null,'','#'+s.id);start(from);ui()}
 function setMode(m){if(m===mode)return;const from=cam;if(m==='free'){const s=S[cur],c=s.cam,cp=Math.cos(c[4]),fw=[-Math.sin(c[3])*cp,Math.cos(c[3])*cp,Math.sin(c[4])];dist=Math.max(250,(HOUSE[0]-c[0])*fw[0]+(HOUSE[1]-c[1])*fw[1]);pivot=[0,1,2].map(k=>c[k]+fw[k]*dist);cam={...cam,yaw:c[3],pit:Math.min(c[4],-.02)}}
