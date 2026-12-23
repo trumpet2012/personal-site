@@ -132,7 +132,7 @@ function between(a,b,t){const pa=[a.eye[0]-HOUSE[0],a.eye[1]-HOUSE[1]],pb=[b.eye
  return{eye:[HOUSE[0]+Math.cos(g)*R,HOUSE[1]+Math.sin(g)*R,lerp(a.eye[2],b.eye[2],t)],yaw:a.yaw+turn(a.yaw,b.yaw)*t,pit:lerp(a.pit,b.pit,t),rol:lerp(a.rol,b.rol,t),f:lerp(a.f,b.f,t),cx:lerp(a.cx,b.cx,t),cy:lerp(a.cy,b.cy,t)}}
 function start(from){anim=from&&ready&&!calm?{from,t0:performance.now(),ms:1100}:null;dirty=true}
 function go(i,m,from=cam){cur=(i+S.length)%S.length;const s=S[cur];zoom=1;pan=[0,0];if(m)mode=m;else if(mode==='free')mode='wipe';
- leaves=s.id!=='photo4488';skip=s.skip||[];setEra(s.era);$('leaves').checked=leaves;$('photo').src=s.img;$('photo').alt=s.label;$('name').textContent=s.label;$('text').textContent=s.text;$('when').textContent=s.when;$('file').textContent='From '+(s.file||'');$('here').href='explore/#'+s.id;
+ leaves=s.id!=='photo4488';skip=s.skip||[];setEra(s.era);$('leaves').checked=leaves;/* the old model stays up until the new one is drawn, so hide the new photo until then */if(ready)$('photo').style.opacity=0;$('photo').src=s.img;$('photo').alt=s.label;$('name').textContent=s.label;$('text').textContent=s.text;$('when').textContent=s.when;$('file').textContent='From '+(s.file||'');$('here').href='explore/#'+s.id;
  [...$('strip').children].forEach((b,j)=>{b.setAttribute('aria-current',j===cur);if(j===cur){const q=$('strip');q.scrollTo({left:b.offsetLeft-q.offsetLeft-q.clientWidth/2+66,behavior:calm||!from?'auto':'smooth'})}});
  if(location.hash.slice(1)!==s.id)history.replaceState(null,'','#'+s.id);start(from);ui()}
 function setMode(m){if(m===mode)return;const from=cam;if(m==='free'){const s=S[cur],c=s.cam,cp=Math.cos(c[4]),fw=[-Math.sin(c[3])*cp,Math.cos(c[3])*cp,Math.sin(c[4])];dist=Math.max(250,(HOUSE[0]-c[0])*fw[0]+(HOUSE[1]-c[1])*fw[1]);pivot=[0,1,2].map(k=>c[k]+fw[k]*dist);cam={...cam,yaw:c[3],pit:Math.min(c[4],-.02)}}
@@ -170,9 +170,12 @@ function layout(t){const s=S[cur],im=$('photo'),free=mode==='free',pn=pane(0),r=
  place($('pane'),...pn);place(im,r.x-pn[0],r.y-pn[1],r.w,r.h);im.style.clipPath=mode==='wipe'?`inset(0 ${Math.max(0,r.x+r.w-x)}px 0 0)`:'none';im.style.opacity=free?0:(mode==='fade'&&ready?1-mix:1)*(ready&&anim?Math.max(0,(t-.75)*4):1);
  $('bar').style.display=mode==='wipe'&&ready?'':'none';$('bar').style.left=x+'px';$('tm').style.display=free||!ready?'none':'';$('tp').textContent=free?'Drag to turn, scroll or pinch to zoom. Each dot is where a picture was taken.':s.kind==='frame'?'Video frame':'Photo';$('pins').style.display=free?'':'none'}
 function pins(c,b){[...$('pins').children].forEach((e,i)=>{const s=S[i].cam,d=[0,1,2].map(k=>s[k]-c.eye[k]),z=d[0]*b.fw[0]+d[1]*b.fw[1]+d[2]*b.fw[2],dot=v=>d[0]*v[0]+d[1]*v[1]+d[2]*v[2],x=c.cx+c.f*dot(b.R)/z,y=c.cy-c.f*dot(b.Up)/z;const on=z>60&&x>0&&x<W&&y>0&&y<H;e.style.display=on?'':'none';if(on){e.style.left=x+'px';e.style.top=y+'px'}})}
-function frame(now){requestAnimationFrame(frame);if(!seen||!dirty&&!anim&&!more||view?.busy())return;if(dirty||anim)moved=now;dirty=false;let t=1,to=mode==='free'?freePose():pose(S[cur]);if(anim){t=Math.min(1,(now-anim.t0)/anim.ms);const e=t*t*(3-2*t);cam=between(anim.from,to,e);if(t>=1){anim=null;cam=to}}else cam=to;
- const b=view?draw(cam):null;layout(t);if(mode==='free')pins(cam,b||basis(cam))}
-new ResizeObserver(()=>{W=stage.clientWidth;H=stage.clientHeight;dpr=Math.min(2,devicePixelRatio||1,Math.sqrt(2.4e6/(W*H)));cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);dirty=true}).observe(stage);
+function frame(now){requestAnimationFrame(frame);if(!seen||!dirty&&!anim&&!more||view?.busy())return;
+ /* a new size clears the canvas, so set it only when a picture follows */
+ const cw=Math.round(W*dpr),ch=Math.round(H*dpr);if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch}
+ if(dirty||anim)moved=now;dirty=false;let t=1,to=mode==='free'?freePose():pose(S[cur]);if(anim){t=Math.min(1,(now-anim.t0)/anim.ms);const e=t*t*(3-2*t);cam=between(anim.from,to,e);if(t>=1){anim=null;cam=to}}else cam=to;
+ const b=view?draw(cam):null;if(view&&!view.current)return;layout(t);if(mode==='free')pins(cam,b||basis(cam))}
+new ResizeObserver(()=>{W=stage.clientWidth;H=stage.clientHeight;dpr=Math.min(2,devicePixelRatio||1,Math.sqrt(2.4e6/(W*H)));dirty=true}).observe(stage);
 const h0=S.findIndex(s=>s.id===location.hash.slice(1));go(h0<0?0:h0);requestAnimationFrame(frame);
 /* the model */
 try{if(!view)throw Error(vErr);

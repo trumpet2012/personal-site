@@ -156,14 +156,16 @@ export function makeView(cv,D){
  return{gl,passes:PASSES,
   load(q,c){vao=gl.createVertexArray();gl.bindVertexArray(vao);const put=(l,a)=>{gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);gl.enableVertexAttribArray(l)};put(0,q);gl.vertexAttribPointer(0,3,gl.UNSIGNED_SHORT,false,8,0);put(1,c);gl.vertexAttribIPointer(1,1,gl.UNSIGNED_BYTE,1,0);
    const px=new Uint8Array(1024);D.palette.forEach((p,i)=>px.set([...p,255],i*4));gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,256,1,0,gl.RGBA,gl.UNSIGNED_BYTE,px);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);key=sunKey=skyKey=''},
+  /* true once the canvas shows the view last given to draw */
+  get current(){return quickDone},
   /* true while the graphics chip still works on the last step */
   busy(){if(fence&&gl.getSyncParameter(fence,gl.SYNC_STATUS)===gl.UNSIGNALED)return true;if(fence)gl.deleteSync(fence);fence=null;return false},
   /* v: eye,b(asis),K,Z,box(scissor px),show[],sun,still. Does one step. Returns true while there is more to do */
   draw(v){const more=step(v);fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();return more}};
  function step(v){sun=v.sun||sun;const s=v.show.map(x=>x?1:0).join(''),sk=sun.join()+s,k=[v.eye,v.b.fw,v.b.R,v.K,v.box,cv.width,cv.height,v.haze,v.expo,v.dry,v.fog,sk].join();
+   if(k!==key){key=k;count=0;quickDone=false}
    if(vao&&sk!==sunKey){sunKey=sk;sunTodo=[0,1]}
    if(sunTodo.length){shadow(sunTodo.shift(),axes(norm(sun)),v.show);return true}
-   if(k!==key){key=k;count=0;quickDone=false}
    const cut=()=>{gl.enable(gl.SCISSOR_TEST);gl.scissor(...v.box)};
    if(!quickDone){gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.disable(gl.SCISSOR_TEST);gl.clearColor(.09,.25,.29,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);cut();picture(v,true,[0,0],[0,1]);quickDone=true;return !!vao&&canAdd}
    if(count>=PASSES||!canAdd||!vao)return false;if(!v.still)return true;
