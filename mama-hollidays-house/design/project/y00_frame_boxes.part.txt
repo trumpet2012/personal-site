@@ -1,0 +1,19 @@
+partdown 2
+part "Cardboard boxes in the new house" {
+  material "Cardboard" (density: 0.0002 g/mm3)
+  color "#a9845a"
+  made by cut
+  // every number below is an inch; x runs east from the garage, y to the back, z up from the floor
+  // a tall box and a long flat box stand among the studs in the video. The rooms are guesses
+  let k = 25.4
+  sketch tall_shape on xy(0.1 * k) {
+    s0 = rect(26 * k, 12 * k, center: [703 * k, 66 * k])
+  }
+  tall = extrude(tall_shape, 72 * k)
+  sketch long_shape on xy(0.1 * k) {
+    s0 = rect(80 * k, 17 * k, center: [600 * k, 243.5 * k])
+  }
+  long = extrude(long_shape, 7 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

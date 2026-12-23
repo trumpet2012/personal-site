@@ -235,6 +235,62 @@
    ]
   },
   {
+   "id": "y95",
+   "tab": "September 1995",
+   "when": "September 3, 1995",
+   "title": "A family gathering",
+   "how": "The date is printed on the video.",
+   "now": [
+    "The porch and its screens already look as they do in 1998. The front door still looks dark, not blue.",
+    "The swing and the long picnic table stand nearer the porch and the oak than in 1998.",
+    "A white bucket leans on the oak, and a white trash can stands by the corner of the porch.",
+    "White cotton is open in the field across the road."
+   ],
+   "unseen": "Bushes hide the front steps, so they keep their look from about 1990. The back of the house is not in the video, so it keeps its 1998 look.",
+   "photos": [
+    {
+     "img": "img/sep1995porch.jpg",
+     "file": "1995 September 3 - Family gathering, checking on cotton field.mov"
+    },
+    {
+     "img": "img/sep1995cotton.jpg",
+     "file": "1995 September 3 - Family gathering, checking on cotton field.mov"
+    }
+   ],
+   "go": "sep1995porch",
+   "show": [
+    "y95_picnic_table",
+    "y95_swing_frame",
+    "y95_swing_seat",
+    "y95_slats",
+    "y95_trash_can",
+    "y95_trash_bag",
+    "y95_bucket",
+    "y90_steps",
+    "y90_step_rails",
+    "y90_front_door",
+    "y90_door_rails"
+   ],
+   "hide": [
+    "door_bay_rails",
+    "front_door",
+    "front_steps",
+    "step_shadow",
+    "step_rails",
+    "porch_pot",
+    "west_tank",
+    "west_tank_chassis",
+    "west_tank_wheels",
+    "west_tank_wheels_hubs",
+    "burnt_heap",
+    "brush_pile",
+    "brick_heap",
+    "picnic_table",
+    "swing_frame",
+    "swing_seat"
+   ]
+  },
+  {
    "id": "y98",
    "tab": "July 1998",
    "when": "July 20, 1998",
@@ -262,26 +318,42 @@
    "hide": []
   },
   {
-   "id": "after",
-   "tab": "After",
-   "when": "1998 to 2000",
-   "title": "The house is gone",
-   "how": "The dates come from the last video of the old house and the first of the new one.",
+   "id": "jan00",
+   "tab": "January 2000",
+   "when": "January 16, 2000",
+   "title": "A new house going up",
+   "how": "The date is printed on the video.",
    "now": [
-    "Only the yard is left where the house stood.",
-    "The big oak still stands, with damaged bark.",
-    "Two white sheds are there.",
-    "Yellow boards mark out the new house. The model leaves them out."
+    "The old house is gone. The walls of the new house stand in its place, with no roof, windows or brick yet.",
+    "Wood sheets cover the outside walls. Inside are rooms of bare pine studs.",
+    "The roof trusses lie stacked in the yard.",
+    "A blue tarp covers a pile of lumber, next to a pile of sand."
    ],
-   "unseen": "",
+   "unseen": "The back of the house is not in the video, so its openings come from later photos. The inside walls are partly guesses.",
    "photos": [
     {
-     "img": "img/ev7138.jpg",
-     "file": "HollidayPhotoScans_79.jpg"
+     "img": "img/jan2000trusses.jpg",
+     "file": "2000 January 16 - Construction site of Mema and Grandaddy's new house.mov"
+    },
+    {
+     "img": "img/jan2000rooms.jpg",
+     "file": "2000 January 16 - Construction site of Mema and Grandaddy's new house.mov"
     }
    ],
-   "go": "",
+   "go": "jan2000trusses",
    "show": [
+    "y00_frame_blocks",
+    "y00_frame_boards",
+    "y00_frame_boxes",
+    "y00_frame_dirt",
+    "y00_frame_sand",
+    "y00_frame_sheet_lines",
+    "y00_frame_sheets",
+    "y00_frame_shower",
+    "y00_frame_studs",
+    "y00_frame_tarp",
+    "y00_frame_trusses",
+    "y00_frame_under",
     "y00_shed_east",
     "y00_shed_east_laps",
     "y00_shed_east_roof"
@@ -415,7 +487,8 @@
     "porch_window_west_bars",
     "porch_window_east",
     "porch_window_east_glass",
-    "porch_window_east_bars"
+    "porch_window_east_bars",
+    "grass_tufts"
    ]
   },
   {
@@ -1141,6 +1214,50 @@
    ]
   },
   {
+   "era": "y95",
+   "haze": 0.8,
+   "id": "sep1995porch",
+   "label": "Porch, table and oak",
+   "kind": "frame",
+   "when": "September 3, 1995, 3:02 PM",
+   "text": "The screened porch, the bushes and the long picnic table. People are left out of the model.",
+   "file": "1995 September 3 - Family gathering, checking on cotton field.mov",
+   "img": "img/sep1995porch.jpg",
+   "w": 640,
+   "h": 480,
+   "cam": [
+    -269.962872470632,
+    -365.7732628030866,
+    74.93749205090701,
+    -1.0773445892622309,
+    -0.13135317729883936,
+    -0.02411522927545396,
+    774.8898094150642
+   ]
+  },
+  {
+   "era": "y95",
+   "haze": 0.8,
+   "id": "sep1995swing",
+   "label": "Swing and west porch corner",
+   "kind": "frame",
+   "when": "September 3, 1995, 3:02 PM",
+   "text": "The yard swing, the west chimney and the porch roof. People are left out of the model.",
+   "file": "1995 September 3 - Family gathering, checking on cotton field.mov",
+   "img": "img/sep1995swing.jpg",
+   "w": 640,
+   "h": 480,
+   "cam": [
+    -236.87839854830463,
+    -316.80523297135153,
+    73.89670140705863,
+    -0.8299443166130756,
+    -0.10339934977425014,
+    -0.022395820983947594,
+    726.4107184740446
+   ]
+  },
+  {
    "era": "y76",
    "haze": 0.62,
    "id": "photo5719",
@@ -1391,6 +1508,83 @@
    "dry": 1,
    "expo": 0.82,
    "fog": 0.3
+  },
+  {
+   "era": "jan00",
+   "haze": 0.8,
+   "id": "jan2000trusses",
+   "label": "Roof trusses and front wall",
+   "kind": "frame",
+   "when": "January 16, 2000",
+   "text": "The stacked trusses, the sand pile, and the block wall of the front porch. The trees in the video are bare, so their leaves are left out of this view.",
+   "file": "2000 January 16 - Construction site of Mema and Grandaddy's new house.mov",
+   "img": "img/jan2000trusses.jpg",
+   "w": 640,
+   "h": 480,
+   "cam": [
+    226.17695799946057,
+    -483.99703705652155,
+    71.91847280680408,
+    -0.6634180727853854,
+    -0.06351587212089779,
+    -0.03181871182643458,
+    755.2316026887024
+   ],
+   "skip": [
+    "lawn_blades",
+    "trees_leaves",
+    "treeline"
+   ]
+  },
+  {
+   "era": "jan00",
+   "haze": 0.8,
+   "id": "jan2000kitchen",
+   "label": "Kitchen wall and tarp",
+   "kind": "frame",
+   "when": "January 16, 2000",
+   "text": "The kitchen window opening, the front door opening and the blue tarp.",
+   "file": "2000 January 16 - Construction site of Mema and Grandaddy's new house.mov",
+   "img": "img/jan2000kitchen.jpg",
+   "w": 640,
+   "h": 480,
+   "cam": [
+    226.17695799946057,
+    -483.99703705652155,
+    71.91847280680408,
+    -0.005600083276830245,
+    -0.06299068253725772,
+    -0.007066638993635398,
+    755.2316026887024
+   ],
+   "skip": [
+    "lawn_blades"
+   ]
+  },
+  {
+   "era": "jan00",
+   "haze": 0.8,
+   "id": "jan2000garage",
+   "label": "Garage wall and kitchen",
+   "kind": "frame",
+   "when": "January 16, 2000",
+   "text": "The garage window openings and the long brace that props the wall.",
+   "file": "2000 January 16 - Construction site of Mema and Grandaddy's new house.mov",
+   "img": "img/jan2000garage.jpg",
+   "w": 640,
+   "h": 480,
+   "cam": [
+    226.17695799946057,
+    -483.99703705652155,
+    71.91847280680408,
+    0.2710407517660237,
+    -0.09286264968285625,
+    -0.008647234808832154,
+    755.2316026887024
+   ],
+   "skip": [
+    "lawn_blades"
+   ]
   },
   {
    "era": "y00",
@@ -1669,13 +1863,6 @@
    "text": "The oak and two white sheds. The yellow boards mark out the new house.",
    "file": "HollidayPhotoScans_79.jpg",
    "img": "img/more7138.jpg"
-  },
-  {
-   "label": "New house going up",
-   "when": "January 16, 2000",
-   "text": "Walls up, no roof yet. The date is printed on the video.",
-   "file": "2000 January 16 - Construction site of Mema and Grandaddy's new house.mov",
-   "img": "img/morejan2000.jpg"
   },
   {
    "label": "Front before the brick",

@@ -1,0 +1,9 @@
+partdown 2
+part "Pile of grey sand for the builders" {
+  material "Sand" (density: 0.0016 g/mm3)
+  color "#94836f"
+  bought
+  // shaped to match the video of January 16, 2000
+  shape = import("y00_frame_sand.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

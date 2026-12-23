@@ -1,0 +1,55 @@
+partdown 2
+part "Loose yellow pine boards" {
+  material "Pine" (density: 0.0005 g/mm3)
+  color "#d6c18a"
+  made by cut
+  // every number below is an inch; x runs east from the garage, y to the back, z up from the floor
+  // where the video of January 16, 2000 shows them
+  let k = 25.4
+  sketch on_porch_shape on xy(-12.9 * k) {
+    s0 = polygon(scaled([[556.04, -70.7], [700.04, -68.7], [699.96, -63.3], [555.96, -65.3]], by: k))
+    s1 = polygon(scaled([[560.06, -62.7], [690.06, -59.7], [689.94, -54.3], [559.94, -57.3]], by: k))
+    s2 = polygon(scaled([[640.02, -73], [806.02, -71], [805.98, -67], [639.98, -69]], by: k))
+    s3 = polygon(scaled([[585.06, -56], [780.06, -53], [779.94, -45], [584.94, -48]], by: k))
+  }
+  on_porch = extrude(on_porch_shape, 1.5 * k)
+  sketch on_porch_2_shape on xy(-11.3 * k) {
+    s0 = polygon(scaled([[600.08, -67.6], [740.08, -64.6], [739.92, -57.4], [599.92, -60.4]], by: k))
+  }
+  on_porch_2 = extrude(on_porch_2_shape, 1.5 * k)
+  sketch ground_boards_shape on xy(-20.72 * k) {
+    s0 = polygon(scaled([[196.19, -349.69], [390.19, -335.69], [389.81, -330.31], [195.81, -344.31]], by: k))
+    s1 = polygon(scaled([[196.17, -355.69], [388.17, -343.69], [387.83, -338.31], [195.83, -350.31]], by: k))
+    s2 = polygon(scaled([[210.17, -362.69], [380.17, -351.69], [379.83, -346.31], [209.83, -357.31]], by: k))
+  }
+  ground_boards = extrude(ground_boards_shape, 1.7 * k)
+  sketch ground_boards_2_shape on xy(-19.02 * k) {
+    s0 = polygon(scaled([[190.26, -353.99], [386.26, -340.99], [385.74, -333.01], [189.74, -346.01]], by: k))
+  }
+  ground_boards_2 = extrude(ground_boards_2_shape, 1.5 * k)
+  sketch sticks_shape on xy(-18.19 * k) {
+    s0 = polygon(scaled([[295.94, -399], [329.94, -401], [330.06, -399], [296.06, -397]], by: k))
+    s1 = polygon(scaled([[299.76, -407.17], [323.76, -412.17], [324.24, -409.83], [300.24, -404.83]], by: k))
+    s2 = polygon(scaled([[291.9, -385.2], [337.9, -389.2], [338.1, -386.8], [292.1, -382.8]], by: k))
+    s3 = polygon(scaled([[694.18, -152.69], [755.18, -148.69], [754.82, -143.31], [693.82, -147.31]], by: k))
+  }
+  sticks = extrude(sticks_shape, 1.2 * k)
+
+  // a long brace props the garage wall
+  sketch garage_brace_shape on yz(163 * k) {
+    s0 = polygon(scaled([[-183.44, -24.5], [-90.94, 79.5], [-92.06, 80.5], [-184.56, -23.5]], by: k))
+  }
+  garage_brace = extrude(garage_brace_shape, 3.5 * k)
+
+  // an offcut leans on the kitchen wall
+  sketch offcut_shape on xz(65.8 * k) {
+    s0 = polygon(scaled([[347, -22], [369, -22], [369, 40], [361, 40], [361, 14], [347, 14]], by: k))
+  }
+  offcut = extrude(offcut_shape, 0.6 * k)
+  sketch nailer_shape on xz(-4.8 * k) {
+    s0 = polygon(scaled([[792, 86], [808, 86], [808, 88.5], [801.5, 88.5], [801.5, 96], [798.5, 96], [798.5, 88.5], [792, 88.5]], by: k))
+  }
+  nailer = extrude(nailer_shape, 1.5 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

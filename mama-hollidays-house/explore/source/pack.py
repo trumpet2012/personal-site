@@ -47,8 +47,8 @@ cutrec=lambda rec,m:{k:v[np.repeat(m,3)] if k=='N' else v[m] for k,v in rec.item
 # Everything is cut into squares of land, so only what is in view gets drawn
 CELL=1700
 def cells(C):return np.floor((C[:,0]+700)/CELL).astype(int)*1000+np.floor((C[:,1]+800)/CELL).astype(int)
-MOVE={'swing_seat':'swing','yard_windmill':'mill','front_door':'door','front_door_screen':'door','front_door_mesh':'door','y90_front_door':'door'}
-SKIP={'crop_rows','cows_dark','cows_pale'}
+MOVE={'swing_seat':'swing','yard_windmill':'mill','front_door':'door','front_door_screen':'door','front_door_mesh':'door','y90_front_door':'door','y95_swing_seat':'swing95'}
+SKIP={'crop_rows','cows_dark','cows_pale','y00_frame_dirt'}  # the page draws the bare yard of January 2000 itself
 herd=[]
 for i,b in enumerate(B):
     s=slice(o,o+b['n']);o+=b['n'];P=np.array(b['lo'])+Q[s]*np.array(b['sc']);col=PAL[CI[s]];mask=sum(1<<k for k,e in enumerate(E) if i not in e['off'])
@@ -65,11 +65,11 @@ for i,b in enumerate(B):
         P=np.array(box([1,-70.8],[209,-70.8])+box([244,-70.8],[455,-70.8])+box([1.2,-71],[1.2,-1])+box([454.8,-71],[454.8,-1]),float);col=np.tile([58,60,57],(len(P),1)).astype(float);cls=11
     else:cls=M2C[b['mat']]
     if b['name'] in('road','road_line'):cls=7
-    if b['name']=='oak_bricks':cls=0
+    if b['name'] in('oak_bricks','y00_frame_sand'):cls=0
     N3,N,v=creased(P);UV,r=uv(P,N,cls,b['mat'],b['name'],v)
     if cls in(5,6,9) or b['name'] in('road','road_line'):ground.append((b['name'],P,cls,mask))
     new=b['name'].startswith('y00')
-    flag=(0 if new or b['name'].startswith('y50') else 1)|(2 if b['name'] in('siding_front','front_door_casing','front_door_dark') else 0)
+    flag=(0 if new or b['name'].startswith(('y50','y95')) else 1)|(2 if b['name'] in('siding_front','front_door_casing','front_door_dark') else 0)
     kind='glass' if cls==10 else 'screen' if cls==11 else 'ground' if cls in(5,6,9,7) else 'solid';rec=dict(P=P,N=N3,c=col,r=r,uv=UV,cls=np.full(len(P),cls|(flag<<8)))
     mv=MOVE.get(b['name'],'')
     ce=cells(P.mean(1)) if not mv else np.zeros(len(P),int)
@@ -77,7 +77,7 @@ for i,b in enumerate(B):
 # the herd, and the trunks of the trees that stand near enough to see
 def put_solid(P,cls,col,r=.5):
     N3,N,v=creased(P,.2);F=len(P);rec=dict(P=P,N=N3,c=np.broadcast_to(np.asarray(col,float),(F,3)).copy(),r=np.full(F,r),uv=P[...,[0,2]]/60,cls=np.full(F,cls));ce=cells(P.mean(1))
-    for c in np.unique(ce):groups.setdefault((63,int(c),'solid',''),[]).append(cutrec(rec,ce==c))
+    for c in np.unique(ce):groups.setdefault((127,int(c),'solid',''),[]).append(cutrec(rec,ce==c))
 print('cows',len(herd));shapes=[land.cow(p,k) for p,k in((0,1),(1,2),(1,3))]
 for k,(x,y,z,a,kind,c) in enumerate(herd):
     a+=np.pi*(k%2)+.3*np.sin(k*5.);S=shapes[k%3]*(1+.10*np.sin(k*2.7));P=np.stack([S[...,0]*np.cos(a)-S[...,1]*np.sin(a)+x,S[...,0]*np.sin(a)+S[...,1]*np.cos(a)+y,S[...,2]+z-.3],-1)
@@ -132,7 +132,7 @@ def crowns(T,per,rel):
         shade=(.50+.62*((p[:,2]+24)/h).clip(0,1))*tr.uniform(.82,1.12);base=(np.array([66,84,54]) if pine else np.array([[78,102,48],[88,108,52],[70,94,46]][tr.integers(3)]))*(1 if k==1 else .84)
         a=np.zeros(n,dtype=[('p','<f4',4),('n','i1',4),('c','u1',4)]);a['p'][:,:3]=p;a['p'][:,3]=h*rel*tr.uniform(.8,1.25,n);a['n'][:,:3]=np.round(nn*127);a['n'][:,3]=tr.integers(-127,127,n);a['c'][:,:3]=(base*shade[:,None]).clip(0,255);a['c'][:,3]=3 if pine else tr.integers(0,2);rec.append(a)
     return np.concatenate(rec)
-add_leaves(63,[('woods',crowns(wood[wood[:,3]==1],150,.10))]);add_leaves(63,[('far',crowns(wood[wood[:,3]<1],15,.36))],4)
+add_leaves(127,[('woods',crowns(wood[wood[:,3]==1],150,.10))]);add_leaves(127,[('far',crowns(wood[wood[:,3]<1],15,.36))],4)
 print('trees',len(wood),'sprays',sum(l['n'] for l in meta['leaves']))
 # ground map: height, lawn, litter for the land round the house; one for every distinct set of years
 SZ=2048;LO=np.array([-3850.,-3500.]);SP=7000.;K=SZ/SP
@@ -148,7 +148,7 @@ def rast(keep):
             if abs(d)<1e-9:continue
             u=((xx-q[0,0])*e2[1]-(yy-q[0,1])*e2[0])/d;v=((yy-q[0,1])*e1[0]-(xx-q[0,0])*e1[1])/d;ins=(u>=-.002)&(v>=-.002)&(u+v<=1.002);z=t[0,2]+u*(t[1,2]-t[0,2])+v*(t[2,2]-t[0,2]);h=H[y0:y1+1,x0:x1+1];c=C[y0:y1+1,x0:x1+1];w=ins&(z>h);h[w]=z[w];c[w]=7 if name.startswith('road') else cls if name!='grass_dry' else 60
     return H,C
-base,cb=rast(lambda m:m==63);y0,cy=rast(lambda m:m&32);miss=base<-1e8;print('no ground',miss.mean())
+base,cb=rast(lambda m:m==127);y0,cy=rast(lambda m:m&64);miss=base<-1e8;print('no ground',miss.mean())
 if miss.any():
     from scipy.ndimage import distance_transform_edt as edt
     ii=edt(miss,return_distances=False,return_indices=True);base=base[tuple(ii)];y0=np.where(y0<-1e8,base,y0)

@@ -1,0 +1,18 @@
+partdown 2
+part "Swing frame, 1995" {
+  material "Steel tube" (density: 0.00785 g/mm3)
+  color "#e3dcc4"
+  made by bend then weld
+  or made by saw then weld
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  // the same swing as in 1998, moved to where the video of September 3, 1995 shows it
+  let k = 29.21
+  leg_1 = tube(along: [[-112.5 * k, -64.9 * k, 16.72 * k], [-115.5 * k, -96.9 * k, 77.3 * k]], d: 2.2 * k, bend: 0)
+  leg_2 = tube(along: [[-118.5 * k, -123.9 * k, 17.31 * k], [-115.5 * k, -96.9 * k, 77.3 * k]], d: 2.2 * k, bend: 0)
+  leg_3 = tube(along: [[-56.5 * k, -76.9 * k, 17.13 * k], [-61.5 * k, -106.9 * k, 77.3 * k]], d: 2.2 * k, bend: 0)
+  leg_4 = tube(along: [[-61.5 * k, -134.9 * k, 17.46 * k], [-61.5 * k, -106.9 * k, 77.3 * k]], d: 2.2 * k, bend: 0)
+  brace_near = tube(along: [[-59 * k, -91.9 * k, 48.56 * k], [-61.5 * k, -120.9 * k, 48.73 * k]], d: 1.6 * k, bend: 0)
+  brace_far = tube(along: [[-114 * k, -80.9 * k, 48.36 * k], [-117 * k, -110.4 * k, 48.66 * k]], d: 1.6 * k, bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -4,7 +4,7 @@ This folder is the main copy of the 3D design. The website's model is built from
 
 | Path | What it is |
 | --- | --- |
-| `project/` | The design: 208 parts (`*.part.txt`), 38 meshes (`*.stl.txt`) and the assembly that places them (`main.asm.txt`). The other 7 files hold the 3D Builds app's title, tabs, views and preview. |
+| `project/` | The design: 227 parts (`*.part.txt`), 42 meshes (`*.stl.txt`) and the assembly that places them (`main.asm.txt`). The other 7 files hold the 3D Builds app's title, tabs, views and preview. |
 | `shapes/` | Saved triangles for the parts that are written as code, one STL file for each body. `made-from.json` records which version of each part they came from. |
 | `page.json` | The words, stages, photos and matched cameras that the photo page shows. |
 | `source/build.py` | Builds `model.json` and `data.json`. |
@@ -25,11 +25,14 @@ This folder is the main copy of the 3D design. The website's model is built from
 | `y50` | 1950s-60s |
 | `y76` | August 1976 |
 | `y90` | About 1990 |
+| `y95` | September 1995 |
 | `y98` | July 1998 |
-| `after` | The house is gone |
+| `jan00` | January 2000, the brick house going up |
 | `y00` | Since 2000, the brick house |
 
-A part whose name starts with `y50_`, `y76_`, `y90_` or `y00_` shows only in the stages that list it under `show` in `page.json`. Any other part shows in every stage that does not list it under `hide`.
+The `y00_frame_` parts are the walls, lumber and yard of January 2000.
+
+A part whose name starts with `y50_`, `y76_`, `y90_`, `y95_` or `y00_` shows only in the stages that list it under `show` in `page.json`. Any other part shows in every stage that does not list it under `hide`.
 
 ## Change something
 

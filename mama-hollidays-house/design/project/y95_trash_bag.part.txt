@@ -1,0 +1,14 @@
+partdown 2
+part "Dark bag in the trash can, 1995" {
+  material "Plastic sheet" (density: 0.00092 g/mm3)
+  color "#2f3230"
+  made by mold
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  sketch bag_shape on xz(77 * k) {
+    s0 = polygon(scaled([[-28, 33], [-19.9, 33], [-19.3, 35.5], [-19.6, 39.5], [-21.6, 40.3], [-22.4, 38.8], [-28, 37.5]], by: k))
+  }
+  bag = revolve(bag_shape, axis: y, at: -28 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

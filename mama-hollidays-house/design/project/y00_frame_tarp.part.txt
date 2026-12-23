@@ -1,0 +1,9 @@
+partdown 2
+part "Blue tarp over a pile of lumber" {
+  material "Plastic sheet" (density: 0.00092 g/mm3)
+  color "#4663cc"
+  bought
+  // shaped to match the video of January 16, 2000. What is under it does not show
+  shape = import("y00_frame_tarp.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

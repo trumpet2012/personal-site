@@ -1,0 +1,9 @@
+partdown 2
+part "Bare dirt round the new house" {
+  material "Soil" (density: 0.0015 g/mm3)
+  color "#a08b74"
+  bought
+  // the yard was worn to bare sand by the builders. Its outer edge is a guess
+  shape = import("y00_frame_dirt.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

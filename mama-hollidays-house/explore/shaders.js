@@ -73,7 +73,7 @@ void main(){vec3 V=normalize(eye-w),n=normalize(vn);if(dot(n,V)<0.)n=-n;float c=
 /* the ground: sand, short lawn and fallen leaves, mixed by a map with ragged edges */
 export const GROUND_FS=`
 precision highp float;precision highp sampler2DArray;
-in vec3 w,vn,col;in vec2 uv;in float rnd;flat in uint k;out vec4 o;uniform sampler2DArray tA,tN;uniform sampler2D gM,gX,gF;uniform vec3 gB,fB;uniform float newDrive;uniform vec2 worn;uniform vec3 eye;uniform vec4 foot[4];
+in vec3 w,vn,col;in vec2 uv;in float rnd;flat in uint k;out vec4 o;uniform sampler2DArray tA,tN;uniform sampler2D gM,gX,gF;uniform vec3 gB,fB;uniform float newDrive,dug;uniform vec2 worn;uniform vec3 eye;uniform vec4 foot[4];
 ${NOISE}${AIR}${LIGHT}
 vec3 tb(sampler2DArray t,vec2 p,float l,float m){return mix(texture(t,vec3(p,l)).rgb,texture(t,vec3(mat2(.8,.6,-.6,.8)*p*.73+.31,l)).rgb,m);}
 void main(){int c=int(k&255u);vec3 V=normalize(eye-w),ng=normalize(vn);if(ng.z<0.)ng=-ng;vec2 p=w.xy;float L=distance(eye,w),mac=f2(p*.0062),mid=f2(p*.034+5.),fin=f2(p*.21),mx=smoothstep(.35,.65,f2(p*.013+11.));vec3 cc;vec2 b;float rough=.94;
@@ -81,7 +81,7 @@ void main(){int c=int(k&255u);vec3 V=normalize(eye-w),ng=normalize(vn);if(ng.z<0
  else{vec2 u=(p-gB.xy)/gB.z;vec2 e=min(u,1.-u);float inn=smoothstep(0.,.05,min(e.x,e.y));vec4 m=texture(gM,u),xt=texture(gX,u)*inn;float base=1.;vec3 land=lin(texture(gF,(p+(vec2(mac,f2(p*.0062+40.))-.5)*160.-fB.xy)/fB.z).rgb);
   float lawn=mix(base,m.r,inn),dry=mix(clamp((land.r-land.g)*9.+.35,0.,1.),m.g,inn),lit0=m.b*inn;lawn*=1.-newDrive*m.a*inn;lawn=max(lawn,newDrive*smoothstep(560.,800.,p.y)*step(-700.,p.x));float lot=smoothstep(.25,.75,xt.a+(mid-.5)*.5);lawn*=1.-lot*(p.x<-900.?worn.x:worn.y)*.96;lot*=worn.x*step(p.x,-900.);
   float under=0.;for(int i=0;i<4;i++){vec4 f=foot[i];vec2 q=max(f.xy-p,p-f.zw);float d=max(q.x,q.y);under=max(under,1.-smoothstep(-6.,16.,d+10.*(mid-.5)));}
-  lawn*=1.-newDrive*xt.b*smoothstep(.44,.60,f2(p*.0115+21.))*.95;lawn=min(1.,lawn+lit0*.75);lawn*=1.-under*.95;lawn=smoothstep(.30,.72,lawn+(mid-.5)*.75+(fin-.5)*.35-.16*smoothstep(.55,.85,mac)*(.4+dry));
+  lawn*=1.-newDrive*mix(xt.b*smoothstep(.44,.60,f2(p*.0115+21.)),smoothstep(.05,.25,xt.b),dug)*.95;lawn=min(1.,lawn+lit0*.75);lawn*=1.-under*.95;lawn=smoothstep(.30,.72,lawn+(mid-.5)*.75+(fin-.5)*.35-.16*smoothstep(.55,.85,mac)*(.4+dry));
   float od=length(p-vec2(-48.,-350.));lit0=max(lit0,.72*smoothstep(165.,95.,od));
   float lt=smoothstep(.28,.75,lit0+(mid-.5)*.7+(fin-.5)*.3);
   vec3 S=tb(tA,p/64.,5.,mx),SN=tb(tN,p/64.,5.,mx),G=tb(tA,p/52.,6.,mx),GN=tb(tN,p/52.,6.,mx),F=tb(tA,p/58.,9.,mx),FN=tb(tN,p/58.,9.,mx);
@@ -109,12 +109,12 @@ void main(){vec4 t=texture(tL,uv);vec2 d=fwidth(uv)*1024.;float mip=max(0.,.5*lo
  vec3 r=lit(w,n,n,V,c,.52,0.,1.,1.);float s=max(dot(-V,sunDir),0.);o=vec4(haze(r,distance(eye,w)),a);}`;
 /* grass blades stay round the viewer: each clump wraps to the near side as you walk */
 export const GRASS_VS=`
-in vec4 seed;in vec2 root;out vec3 w,vn;out vec2 t;flat out vec4 g;uniform sampler2D gH,gM,gX;uniform vec3 gB,eye,look;uniform vec2 gZ;uniform float patchS,big,newDrive,cone;uniform vec2 worn;uniform vec4 foot[4];
+in vec4 seed;in vec2 root;out vec3 w,vn;out vec2 t;flat out vec4 g;uniform sampler2D gH,gM,gX;uniform vec3 gB,eye,look;uniform vec2 gZ;uniform float patchS,big,newDrive,dug,cone;uniform vec2 worn;uniform vec4 foot[4];
 ${NOISE}
 void main(){vec2 q=root*patchS,p=eye.xy+mod(q-eye.xy+patchS*.5,patchS)-patchS*.5;vec2 u=(p-gB.xy)/gB.z;
  vec3 to=vec3(p-eye.xy,gZ.x+gZ.y*.5-eye.z);float far=length(to);if(dot(to,look)<far*cone-90.||min(u.x,u.y)<.002||max(u.x,u.y)>.998){gl_Position=vec4(2.,2.,2.,1.);w=vec3(0);vn=vec3(0,0,1);t=vec2(0);g=vec4(0);return;}
  vec4 m=texture(gM,u);float mac=f2(p*.0062),mid=f2(p*.034+5.),fin=f2(p*.21);
- vec4 xt=texture(gX,u);float lawn=max(min(1.,m.r+m.b*.5),newDrive*smoothstep(560.,800.,p.y)*step(-700.,p.x))*(1.-newDrive*m.a)*(1.-smoothstep(.2,.5,xt.r+xt.g))*(1.-smoothstep(.3,.6,xt.a)*(p.x<-900.?worn.x:worn.y))*(1.-newDrive*xt.b*smoothstep(.44,.60,f2(p*.0115+21.))*.95),under=0.;for(int i=0;i<4;i++){vec4 f=foot[i];vec2 e=max(f.xy-p,p-f.zw);under=max(under,step(max(e.x,e.y),4.));}
+ vec4 xt=texture(gX,u);float lawn=max(min(1.,m.r+m.b*.5),newDrive*smoothstep(560.,800.,p.y)*step(-700.,p.x))*(1.-newDrive*m.a)*(1.-smoothstep(.2,.5,xt.r+xt.g))*(1.-smoothstep(.3,.6,xt.a)*(p.x<-900.?worn.x:worn.y))*(1.-newDrive*mix(xt.b*smoothstep(.44,.60,f2(p*.0115+21.)),smoothstep(.05,.25,xt.b),dug)*.95),under=0.;for(int i=0;i<4;i++){vec4 f=foot[i];vec2 e=max(f.xy-p,p-f.zw);under=max(under,step(max(e.x,e.y),4.));}
  lawn=smoothstep(.34,.80,lawn+(mid-.5)*.75+(fin-.5)*.35-.16*smoothstep(.55,.85,mac)*(.4+m.g))*(1.-under);float edge=1.-smoothstep(.36,.5,length(p-eye.xy)/patchS);if(big>1.)edge*=smoothstep(.07,.13,length(p-eye.xy)/patchS);
  float keep=step(seed.x*.98,lawn)*edge;if(keep<=0.){gl_Position=vec4(2.,2.,2.,1.);w=vec3(0);vn=vec3(0,0,1);t=vec2(0);g=vec4(0);return;}
  float z=(texture(gH,u).r)*gZ.y+gZ.x;float k=position.z,h=position.y,a=seed.y*6.283+k*2.4,r=fract(seed.z*7.3+k*.618),r2=fract(seed.w*5.1+k*.367);
@@ -149,15 +149,15 @@ void main(){vec2 u=p*.5+.5;vec3 c=film(texture(img,u*part).rgb);if(fade<1.)c=mix
 
 /* the crop across the road: leafy plants in rows, kept round the viewer like the grass */
 export const CROP_VS=`
-in vec4 seed;in vec2 root;out vec3 w,vn;out vec2 t;flat out vec4 g;uniform sampler2D gH,gX;uniform vec3 gB,eye,look;uniform vec2 gZ;uniform float patchS,cone,big;
+in vec4 seed;in vec2 root;out vec3 w,vn;out vec2 t;flat out vec4 g;uniform sampler2D gH,gX;uniform vec3 gB,eye,look;uniform vec2 gZ;uniform float patchS,cone,big,cotton;
 ${NOISE}
 void main(){vec2 q=root,p=eye.xy+mod(q-eye.xy+patchS*.5,patchS)-patchS*.5,u=(p-gB.xy)/gB.z;vec3 to=vec3(p-eye.xy,-eye.z);float far=length(to),crop=0.;if(dot(to,look)>far*cone-90.&&min(u.x,u.y)>.002&&max(u.x,u.y)<.998)crop=texture(gX,u).r;
  float edge=1.-smoothstep(.40,.49,length(p-eye.xy)/patchS);if(crop<.5||edge<.05||far<26.){gl_Position=vec4(2.,2.,2.,1.);w=vec3(0);vn=vec3(0,0,1);t=vec2(0);g=vec4(0);return;}
- float k=position.z,a=seed.x*6.283+k*2.39996,r=fract(seed.y*7.3+k*.618),r2=fract(seed.z*5.1+k*.367),H=(19.+12.*seed.w+8.*(f2(p*.006)-.5))*edge,hz=H*(.30+.66*sqrt(r)),rad=(3.+22.*sqrt(1.-r*r*.8)*sqrt(r2));vec2 d=vec2(cos(a),sin(a)),s=vec2(-d.y,d.x);
- float L=(3.6+2.8*r2)*(big>1.?big*1.15:1.),wd=.36*L;vec3 dir=normalize(vec3(d,.25-.75*position.y+.4*(r-.5))),b=vec3(p+d*rad*.55,texture(gH,u).r*gZ.y+gZ.x+hz)+dir*(position.y*L)+vec3(s,0.)*position.x*wd;
- w=b;vn=normalize(vec3(d*.35+s*position.x*.35,1.));t=position.xy;g=vec4(r,r2,hz/H,f2(p*.02));gl_Position=projectionMatrix*viewMatrix*vec4(b,1.);}`;
+ float k=position.z,a=seed.x*6.283+k*2.39996,r=fract(seed.y*7.3+k*.618),r2=fract(seed.z*5.1+k*.367),H=(19.+12.*seed.w+8.*(f2(p*.006)-.5))*edge,hz=H*(.30+.66*sqrt(r)),rad=(3.+22.*sqrt(1.-r*r*.8)*sqrt(r2));vec2 d=vec2(cos(a),sin(a)),s=vec2(-d.y,d.x);bool boll=cotton>.5&&r>.25&&fract(r2*17.3+r*5.1)>.74;
+ float L=(3.6+2.8*r2)*(big>1.?big*1.15:1.),wd=.36*L;if(boll){L*=.38;wd=L*.55;s=normalize(vec2(-to.y,to.x)+1e-4);}vec3 dir=boll?vec3(0,0,1):normalize(vec3(d,.25-.75*position.y+.4*(r-.5))),b=vec3(p+d*rad*.55,texture(gH,u).r*gZ.y+gZ.x+hz)+dir*(position.y*L)+vec3(s,0.)*position.x*wd;
+ w=b;vn=normalize(vec3(d*.35+s*position.x*.35,1.));t=position.xy;g=vec4(r,r2,hz/H,boll?-1.:f2(p*.02));/* -1: open cotton */gl_Position=projectionMatrix*viewMatrix*vec4(b,1.);}`;
 export const CROP_FS=`
 precision highp float;in vec3 w,vn;in vec2 t;flat in vec4 g;out vec4 o;uniform vec3 eye;
 ${NOISE}${AIR}${LIGHT}
-void main(){float e=abs(t.x)/max(.05,sqrt(max(0.,t.y*(1.-t.y)))*2.);if(e>1.)discard;vec3 V=normalize(eye-w),n=normalize(vn);vec3 c=mix(vec3(.045,.095,.022),vec3(.10,.17,.040),g.x*.5+g.w*.5)*(.42+.75*g.z)*(1.+.35*smoothstep(.12,.0,abs(t.x)));
+void main(){bool boll=g.w<0.;vec2 q=vec2(t.x,t.y*2.-1.);float lump=cos(4.*atan(q.y,q.x)+g.x*40.),e=boll?length(q)*(1.2-.2*lump):abs(t.x)/max(.05,sqrt(max(0.,t.y*(1.-t.y)))*2.);if(e>1.)discard;vec3 V=normalize(eye-w),n=normalize(vn);vec3 c=mix(vec3(.045,.095,.022),vec3(.10,.17,.040),g.x*.5+g.w*.5)*(.42+.75*g.z)*(1.+.35*smoothstep(.12,.0,abs(t.x)));if(boll)c=vec3(.74,.72,.66)*(.45+.4*t.y+.15*lump)*(.6+.4*g.z);
  o=vec4(haze(lit(w,n,vec3(0,0,1),V,c,.6,0.,.8,1.),distance(eye,w)),1.);}`;

@@ -1,0 +1,21 @@
+partdown 2
+part "White shower unit, waiting in its room" {
+  material "Fiberglass" (density: 0.0018 g/mm3)
+  color "#eceae6"
+  made by cast
+  // every number below is an inch; x runs east from the garage, y to the back, z up from the floor
+  // stands in a back room in the video. Which room is a guess
+  let k = 25.4
+  sketch tray_shape on xy(0.2 * k) {
+    s0 = rect(56 * k, 40 * k, center: [871 * k, 358 * k]) - rect(49 * k, 33 * k, center: [871 * k, 358 * k])
+  }
+  tray = extrude(tray_shape, 16 * k)
+  sketch sides_shape on xy(16.2 * k) {
+    s0 = rect(56 * k, 3.5 * k, center: [871 * k, 376.25 * k])
+    s1 = rect(3.5 * k, 36.5 * k, center: [844.75 * k, 356.25 * k])
+    s2 = rect(3.5 * k, 36.5 * k, center: [897.25 * k, 356.25 * k])
+  }
+  sides = extrude(sides_shape, 60 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

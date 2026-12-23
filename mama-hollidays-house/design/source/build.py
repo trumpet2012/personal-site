@@ -13,7 +13,8 @@ LEAF={'y50_vine','y50_shrubs','oak_leaves_dark','oak_leaves_light','trees_leaves
 # Surfaces the page can draw: 0 plain, 1 brick, 2 boards, 3 tin, 4 grass, 5 dirt, 6 bark, 7 leaves, 8 bare wood, 9 glass, 11 fallen leaves, 13 shingles.
 # The old farm's parts get theirs from the first pattern that fits their title. The brick house's parts are listed by name, and the rest of them are plain.
 SURFACE=[(0,r'^whitewash'),(11,r'fallen leaves'),(6,r'bark furrows|oak trunk'),(7,r'leaves|bushes|treeline|trees behind|trees and scrub|tufts|shrubs|^vine on'),(1,r'brick|chimney top'),(9,r'glass|pale blinds'),(6,r'tree trunks|brush pile'),(3,r'white sheets|awning(?!.*posts)|roof|rust(?!y wire)|tin\b|tank(?! stand)|bin\b'),(8,r'shelter posts|trellis|poles'),(2,r'wall|gable|corner boards|skirting|boards over|shed\b'),(4,r'grass|pasture|field|crop'),(5,r'dirt|drive|road|bank|rows|earth'),(8,r'post|beam|step|rail|table|fence(?! wire)|barn|floor|pen\b')]
-Y00_SURFACE={'y00_roofs':13,'y00_brick_walls':1,'y00_brick_gable':1,'y00_sills':1,'y00_oak_ring':1,'y00_window_glass':9,'y00_door_glass':9,'y00_shed_east_roof':3,'y00_drive':5,'y00_shrubs':7,'y00_ferns':7,'y00_evergreen':7}
+Y00_SURFACE={'y00_roofs':13,'y00_brick_walls':1,'y00_brick_gable':1,'y00_sills':1,'y00_oak_ring':1,'y00_window_glass':9,'y00_door_glass':9,'y00_shed_east_roof':3,'y00_drive':5,'y00_shrubs':7,'y00_ferns':7,'y00_evergreen':7,
+    'y00_frame_studs':8,'y00_frame_sheets':8,'y00_frame_under':8,'y00_frame_boards':8,'y00_frame_trusses':8,'y00_frame_sand':5,'y00_frame_dirt':5}
 # The brick house has its own axes. Where their origin sits on the farm, and how far they turn
 Y00_PLACE=[-198.21791521101528,86.71774207664754,38.23896333326248,-0.02097791664308654]
 # Lapped boards: height of the first groove and the space between grooves, to color the grooves darker
@@ -63,7 +64,7 @@ for e in page['eras']:
     show,hide=e.pop('show'),e.pop('hide');unknown=set(show+hide)-set(part_of)
     if unknown:sys.exit(f"page.json, stage {e['id']}: no such part: {', '.join(sorted(unknown))}")
     # a part named for a stage shows only where it is listed. Any other part shows unless it is hidden
-    on=lambda n:(n in show or not re.match(r'y(50|76|90|00)_',n)) and n not in hide
+    on=lambda n:(n in show or not re.match(r'y(50|76|90|95|00)_',n)) and n not in hide
     eras.append({**e,'off':[i for i,n in enumerate(names) if not on(n)]})
 raw=np.vstack(corners).tobytes()+np.concatenate(color_of).tobytes();tris=sum(b['n'] for b in bodies)
 (OUT/'model.json').write_text(json.dumps({'gzip_base64':base64.b64encode(gzip.compress(raw,9,mtime=0)).decode()}))

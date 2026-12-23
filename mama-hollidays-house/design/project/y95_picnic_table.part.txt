@@ -1,0 +1,44 @@
+partdown 2
+part "Picnic table, 1995" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#5b3a31"
+  made by saw then "bolt"
+  or made by cnc_router
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  // the same table as in 1998, turned and moved to where the video of September 3, 1995 shows it
+  let k = 29.21
+
+  // top boards
+  sketch top_shape on xy(47.27 * k) {
+    s0 = polygon(scaled([[-171.83, -249.01], [-84.59, -260.51], [-83.82, -254.75], [-171.07, -243.26]], by: k))
+    s1 = polygon(scaled([[-170.92, -242.06], [-83.67, -253.56], [-82.91, -247.81], [-170.16, -236.32]], by: k))
+    s2 = polygon(scaled([[-170, -235.13], [-82.76, -246.62], [-82, -240.87], [-169.24, -229.38]], by: k))
+    s3 = polygon(scaled([[-169.09, -228.19], [-81.84, -239.68], [-81.08, -233.94], [-168.33, -222.44]], by: k))
+    s4 = polygon(scaled([[-168.18, -221.25], [-80.93, -232.74], [-80.17, -226.99], [-167.41, -215.49]], by: k))
+  }
+  top = extrude(top_shape, 1.6 * k)
+  sketch battens_shape on xy(44.27 * k) {
+    s0 = polygon(scaled([[-159.32, -249.74], [-156.34, -250.14], [-152.17, -218.41], [-155.14, -218.02]], by: k))
+    s1 = polygon(scaled([[-129.57, -253.67], [-126.6, -254.06], [-122.43, -222.33], [-125.4, -221.94]], by: k))
+    s2 = polygon(scaled([[-99.83, -257.59], [-96.86, -257.98], [-92.68, -226.26], [-95.66, -225.86]], by: k))
+  }
+  battens = extrude(battens_shape, 3 * k)
+
+  // benches
+  sketch benches_shape on xy(35.27 * k) {
+    s0 = polygon(scaled([[-173.61, -262.59], [-86.37, -274.08], [-85.17, -264.97], [-172.42, -253.47]], by: k))
+    s1 = polygon(scaled([[-166.83, -211.03], [-79.58, -222.53], [-78.39, -213.41], [-165.63, -201.92]], by: k))
+  }
+  benches = extrude(benches_shape, 1.6 * k)
+  sketch bench_rails_shape on xy(31.77 * k) {
+    s0 = polygon(scaled([[-159.47, -263.85], [-157.88, -264.06], [-150.04, -204.57], [-151.62, -204.36]], by: k))
+    s1 = polygon(scaled([[-101.96, -271.43], [-100.38, -271.64], [-92.53, -212.15], [-94.12, -211.94]], by: k))
+  }
+  bench_rails = extrude(bench_rails_shape, 3.5 * k)
+  leg_11 = tube(along: [[-160.13 * k, -259.73 * k, 18.27 * k], [-157.91 * k, -242.87 * k, 46.27 * k]], d: 3.4 * k, bend: 0)
+  leg_12 = tube(along: [[-153.33 * k, -208.18 * k, 18.27 * k], [-155.56 * k, -225.03 * k, 46.27 * k]], d: 3.4 * k, bend: 0)
+  leg_21 = tube(along: [[-98.67 * k, -267.82 * k, 18.27 * k], [-96.44 * k, -250.97 * k, 46.27 * k]], d: 3.4 * k, bend: 0)
+  leg_22 = tube(along: [[-91.87 * k, -216.27 * k, 18.27 * k], [-94.09 * k, -233.13 * k, 46.27 * k]], d: 3.4 * k, bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
