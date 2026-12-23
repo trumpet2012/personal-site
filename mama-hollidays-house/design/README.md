@@ -33,7 +33,22 @@ A part whose name starts with `y50_`, `y76_`, `y90_` or `y00_` shows only in the
 
 ## Change something
 
-**A color, a title, a caption or a stage.** Edit the `color` or the name in the `.part.txt` file, or edit `page.json`. Then rebuild. The 3D Builds program is not needed. The words in a title also choose the surface the page draws, such as tin, brick or boards. The list is `SURFACE` in `source/build.py`.
+**A caption, a stage or a photo.** Edit `page.json`. Then rebuild.
+
+**A color.** Edit the line `color "#......"` in the `.part.txt` file. Then rebuild. The 3D Builds program is not needed. Some colors come from `source/build.py` instead:
+
+- The brick of the brick house (`y00_brick_walls`, `y00_brick_gable`, `y00_sills`, `y00_oak_ring`) is one color, sampled from the photos.
+- The grooves between the wall boards of the old house are one color.
+- `dirt_dark` and `field` are blended with the ground next to them.
+- A color for one feature of a part, such as `color laps.walls`, shows only in the 3D Builds app.
+
+**A title.** Edit the name after `part`. Then rebuild. The words in a title choose the surface the page draws, such as tin, brick or boards. The list is `SURFACE` in `source/build.py`. Keep these words, because the photo page finds the parts by them:
+
+- `Insect screens`, the full title
+- `Oak leaves` and `Trees behind`, at the start of a title
+- `Grass` or `grass`, in the titles of the lawn parts
+
+**A position.** `build.py` reads only the seats of the windows and the east chimney (`frame ..._seat`) from `main.asm.txt`. The brick house stands at `Y00_PLACE` in `source/build.py`, because the assembly keeps it underground. To move any other part, change its shape.
 
 **A mesh part** (it has a `.stl.txt` file). Replace the `.stl.txt` file. To open one in a 3D program, decode it first:
 

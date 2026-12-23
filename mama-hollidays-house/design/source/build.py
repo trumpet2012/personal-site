@@ -27,11 +27,11 @@ def triangles(body,part):
     """in model units, where the assembly puts them"""
     if is_mesh(part):t=read_stl(base64.b64decode((PROJECT/f'{part}.stl.txt').read_text()))/UNIT  # inches
     else:t=read_stl((SHAPES/f'{body}.stl').read_bytes())/25.4/UNIT  # mm
-    if body in('chimney_east','chimney_cap_east'):return t+[456.,4.,0.]  # already mirrored by the program
-    # a window is drawn round its own origin, and its seat says where it goes
-    seat=re.search(r'frame %s_seat = place\(origin: \[(.*?)\], z: \[(.*?)\], x: \[(.*?)\]'%re.sub('_(glass|bars)$','',body),ASM)
+    # the windows and the east chimney are drawn round their own origin, and their seat says where they go
+    seat=re.search(r'frame %s_seat = place\(origin: \[(.*?)\], z: \[(.*?)\], x: \[(.*?)\]'%re.sub('_(glass|bars)$|_cap(?=_east$)','',body),ASM)
     if seat:
         o,z,x=(np.array([float(v.split('*')[0]) for v in g.split(',')]) for g in seat.groups());y=np.cross(z,x)
+        if body.startswith('chimney'):return t+o  # already turned: the program mirrored it
         t=t[...,:1]*x+t[...,1:2]*y+t[...,2:]*z+o
     if body.startswith('y00_') and body!='y00_evergreen':
         px,py,pz,a=Y00_PLACE;c,s=np.cos(a),np.sin(a);t=np.stack([px+c*t[...,0]-s*t[...,1],py+s*t[...,0]+c*t[...,1],pz+t[...,2]],-1)
@@ -55,6 +55,7 @@ for name,part in sorted((bp for bp in BODIES if not bp[0].startswith(NOT_DRAWN))
     T=triangles(name,part);t=T.reshape(-1,3);lo=t.min(0);sc=np.maximum((t.max(0)-lo)/65535,1e-9);corners.append(np.round((t-lo)/sc).astype('<u2'))
     u,which=np.unique(colors(name,T),axis=0,return_inverse=True);color_of.append(np.array([palette.setdefault(tuple(map(int,x)),len(palette)) for x in u])[which.ravel()].astype('u1'))
     title=re.search(r'part "([^"]+)"',source(part)).group(1)
+    if (surface(name,title)==7)!=(name in LEAF):sys.exit(f'{name}: the title "{title}" must name leaves, bushes or shrubs only if the part is in LEAF')  # pack.py draws those as leaf sprays
     bodies.append(dict(name=name,title=title,mat=surface(name,title),n=len(T),lo=lo.tolist(),sc=sc.tolist(),leaf=int(name in LEAF)))
 assert len(palette)<256
 page=json.loads((DESIGN/'page.json').read_text());names=[b['name'] for b in bodies];eras=[]
