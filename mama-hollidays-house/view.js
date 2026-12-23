@@ -1,6 +1,9 @@
 /* Draws the model with WebGL2. While the view moves it draws one quick picture.
    When the view rests it adds up many pictures, each with a new sky direction and a
-   tiny shift, which gives soft sky shadows and smooth edges. */
+   tiny shift, which gives soft sky shadows and smooth edges.
+   Each call to draw does one step: a shadow map, a sky map or a picture. The page waits
+   for the graphics chip to finish a step before it asks for the next, so a slow chip
+   gives fewer frames and the browser stays free. */
 const PASSES=32,SKIES=32,NEAR_R=1500,FAR_R=7000,MID=[228,120,0];
 const NOISE=`
 float h2(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
@@ -119,15 +122,18 @@ export function makeView(cv,D){
  const SN=1024,skyT=gl.createTexture(),skyF=gl.createFramebuffer();gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D_ARRAY,skyT);gl.texStorage3D(gl.TEXTURE_2D_ARRAY,1,gl.DEPTH_COMPONENT16,SN,SN,SKIES);
  for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE],[gl.TEXTURE_COMPARE_FUNC,gl.LEQUAL]])gl.texParameteri(gl.TEXTURE_2D_ARRAY,k,v);
  let skyKey='',skyDone=new Set();
- let vao=null,acc=null,sun=[-.55,-.6,.58],key='',sunKey='',count=0;
+ let vao=null,acc=null,sun=[-.55,-.6,.58],key='',sunKey='',sunTodo=[],quickDone=false,count=0,fence=null;
  const norm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
  const axes=S=>{const X=norm(cross(Math.abs(S[2])>.95?[0,1,0]:[0,0,1],S));return{X,Y:cross(S,X),S}};
+ /* true when all 8 corners of a part's box are past the same side of the picture */
+ const outside=(sides,at)=>x=>{const m=new Array(sides).fill(true);for(let c=0;c<8;c++){const s=at([0,1,2].map(k=>x.lo[k]+(c>>k&1)*65535*x.sc[k]));for(let i=0;i<sides;i++)if(s[i]<=0)m[i]=false}return m.includes(true)};
+ const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],from=(p,o)=>[p[0]-o[0],p[1]-o[1],p[2]-o[2]];
  /* leaves need their own program: cutting holes makes everything drawn with it slower */
- const bodies=(pair,setup,show,all)=>{for(const leafs of[0,1]){const{p,u}=pair[leafs];gl.useProgram(p);setup(u);for(let i=0,o=0;i<D.bodies.length;o+=D.bodies[i++].n*3){const x=D.bodies[i];if(!show[i]||(x.mat===7)!=leafs||(!all&&(x.mat===10||x.mat===12))||x.off)continue;gl.uniform3fv(u.lo,x.lo);gl.uniform3fv(u.sc,x.sc);if(u.mat)gl.uniform1i(u.mat,x.mat|0);if(u.lk)gl.uniform1f(u.lk,x.lk||3.2);const see=x.mat===12;if(see){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false)}gl.drawArrays(gl.TRIANGLES,o,x.n*3);if(see){gl.disable(gl.BLEND);gl.depthMask(true)}}}};
+ const bodies=(pair,setup,show,all,out)=>{for(const leafs of[0,1]){const{p,u}=pair[leafs];gl.useProgram(p);setup(u);for(let i=0,o=0;i<D.bodies.length;o+=D.bodies[i++].n*3){const x=D.bodies[i];if(!show[i]||(x.mat===7)!=leafs||(!all&&(x.mat===10||x.mat===12))||x.off||out(x))continue;gl.uniform3fv(u.lo,x.lo);gl.uniform3fv(u.sc,x.sc);if(u.mat)gl.uniform1i(u.mat,x.mat|0);if(u.lk)gl.uniform1f(u.lk,x.lk||3.2);const see=x.mat===12;if(see){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false)}gl.drawArrays(gl.TRIANGLES,o,x.n*3);if(see){gl.disable(gl.BLEND);gl.depthMask(true)}}}};
  function cast(f,n,r,ax,show){gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.viewport(0,0,n,n);gl.disable(gl.SCISSOR_TEST);gl.enable(gl.DEPTH_TEST);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.5,2);gl.bindVertexArray(vao);
-  bodies(depths,u=>{gl.uniform3fv(u.mid,MID);gl.uniform3fv(u.X,ax.X);gl.uniform3fv(u.Y,ax.Y);gl.uniform3fv(u.S,ax.S);gl.uniform2f(u.r,r,DEEP)},show,false);gl.disable(gl.POLYGON_OFFSET_FILL);gl.bindFramebuffer(gl.FRAMEBUFFER,null)}
+  bodies(depths,u=>{gl.uniform3fv(u.mid,MID);gl.uniform3fv(u.X,ax.X);gl.uniform3fv(u.Y,ax.Y);gl.uniform3fv(u.S,ax.S);gl.uniform2f(u.r,r,DEEP)},show,false,outside(4,p=>{const d=from(p,MID),x=dot(d,ax.X),y=dot(d,ax.Y);return[x-r,-x-r,y-r,-y-r]}));gl.disable(gl.POLYGON_OFFSET_FILL);gl.bindFramebuffer(gl.FRAMEBUFFER,null)}
  const shadow=(i,ax,show)=>cast(M[i].f,M[i].n,RAD[i],ax,show);
- function skyMap(i,show){if(skyDone.has(i))return;gl.bindFramebuffer(gl.FRAMEBUFFER,skyF);gl.framebufferTextureLayer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,skyT,0,i);gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);cast(skyF,SN,RAD[2],axes(skyDir(i)),show);skyDone.add(i)}
+ function skyMap(i,show){gl.bindFramebuffer(gl.FRAMEBUFFER,skyF);gl.framebufferTextureLayer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,skyT,0,i);gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);cast(skyF,SN,RAD[2],axes(skyDir(i)),show);skyDone.add(i)}
  const halton=(i,b)=>{let f=1,r=0;while(i){f/=b;r+=f*(i%b);i=Math.floor(i/b)}return r};
  function skyDir(i){const z=.04+.96*(i+.5)/SKIES,a=2*Math.PI*i*.618034,r=Math.sqrt(1-z*z);return[r*Math.cos(a),r*Math.sin(a),z]}
  function picture(v,quick,j,skyAx){const w=cv.width,h=cv.height,K=[v.K[0]+2*j[0]/w,v.K[1]+2*j[1]/h,v.K[2],v.K[3]],b=v.b;
@@ -138,7 +144,9 @@ export function makeView(cv,D){
   bodies(mains,u=>{gl.uniform3fv(u.eye,v.eye);gl.uniform3fv(u.R,b.R);gl.uniform3fv(u.Up,b.Up);gl.uniform3fv(u.Fw,b.fw);gl.uniform4fv(u.K,K);gl.uniform2fv(u.Z,v.Z);
    gl.uniform1i(u.pal,0);gl.uniform1i(u.m0,1);gl.uniform1i(u.m1,2);gl.uniform1i(u.m2,3);gl.uniform3fv(u.mid,MID);gl.uniform4f(u.rr,RAD[0],RAD[1],RAD[2],DEEP);gl.uniform3fv(u.X0,A.X);gl.uniform3fv(u.Y0,A.Y);gl.uniform3fv(u.S0,A.S);
    gl.uniform3fv(u['X2[0]'],s2.flatMap(a=>a.X));gl.uniform3fv(u['Y2[0]'],s2.flatMap(a=>a.Y));gl.uniform3fv(u['S2[0]'],s2.flatMap(a=>a.S));gl.uniform2fv(u.lay,skyAx);gl.uniform3fv(u.sun,A.S);
-   light(u);gl.uniform1f(u.quick,quick?1:0);gl.uniform2f(u.jit,quick?0:(halton(count+1,5)-.5)*.0011,quick?0:(halton(count+1,7)-.5)*.0011)},v.show,true)}
+   light(u);gl.uniform1f(u.quick,quick?1:0);gl.uniform2f(u.jit,quick?0:(halton(count+1,5)-.5)*.0011,quick?0:(halton(count+1,7)-.5)*.0011)},v.show,true,
+   /* the box, with 2 pixels to spare for the tiny shifts */
+   outside(5,p=>{const d=from(p,v.eye),z=dot(d,b.fw),x=K[0]*z+K[2]*dot(d,b.R),y=K[1]*z+K[3]*dot(d,b.Up),[bx,by,bw,bh]=v.box;return[(2*(bx-2)/w-1)*z-x,x-(2*(bx+bw+2)/w-1)*z,(2*(by-2)/h-1)*z-y,y-(2*(by+bh+2)/h-1)*z,-z]}))}
  function target(){if(acc&&acc.w===cv.width&&acc.h===cv.height)return;if(acc){gl.deleteTexture(acc.t);gl.deleteTexture(acc.one);gl.deleteFramebuffer(acc.f);gl.deleteFramebuffer(acc.g);gl.deleteRenderbuffer(acc.z)}const w=cv.width,h=cv.height;
   const tex=(fmt,unit)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);gl.texStorage2D(gl.TEXTURE_2D,1,fmt,w,h);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);return t};
   const t=tex(gl.RGBA16F,4),one=tex(gl.RGBA8,5),f=gl.createFramebuffer(),g=gl.createFramebuffer(),z=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,z);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,w,h);
@@ -148,15 +156,22 @@ export function makeView(cv,D){
  return{gl,passes:PASSES,
   load(q,c){vao=gl.createVertexArray();gl.bindVertexArray(vao);const put=(l,a)=>{gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);gl.enableVertexAttribArray(l)};put(0,q);gl.vertexAttribPointer(0,3,gl.UNSIGNED_SHORT,false,8,0);put(1,c);gl.vertexAttribIPointer(1,1,gl.UNSIGNED_BYTE,1,0);
    const px=new Uint8Array(1024);D.palette.forEach((p,i)=>px.set([...p,255],i*4));gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,256,1,0,gl.RGBA,gl.UNSIGNED_BYTE,px);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);key=sunKey=skyKey=''},
-  /* v: eye,b(asis),K,Z,box(scissor px),show[],sun,still. Returns true while there is more to add */
-  draw(v){sun=v.sun||sun;const s=v.show.map(x=>x?1:0).join(''),sk=sun.join()+[v.haze,v.expo,v.dry]+s,k=[v.eye,v.b.fw,v.b.R,v.K,v.box,cv.width,cv.height,sk].join();
-   if(vao&&sk!==sunKey){const A=axes(norm(sun));shadow(0,A,v.show);shadow(1,A,v.show);sunKey=sk}
-   if(k!==key){key=k;count=0}else if(count>=PASSES||!canAdd||!vao||!v.still)return false;
+  /* true once the canvas shows the view last given to draw */
+  get current(){return quickDone},
+  /* true while the graphics chip still works on the last step */
+  busy(){if(fence&&gl.getSyncParameter(fence,gl.SYNC_STATUS)===gl.UNSIGNALED)return true;if(fence)gl.deleteSync(fence);fence=null;return false},
+  /* v: eye,b(asis),K,Z,box(scissor px),show[],sun,still. Does one step. Returns true while there is more to do */
+  draw(v){const more=step(v);fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();return more}};
+ function step(v){sun=v.sun||sun;const s=v.show.map(x=>x?1:0).join(''),sk=sun.join()+s,k=[v.eye,v.b.fw,v.b.R,v.K,v.box,cv.width,cv.height,v.haze,v.expo,v.dry,v.fog,sk].join();
+   if(k!==key){key=k;count=0;quickDone=false}
+   if(vao&&sk!==sunKey){sunKey=sk;sunTodo=[0,1]}
+   if(sunTodo.length){shadow(sunTodo.shift(),axes(norm(sun)),v.show);return true}
    const cut=()=>{gl.enable(gl.SCISSOR_TEST);gl.scissor(...v.box)};
-   if(count===0||!v.still){gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.disable(gl.SCISSOR_TEST);gl.clearColor(.09,.25,.29,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);cut();picture(v,true,[0,0],[0,1]);if(!v.still||!vao||!canAdd)return !!vao&&canAdd}
+   if(!quickDone){gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.disable(gl.SCISSOR_TEST);gl.clearColor(.09,.25,.29,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);cut();picture(v,true,[0,0],[0,1]);quickDone=true;return !!vao&&canAdd}
+   if(count>=PASSES||!canAdd||!vao)return false;if(!v.still)return true;
+   const A=[(count*13)%SKIES,(count*13+SKIES/2)%SKIES];if(s!==skyKey){skyKey=s;skyDone.clear()}const need=A.find(i=>!skyDone.has(i));if(need!=null){skyMap(need,v.show);return true}
    target();if(count===0){gl.bindFramebuffer(gl.FRAMEBUFFER,acc.f);gl.disable(gl.SCISSOR_TEST);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT)}
-   const A=[(count*13)%SKIES,(count*13+SKIES/2)%SKIES];if(s!==skyKey){skyKey=s;skyDone.clear()}for(const i of A)skyMap(i,v.show);
    gl.bindFramebuffer(gl.FRAMEBUFFER,acc.g);cut();gl.clear(gl.DEPTH_BUFFER_BIT);picture(v,false,[halton(count+1,2)-.5,halton(count+1,3)-.5],A);
    gl.bindFramebuffer(gl.FRAMEBUFFER,acc.f);copy(5,1,1,true);count++;
    /* fade from the quick picture to the finished one */
-   gl.bindFramebuffer(gl.FRAMEBUFFER,null);copy(4,1/count,count===PASSES?1:count<5?0:.22,false);return count<PASSES}}}
+   gl.bindFramebuffer(gl.FRAMEBUFFER,null);copy(4,1/count,count===PASSES?1:count<5?0:.22,false);return count<PASSES}}
