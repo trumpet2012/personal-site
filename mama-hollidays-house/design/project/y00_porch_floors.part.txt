@@ -30,5 +30,19 @@ part "Concrete porch and garage floors" {
   }
   garage_apron = extrude(garage_apron_shape, 8.2 * k)
 
+  // steps down from the storm door; a guess, because the floor is about 2 ft above the yard
+  sketch step_1_shape on xy(-32 * k) {
+    s0 = rect(11 * k, 48 * k, center: [243.5 * k, 297 * k])
+  }
+  step_1 = extrude(step_1_shape, 24.5 * k)
+  sketch step_2_shape on xy(-32 * k) {
+    s0 = rect(11 * k, 48 * k, center: [232.5 * k, 297 * k])
+  }
+  step_2 = extrude(step_2_shape, 17 * k)
+  sketch step_3_shape on xy(-32 * k) {
+    s0 = rect(11 * k, 48 * k, center: [221.5 * k, 297 * k])
+  }
+  step_3 = extrude(step_3_shape, 9.5 * k)
+
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -4,7 +4,7 @@ This folder is the main copy of the 3D design. The website's model is built from
 
 | Path | What it is |
 | --- | --- |
-| `project/` | The design: 227 parts (`*.part.txt`), 42 meshes (`*.stl.txt`) and the assembly that places them (`main.asm.txt`). The other 7 files hold the 3D Builds app's title, tabs, views and preview. |
+| `project/` | The design: 229 parts (`*.part.txt`), 42 meshes (`*.stl.txt`) and the assembly that places them (`main.asm.txt`). The other 7 files hold the 3D Builds app's title, tabs, views and preview. |
 | `shapes/` | Saved triangles for the parts that are written as code, one STL file for each body. `made-from.json` records which version of each part they came from. |
 | `page.json` | The words, stages, photos and matched cameras that the photo page shows. |
 | `source/build.py` | Builds `model.json` and `data.json`. |

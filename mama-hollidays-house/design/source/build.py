@@ -10,10 +10,10 @@ from shapes import ASM,BODIES,DESIGN,PROJECT,SHAPES,is_mesh,out_of_date,source
 OUT=Path(sys.argv[1]);UNIT=1.15  # one model unit is 1.15 inches
 NOT_DRAWN=('earth_base','y00_dark_bricks')  # the block under the land, and the dark bricks, because the page draws its own brick pattern
 LEAF={'y50_vine','y50_shrubs','oak_leaves_dark','oak_leaves_light','trees_leaves','treeline','bushes','grass_tufts','y00_shrubs','y00_ferns','y00_evergreen'}
-# Surfaces the page can draw: 0 plain, 1 brick, 2 boards, 3 tin, 4 grass, 5 dirt, 6 bark, 7 leaves, 8 bare wood, 9 glass, 11 fallen leaves, 13 shingles.
+# Surfaces the page can draw: 0 plain, 1 brick, 2 boards, 3 tin, 4 grass, 5 dirt, 6 bark, 7 leaves, 8 bare wood, 9 glass, 11 fallen leaves, 12 see-through insect screen, 13 shingles.
 # The old farm's parts get theirs from the first pattern that fits their title. The brick house's parts are listed by name, and the rest of them are plain.
 SURFACE=[(0,r'^whitewash'),(11,r'fallen leaves'),(6,r'bark furrows|oak trunk'),(7,r'leaves|bushes|treeline|trees behind|trees and scrub|tufts|shrubs|^vine on'),(1,r'brick|chimney top'),(9,r'glass|pale blinds'),(6,r'tree trunks|brush pile'),(3,r'white sheets|awning(?!.*posts)|roof|rust(?!y wire)|tin\b|tank(?! stand)|bin\b'),(8,r'shelter posts|trellis|poles'),(2,r'wall|gable|corner boards|skirting|boards over|shed\b'),(4,r'grass|pasture|field|crop'),(5,r'dirt|drive|road|bank|rows|earth'),(8,r'post|beam|step|rail|table|fence(?! wire)|barn|floor|pen\b')]
-Y00_SURFACE={'y00_roofs':13,'y00_brick_walls':1,'y00_brick_gable':1,'y00_sills':1,'y00_oak_ring':1,'y00_window_glass':9,'y00_door_glass':9,'y00_shed_east_roof':3,'y00_drive':5,'y00_shrubs':7,'y00_ferns':7,'y00_evergreen':7,
+Y00_SURFACE={'y00_roofs':13,'y00_brick_walls':1,'y00_brick_gable':1,'y00_sills':1,'y00_oak_ring':1,'y00_window_glass':9,'y00_door_glass':9,'y00_shed_east_roof':3,'y00_drive':5,'y00_shrubs':7,'y00_ferns':7,'y00_evergreen':7,'y00_porch_screens':12,
     'y00_frame_studs':8,'y00_frame_sheets':8,'y00_frame_under':8,'y00_frame_boards':8,'y00_frame_trusses':8,'y00_frame_sand':5,'y00_frame_dirt':5}
 # The brick house has its own axes. Where their origin sits on the farm, and how far they turn
 Y00_PLACE=[-198.21791521101528,86.71774207664754,38.23896333326248,-0.02097791664308654]
@@ -36,6 +36,8 @@ def triangles(body,part):
         t=t[...,:1]*x+t[...,1:2]*y+t[...,2:]*z+o
     if body.startswith('y00_') and body!='y00_evergreen':
         px,py,pz,a=Y00_PLACE;c,s=np.cos(a),np.sin(a);t=np.stack([px+c*t[...,0]-s*t[...,1],py+s*t[...,0]+c*t[...,1],pz+t[...,2]],-1)
+        if surface(body,'')==12:  # one face of each sheet, the one toward the yard, so that light passes the screen once
+            n=np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0]);t=t[n[:,1]-n[:,0]>.9*np.linalg.norm(n,axis=1)]
     return t
 part_of=dict(BODIES)
 def own_color(body):
@@ -52,7 +54,7 @@ def colors(body,t):
 stale=out_of_date()
 if stale:sys.exit('These parts changed after their triangles were saved. Run shapes.py first (see ../README.md): '+', '.join(b for b,_ in stale))
 palette={};bodies=[];corners=[];color_of=[]
-for name,part in sorted((bp for bp in BODIES if not bp[0].startswith(NOT_DRAWN)),key=lambda bp:bp[0] in LEAF):  # leaves last
+for name,part in sorted((bp for bp in BODIES if not bp[0].startswith(NOT_DRAWN)),key=lambda bp:(bp[0] in LEAF,surface(bp[0],'')==12)):  # leaves last, and the see-through screens after the solid parts
     T=triangles(name,part);t=T.reshape(-1,3);lo=t.min(0);sc=np.maximum((t.max(0)-lo)/65535,1e-9);corners.append(np.round((t-lo)/sc).astype('<u2'))
     u,which=np.unique(colors(name,T),axis=0,return_inverse=True);color_of.append(np.array([palette.setdefault(tuple(map(int,x)),len(palette)) for x in u])[which.ravel()].astype('u1'))
     title=re.search(r'part "([^"]+)"',source(part)).group(1)

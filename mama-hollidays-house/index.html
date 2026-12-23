@@ -106,7 +106,7 @@ const $=i=>document.getElementById(i),stage=$('stage'),cv=$('gl'),calm=matchMedi
 const D=await(await fetch('data.json')).json(),S=D.shots;
 let cur=0,mode='wipe',mix=.5,zoom=1,pan=[0,0],cam=null,anim=null,more=false,moved=0,leaves=true,ready=false,W=1,H=1,dpr=1,pivot=[228,150,90],dist=1500,dirty=true;
 const HOUSE=[228,170],SUN=[-.55,-.6,.58];
-let era='y98',skip=[];const E=D.eras,off=()=>{const e=E.find(e=>e.id===era),h=new Set(e.off),names=new Set(e.off.map(i=>D.bodies[i].name));D.bodies.forEach((b,i)=>{if(skip.includes(b.name))h.add(i)});D.bodies.forEach((b,i)=>{if(b.mat===12&&names.has(b.name))h.add(i)});return h},visible=(b,i)=>(leaves||!b.leaf)&&!hidden.has(i);let hidden=off();
+let era='y98',skip=[];const E=D.eras,off=()=>{const e=E.find(e=>e.id===era),h=new Set(e.off),names=new Set(e.off.map(i=>D.bodies[i].name)),bare=!names.has('y00_frame_dirt');/* no grass grows on the building site */D.bodies.forEach((b,i)=>{if(skip.includes(b.name)||b.name==='lawn_blades'&&bare)h.add(i)});D.bodies.forEach((b,i)=>{if(b.mat===12&&names.has(b.name))h.add(i)});return h},visible=(b,i)=>(leaves||!b.leaf)&&!hidden.has(i);let hidden=off();
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 /* lists */
 S.forEach((s,i)=>{const b=el('button'),m=el('img');m.src=s.img.replace('img/','img/t_');m.alt='';b.append(m,s.label);b.onclick=()=>go(i);$('strip').append(b);

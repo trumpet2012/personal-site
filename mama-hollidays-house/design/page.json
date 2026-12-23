@@ -500,9 +500,10 @@
    "now": [
     "A long brick house stands where the old one was, about 94 feet from end to end.",
     "It has a front porch with three round columns, a covered back porch and a two-car garage.",
+    "The back corner porch is screened in. A storm door in the middle leads out to the yard.",
     "A brick ring surrounds the oak, and a sandy drive loops past it."
    ],
-   "unseen": "The back porch posts, the side door and the exact yard plants are partly guesses. Its place on the land could be off by several feet.",
+   "unseen": "The back porch posts, the side door, the sizes of the porch screens and the exact yard plants are partly guesses. Its place on the land could be off by several feet.",
    "photos": [
     {
      "img": "img/ev1443.jpg",
@@ -526,6 +527,8 @@
     "y00_door_glass",
     "y00_porch_floors",
     "y00_columns",
+    "y00_porch_frame",
+    "y00_porch_screens",
     "y00_foundation_vents",
     "y00_wall_lantern",
     "y00_fountain",
@@ -1531,7 +1534,6 @@
     755.2316026887024
    ],
    "skip": [
-    "lawn_blades",
     "trees_leaves",
     "treeline"
    ]
@@ -1543,7 +1545,7 @@
    "label": "Kitchen wall and tarp",
    "kind": "frame",
    "when": "January 16, 2000",
-   "text": "The kitchen window opening, the front door opening and the blue tarp.",
+   "text": "The kitchen window opening, the front door opening and the blue tarp. The trees in the video are bare, so their leaves are left out of this view.",
    "file": "2000 January 16 - Construction site of Mema and Grandaddy's new house.mov",
    "img": "img/jan2000kitchen.jpg",
    "w": 640,
@@ -1558,7 +1560,8 @@
     755.2316026887024
    ],
    "skip": [
-    "lawn_blades"
+    "trees_leaves",
+    "treeline"
    ]
   },
   {
@@ -1568,7 +1571,7 @@
    "label": "Garage wall and kitchen",
    "kind": "frame",
    "when": "January 16, 2000",
-   "text": "The garage window openings and the long brace that props the wall.",
+   "text": "The garage window openings and the long brace that props the wall. The trees in the video are bare, so their leaves are left out of this view.",
    "file": "2000 January 16 - Construction site of Mema and Grandaddy's new house.mov",
    "img": "img/jan2000garage.jpg",
    "w": 640,
@@ -1583,7 +1586,8 @@
     755.2316026887024
    ],
    "skip": [
-    "lawn_blades"
+    "trees_leaves",
+    "treeline"
    ]
   },
   {
@@ -1784,7 +1788,7 @@
    "label": "Back, half bricked",
    "kind": "photo",
    "when": "About early 2000",
-   "text": "The whole back of the house from the pasture, with a white shed at each side.",
+   "text": "The whole back of the house from the pasture, with a white shed at each side. The corner porch has no screens yet in the photo.",
    "file": "Holliday_Photo_3379_a.jpg",
    "img": "img/photo4118.jpg",
    "w": 2400,

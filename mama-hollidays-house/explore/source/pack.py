@@ -7,7 +7,7 @@ import os;from pathlib import Path;R=os.environ.get('HOUSE') or str(Path(__file_
 D=json.load(open(R+'data.json'));raw=gzip.decompress(base64.b64decode(json.load(open(R+'model.json'))['gzip_base64']));n=D['tris']
 Q=np.frombuffer(raw[:n*18],'<u2').reshape(-1,3,3);CI=np.frombuffer(raw[n*18:],'u1');PAL=np.array(D['palette'],float)
 E=D['eras'];B=D['bodies'];rng=np.random.default_rng(5);o=0
-CL=dict(plain=0,wood=1,brick=2,tin=3,bark=4,soil=5,thatch=6,asphalt=7,shingle=8,litter=9,glass=10,screen=11,dirt=5);M2C={0:0,1:2,2:1,3:3,4:6,5:5,6:4,8:1,9:10,11:9,13:8}
+CL=dict(plain=0,wood=1,brick=2,tin=3,bark=4,soil=5,thatch=6,asphalt=7,shingle=8,litter=9,glass=10,screen=11,dirt=5);M2C={0:0,1:2,2:1,3:3,4:6,5:5,6:4,8:1,9:10,11:9,12:11,13:8}
 TILE={0:60,1:92,2:58.4,3:120,8:64}
 groups={};leaf={};ground=[]
 def creased(P,cos=.72):
@@ -101,7 +101,7 @@ for (mask,cell,kind,move),G in sorted(groups.items()):
     meta['groups'].append(dict(mask=mask,kind=kind,move=move,lo=lo.tolist(),sc=sc.tolist(),v=put(u),nv=len(u),i=put(ix),ni=len(ix)));tv+=len(u);tt+=F
 print('solid',tt,'tris',tv,'verts',len(groups),'groups')
 # leaves -> sprays. (share kept, size, sprig)
-RULE={'oak_leaves_dark':(.50,11.5,0),'oak_leaves_light':(.52,11.5,1),'trees_leaves':(.62,1.,0),'bushes':(.60,8.0,2),'treeline':(.45,1.,2),'grass_tufts':(0,0,0),'y50_shrubs':(.9,9.5,2),'y50_vine':(1,8,2),'y00_shrubs':(.6,7.5,2),'y00_ferns':(.5,11,3),'y00_evergreen':(1,15,3)}
+RULE={'oak_leaves_dark':(.50,11.5,0),'oak_leaves_light':(.52,11.5,1),'trees_leaves':(.62,1.,0),'bushes':(.60,8.0,2),'treeline':(.45,1.,2),'grass_tufts':(0,0,0),'y50_shrubs':(.9,9.5,2),'y50_vine':(1,8,2),'y00_shrubs':(.6,7.5,2),'y00_ferns':(.5,11,3),'y00_evergreen':(1,12,2)}
 def add_leaves(mask,out,size=1):
     if not out:return
     A=np.concatenate([rec for _,rec in out]);ce=np.floor((A['p'][:,0]+700)/(CELL*size)).astype(int)*1000+np.floor((A['p'][:,1]+800)/(CELL*size)).astype(int)

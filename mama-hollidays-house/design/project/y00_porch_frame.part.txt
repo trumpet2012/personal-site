@@ -1,0 +1,108 @@
+partdown 2
+part "White screen frames and storm door of the corner porch" {
+  material "Vinyl" (density: 0.0014 g/mm3)
+  color "#f1f1ee"
+  bought
+  // every number below is an inch, on the axes of the brick house. Trent remembers the screens and the storm door; no photo shows them, so the sizes are guesses
+  let k = 25.4
+  sketch west_post_1_shape on xy(0 * k) {
+    s0 = rect(3.5 * k, 3.5 * k, center: [263 * k, 210.4 * k])
+  }
+  west_post_1 = extrude(west_post_1_shape, 89.7 * k)
+  sketch west_post_2_shape on xy(0 * k) {
+    s0 = rect(3.5 * k, 3.5 * k, center: [263 * k, 243.3 * k])
+  }
+  west_post_2 = extrude(west_post_2_shape, 89.7 * k)
+  sketch west_post_3_shape on xy(0 * k) {
+    s0 = rect(3.5 * k, 3.5 * k, center: [263 * k, 276.2 * k])
+  }
+  west_post_3 = extrude(west_post_3_shape, 89.7 * k)
+  sketch west_post_4_shape on xy(0 * k) {
+    s0 = rect(3.5 * k, 3.5 * k, center: [263 * k, 317.8 * k])
+  }
+  west_post_4 = extrude(west_post_4_shape, 89.7 * k)
+  sketch west_post_5_shape on xy(0 * k) {
+    s0 = rect(3.5 * k, 3.5 * k, center: [263 * k, 349.1 * k])
+  }
+  west_post_5 = extrude(west_post_5_shape, 89.7 * k)
+  sketch west_south_low_shape on xy(0 * k) {
+    s0 = rect(3.1 * k, 62.3 * k, center: [263 * k, 243.3 * k])
+  }
+  west_south_low = extrude(west_south_low_shape, 3.5 * k)
+  sketch west_south_mid_shape on xy(32 * k) {
+    s0 = rect(3.1 * k, 62.3 * k, center: [263 * k, 243.3 * k])
+  }
+  west_south_mid = extrude(west_south_mid_shape, 3.5 * k)
+  sketch west_south_top_shape on xy(86.2 * k) {
+    s0 = rect(3.1 * k, 62.3 * k, center: [263 * k, 243.3 * k])
+  }
+  west_south_top = extrude(west_south_top_shape, 3.5 * k)
+  sketch west_north_low_shape on xy(0 * k) {
+    s0 = rect(3.1 * k, 60.95 * k, center: [263 * k, 350.025 * k])
+  }
+  west_north_low = extrude(west_north_low_shape, 3.5 * k)
+  sketch west_north_mid_shape on xy(32 * k) {
+    s0 = rect(3.1 * k, 60.95 * k, center: [263 * k, 350.025 * k])
+  }
+  west_north_mid = extrude(west_north_mid_shape, 3.5 * k)
+  sketch west_north_top_shape on xy(86.2 * k) {
+    s0 = rect(3.1 * k, 60.95 * k, center: [263 * k, 350.025 * k])
+  }
+  west_north_top = extrude(west_north_top_shape, 3.5 * k)
+  sketch door_head_shape on xy(82.2 * k) {
+    s0 = rect(3.1 * k, 38.1 * k, center: [263 * k, 297 * k])
+  }
+  door_head = extrude(door_head_shape, 3.5 * k)
+  sketch over_door_shape on xy(88 * k) {
+    s0 = rect(3.1 * k, 38.1 * k, center: [263 * k, 297 * k])
+  }
+  over_door = extrude(over_door_shape, 1.7 * k)
+  sketch back_post_1_shape on xy(0 * k) {
+    s0 = rect(3.5 * k, 3.5 * k, center: [315.5 * k, 383.5 * k])
+  }
+  back_post_1 = extrude(back_post_1_shape, 89.7 * k)
+  sketch back_post_2_shape on xy(0 * k) {
+    s0 = rect(3.5 * k, 3.5 * k, center: [365 * k, 383.5 * k])
+  }
+  back_post_2 = extrude(back_post_2_shape, 89.7 * k)
+  sketch back_post_3_shape on xy(0 * k) {
+    s0 = rect(3.5 * k, 3.5 * k, center: [412.6 * k, 383.5 * k])
+  }
+  back_post_3 = extrude(back_post_3_shape, 89.7 * k)
+  sketch back_low_shape on xy(0 * k) {
+    s0 = rect(144.85 * k, 3.1 * k, center: [338.425 * k, 383.5 * k])
+  }
+  back_low = extrude(back_low_shape, 3.5 * k)
+  sketch back_mid_shape on xy(32 * k) {
+    s0 = rect(144.85 * k, 3.1 * k, center: [338.425 * k, 383.5 * k])
+  }
+  back_mid = extrude(back_mid_shape, 3.5 * k)
+  sketch back_top_shape on xy(86.2 * k) {
+    s0 = rect(144.85 * k, 3.1 * k, center: [338.425 * k, 383.5 * k])
+  }
+  back_top = extrude(back_top_shape, 3.5 * k)
+
+  // storm door in the middle of the side toward the yard
+  sketch door_south_shape on xy(0.5 * k) {
+    s0 = rect(1.4 * k, 4.2 * k, center: [261.7 * k, 280.5 * k])
+  }
+  door_south = extrude(door_south_shape, 81.3 * k)
+  sketch door_north_shape on xy(0.5 * k) {
+    s0 = rect(1.4 * k, 4.2 * k, center: [261.7 * k, 313.5 * k])
+  }
+  door_north = extrude(door_north_shape, 81.3 * k)
+  sketch door_top_shape on xy(77.4 * k) {
+    s0 = rect(1.4 * k, 28.8 * k, center: [261.7 * k, 297 * k])
+  }
+  door_top = extrude(door_top_shape, 4.4 * k)
+  sketch door_mid_shape on xy(38 * k) {
+    s0 = rect(1.4 * k, 28.8 * k, center: [261.7 * k, 297 * k])
+  }
+  door_mid = extrude(door_mid_shape, 4 * k)
+  sketch door_kick_shape on xy(0.5 * k) {
+    s0 = rect(1.4 * k, 28.8 * k, center: [261.7 * k, 297 * k])
+  }
+  door_kick = extrude(door_kick_shape, 19.5 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
