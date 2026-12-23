@@ -1,0 +1,30 @@
+partdown 2
+part "Insect screens of the corner porch" {
+  material "Fiberglass screen" (density: 0.0006 g/mm3)
+  color "#3a3c39"
+  bought
+  // every number below is an inch, on the axes of the brick house. The pages draw one face of each sheet, as see-through wire
+  let k = 25.4
+  sketch west_south_shape on xy(0 * k) {
+    s0 = rect(0.2 * k, 67.4 * k, center: [263 * k, 242.3 * k])
+  }
+  west_south = extrude(west_south_shape, 89.7 * k)
+  sketch west_north_shape on xy(0 * k) {
+    s0 = rect(0.2 * k, 62.5 * k, center: [263 * k, 349.25 * k])
+  }
+  west_north = extrude(west_north_shape, 89.7 * k)
+  sketch over_door_shape on xy(85.5 * k) {
+    s0 = rect(0.2 * k, 38 * k, center: [263 * k, 297 * k])
+  }
+  over_door = extrude(over_door_shape, 4.2 * k)
+  sketch door_shape on xy(20 * k) {
+    s0 = rect(0.2 * k, 28.8 * k, center: [261.7 * k, 297 * k])
+  }
+  door = extrude(door_shape, 57.4 * k)
+  sketch back_shape on xy(0 * k) {
+    s0 = rect(148.4 * k, 0.2 * k, center: [340.2 * k, 383.5 * k])
+  }
+  back = extrude(back_shape, 89.7 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

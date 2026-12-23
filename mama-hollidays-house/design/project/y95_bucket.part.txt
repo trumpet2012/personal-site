@@ -1,0 +1,9 @@
+partdown 2
+part "White bucket leaning on the oak, 1995" {
+  material "Plastic" (density: 0.00095 g/mm3)
+  color "#e6e4d6"
+  bought
+  // a five gallon bucket, tipped against the foot of the oak
+  shape = import("y95_bucket.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

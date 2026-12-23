@@ -1,0 +1,67 @@
+partdown 2
+part "Wood sheets on the outside walls, January 2000" {
+  material "Oriented strand board" (density: 0.00065 g/mm3)
+  color "#8f7b5c"
+  made by cut
+  or made by saw
+  // every number below is an inch; x runs east from the garage, y to the back, z up from the floor
+  // nailed to the outside of the studs. The brick goes on later, an inch or so in front
+  let k = 25.4
+  sketch wall_1_shape on xz(91.5 * k) {
+    s0 = rect(298 * k, 106 * k, center: [154 * k, 33 * k]) - rect(29.5 * k, 59 * k, center: [102.25 * k, 44 * k]) - rect(29.5 * k, 59 * k, center: [205.75 * k, 44 * k])
+  }
+  wall_1 = extrude(wall_1_shape, 0.5 * k)
+  sketch wall_2_shape on xz(-203 * k) {
+    s0 = rect(298 * k, 106 * k, center: [154 * k, 33 * k]) - rect(30 * k, 73.5 * k, center: [129 * k, 44.75 * k]) - rect(37.5 * k, 102 * k, center: [279.25 * k, 30 * k])
+  }
+  wall_2 = extrude(wall_2_shape, 0.5 * k)
+  sketch wall_3_shape on yz(5 * k) {
+    s0 = rect(287 * k, 106 * k, center: [55.5 * k, 33 * k]) - rect(231 * k, 94 * k, center: [55.5 * k, 26 * k])
+  }
+  wall_3 = extrude(wall_3_shape, 0.5 * k)
+  sketch wall_4_shape on yz(302.5 * k) {
+    s0 = rect(27 * k, 106 * k, center: [-78.5 * k, 33 * k])
+  }
+  wall_4 = extrude(wall_4_shape, 0.5 * k)
+  sketch wall_5_shape on yz(303 * k) {
+    s0 = rect(325.5 * k, 108.5 * k, center: [101.75 * k, 42.75 * k])
+  }
+  wall_5 = extrude(wall_5_shape, 0.5 * k)
+  sketch wall_6_shape on xz(64.5 * k) {
+    s0 = rect(234 * k, 108.5 * k, center: [420 * k, 42.75 * k]) - rect(41 * k, 34.5 * k, center: [420.5 * k, 67.75 * k])
+  }
+  wall_6 = extrude(wall_6_shape, 0.5 * k)
+  sketch wall_7_shape on yz(536.5 * k) {
+    s0 = rect(62 * k, 108.5 * k, center: [-30 * k, 42.75 * k])
+  }
+  wall_7 = extrude(wall_7_shape, 0.5 * k)
+  sketch wall_8_shape on xz(-5.5 * k) {
+    s0 = rect(584 * k, 108.5 * k, center: [829 * k, 42.75 * k]) - rect(35.5 * k, 86 * k, center: [568.75 * k, 43 * k]) - rect(30.5 * k, 72.5 * k, center: [672.25 * k, 51.25 * k]) - rect(30 * k, 72.5 * k, center: [768.5 * k, 51.25 * k]) - rect(30.5 * k, 72.5 * k, center: [871.75 * k, 51.25 * k]) - rect(29.5 * k, 72.5 * k, center: [1029.75 * k, 51.25 * k])
+  }
+  wall_8 = extrude(wall_8_shape, 0.5 * k)
+  sketch wall_9_shape on yz(1120.5 * k) {
+    s0 = rect(370 * k, 108.5 * k, center: [194 * k, 42.75 * k])
+  }
+  wall_9 = extrude(wall_9_shape, 0.5 * k)
+  sketch wall_10_shape on xz(-383 * k) {
+    s0 = rect(701 * k, 108.5 * k, center: [770.5 * k, 42.75 * k]) - rect(30 * k, 72.5 * k, center: [485.5 * k, 49.75 * k]) - rect(30.5 * k, 72.5 * k, center: [636.75 * k, 49.75 * k]) - rect(39.5 * k, 86 * k, center: [688.75 * k, 43 * k]) - rect(29.5 * k, 72.5 * k, center: [740.75 * k, 49.75 * k]) - rect(31.5 * k, 60 * k, center: [884.25 * k, 57.5 * k]) - rect(32.5 * k, 60 * k, center: [981.75 * k, 57.5 * k])
+  }
+  wall_10 = extrude(wall_10_shape, 0.5 * k)
+  sketch wall_11_shape on yz(420 * k) {
+    s0 = rect(110.5 * k, 108.5 * k, center: [323.75 * k, 42.75 * k]) - rect(36 * k, 84 * k, center: [318 * k, 42 * k])
+  }
+  wall_11 = extrude(wall_11_shape, 0.5 * k)
+  sketch wall_12_shape on xz(-264.5 * k) {
+    s0 = rect(117 * k, 108.5 * k, center: [365.5 * k, 42.75 * k]) - rect(31 * k, 37.5 * k, center: [341 * k, 61.75 * k])
+  }
+  wall_12 = extrude(wall_12_shape, 0.5 * k)
+
+  // plywood floor
+  sketch floor_shape on xy(-0.75 * k) {
+    s0 = rect(232.8 * k, 328.4 * k, center: [420 * k, 99.8 * k])
+    s1 = rect(699.8 * k, 376.8 * k, center: [770.5 * k, 194 * k])
+  }
+  floor = extrude(floor_shape, 0.75 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

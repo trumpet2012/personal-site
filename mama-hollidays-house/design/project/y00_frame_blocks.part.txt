@@ -1,0 +1,39 @@
+partdown 2
+part "Concrete blocks and slab under the new house" {
+  material "Concrete block" (density: 0.0021 g/mm3)
+  color "#8f9196"
+  made by cast
+  // every number below is an inch; x runs east from the garage, y to the back, z up from the floor
+  // the block walls stand on the ground. The front porch is only a wall of blocks so far
+  let k = 25.4
+  sketch house_blocks_shape on xy(-52 * k) {
+    s0 = rect(232 * k, 8 * k, center: [420 * k, -60 * k])
+    s1 = rect(592 * k, 8 * k, center: [824 * k, 10 * k])
+    s2 = rect(8 * k, 368 * k, center: [1116 * k, 198 * k])
+    s3 = rect(691 * k, 8 * k, center: [766.5 * k, 378 * k])
+    s4 = rect(8 * k, 110 * k, center: [425 * k, 319 * k])
+    s5 = rect(125 * k, 8 * k, center: [366.5 * k, 260 * k])
+    s6 = rect(8 * k, 312 * k, center: [308 * k, 100 * k])
+    s7 = rect(8 * k, 62 * k, center: [532 * k, -25 * k])
+  }
+  house_blocks = extrude(house_blocks_shape, 40.4 * k)
+  sketch garage_blocks_shape on xy(-52 * k) {
+    s0 = rect(297.5 * k, 8 * k, center: [154.25 * k, -87.5 * k])
+    s1 = rect(297.5 * k, 8 * k, center: [154.25 * k, 198.5 * k])
+    s2 = rect(8 * k, 278 * k, center: [9.5 * k, 55.5 * k])
+    s3 = rect(8 * k, 278 * k, center: [299 * k, 55.5 * k])
+  }
+  garage_blocks = extrude(garage_blocks_shape, 31.9 * k)
+  sketch garage_slab_shape on xy(-24 * k) {
+    s0 = rect(281.5 * k, 278 * k, center: [154.25 * k, 55.5 * k])
+  }
+  garage_slab = extrude(garage_slab_shape, 3.8 * k)
+  sketch porch_blocks_shape on xy(-52 * k) {
+    s0 = rect(274.5 * k, 8 * k, center: [679.25 * k, -69.5 * k])
+    s1 = rect(8 * k, 70.5 * k, center: [546 * k, -30.25 * k])
+    s2 = rect(8 * k, 70.5 * k, center: [812.5 * k, -30.25 * k])
+  }
+  porch_blocks = extrude(porch_blocks_shape, 39 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

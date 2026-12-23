@@ -1,0 +1,40 @@
+partdown 2
+part "Green slatted seat back past the table, 1995" {
+  material "Painted pine" (density: 0.0005 g/mm3)
+  color "#3f6f55"
+  made by cut
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  // only the top of the slats shows in the video. The rest of the seat is left out, and its place is rough
+  let k = 29.21
+  sketch slats_shape on xy(18.5 * k) {
+    s0 = polygon(scaled([[-2.24, -160.26], [-1.04, -161.73], [-0.5, -161.29], [-1.7, -159.82]], by: k))
+    s1 = polygon(scaled([[-0, -163.01], [1.2, -164.49], [1.74, -164.05], [0.54, -162.57]], by: k))
+    s2 = polygon(scaled([[2.24, -165.77], [3.44, -167.24], [3.98, -166.8], [2.78, -165.33]], by: k))
+    s3 = polygon(scaled([[4.48, -168.53], [5.67, -170], [6.22, -169.56], [5.02, -168.08]], by: k))
+    s4 = polygon(scaled([[6.71, -171.28], [7.91, -172.75], [8.46, -172.31], [7.26, -170.84]], by: k))
+    s5 = polygon(scaled([[8.95, -174.04], [10.15, -175.51], [10.69, -175.07], [9.5, -173.59]], by: k))
+    s6 = polygon(scaled([[11.19, -176.79], [12.39, -178.27], [12.93, -177.82], [11.73, -176.35]], by: k))
+    s7 = polygon(scaled([[13.43, -179.55], [14.63, -181.02], [15.17, -180.58], [13.97, -179.1]], by: k))
+    s8 = polygon(scaled([[15.67, -182.3], [16.87, -183.78], [17.41, -183.33], [16.21, -181.86]], by: k))
+    s9 = polygon(scaled([[17.91, -185.06], [19.11, -186.53], [19.65, -186.09], [18.45, -184.61]], by: k))
+    s10 = polygon(scaled([[20.15, -187.81], [21.34, -189.29], [21.89, -188.84], [20.69, -187.37]], by: k))
+    s11 = polygon(scaled([[22.38, -190.57], [23.58, -192.04], [24.13, -191.6], [22.93, -190.13]], by: k))
+  }
+  slats = extrude(slats_shape, 21.5 * k)
+  sketch rail_low_shape on xy(24 * k) {
+    s0 = polygon(scaled([[-1.73, -159.78], [24.27, -191.78], [25.05, -191.15], [-0.95, -159.15]], by: k))
+  }
+  rail_low = extrude(rail_low_shape, 2 * k)
+  sketch rail_high_shape on xy(35 * k) {
+    s0 = polygon(scaled([[-1.73, -159.78], [24.27, -191.78], [25.05, -191.15], [-0.95, -159.15]], by: k))
+  }
+  rail_high = extrude(rail_high_shape, 2 * k)
+  sketch posts_shape on xy(14 * k) {
+    s0 = polygon(scaled([[-0.91, -159.12], [0.6, -160.98], [2.46, -159.47], [0.95, -157.6]], by: k))
+    s1 = polygon(scaled([[12.09, -175.12], [13.6, -176.98], [15.46, -175.47], [13.95, -173.6]], by: k))
+    s2 = polygon(scaled([[23.57, -189.25], [25.09, -191.12], [26.95, -189.6], [25.44, -187.74]], by: k))
+  }
+  posts = extrude(posts_shape, 25 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

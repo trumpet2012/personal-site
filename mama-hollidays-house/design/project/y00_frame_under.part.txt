@@ -1,0 +1,16 @@
+partdown 2
+part "Floor beams under the new house" {
+  material "Pine" (density: 0.0005 g/mm3)
+  color "#6f5b3f"
+  made by cut
+  // every number below is an inch; x runs east from the garage, y to the back, z up from the floor
+  // hidden behind the wood sheets, under the floor
+  let k = 25.4
+  sketch beams_shape on xy(-11.6 * k) {
+    s0 = rect(232 * k, 328 * k, center: [420 * k, 100 * k])
+    s1 = rect(699 * k, 376 * k, center: [770.5 * k, 194 * k])
+  }
+  beams = extrude(beams_shape, 10.85 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

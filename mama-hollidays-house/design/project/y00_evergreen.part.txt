@@ -1,9 +1,9 @@
 partdown 2
-part "Evergreen by the garage" {
+part "Evergreen behind the pump house" {
   material "Leaves" (density: 0.0003 g/mm3)
   color "#34472c"
   bought
-  // one big rounded evergreen seen from the pasture; size from that photo, distance from the garage estimated
+  // one big rounded evergreen. Its shape and its place, behind and west of the pump house, are from the pasture photo (4118)
   shape = import("y00_evergreen.stl", unit: "inch")
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
