@@ -1,0 +1,23 @@
+partdown 2
+part "White shed roof" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#b9b3aa"
+  made by form then "nail"
+  or made by bend
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // six sheets to a side, rusted along some seams
+  sketch sheet_shape on yz(-310 * k) {
+    s0 = polygon(scaled([[405, 64.6], [445, 90.2], [485, 64.6], [485, 63.3], [445, 88.9], [405, 63.3]], by: k))
+  }
+  sheet = extrude(sheet_shape, 83 * k)
+  sketch seams_shape on yz(-309.2 * k) {
+    s0 = polygon(scaled([[405, 65.3], [445, 90.9], [485, 65.3], [485, 63.9], [445, 89.5], [405, 63.9]], by: k))
+  }
+  seams = extrude(seams_shape, 0.8 * k)
+  more_seams = repeat(seams, count: 7, by: [13.4 * k, 0, 0])
+  color seams.sides "#9a6a50"
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

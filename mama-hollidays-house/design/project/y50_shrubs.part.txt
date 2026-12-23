@@ -1,0 +1,9 @@
+partdown 2
+part "Front yard shrubs, 1950s-60s" {
+  material "Leaves" (density: 0.0003 g/mm3)
+  color "#4d6140"
+  bought
+  // three shrubs, where the photo shows them; color unknown, the photo is black and white
+  shape = import("y50_shrubs.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

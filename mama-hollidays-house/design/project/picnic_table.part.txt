@@ -1,0 +1,43 @@
+partdown 2
+part "Picnic table" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#3d332d"
+  made by saw then "bolt"
+  or made by cnc_router
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // top boards
+  sketch top_shape on xy(47.27 * k) {
+    s0 = polygon(scaled([[-186.69, -121.69], [-139.96, -196.26], [-135.04, -193.18], [-181.77, -118.61]], by: k))
+    s1 = polygon(scaled([[-180.75, -117.97], [-134.02, -192.54], [-129.11, -189.46], [-175.84, -114.89]], by: k))
+    s2 = polygon(scaled([[-174.82, -114.26], [-128.09, -188.82], [-123.18, -185.74], [-169.91, -111.18]], by: k))
+    s3 = polygon(scaled([[-168.89, -110.54], [-122.16, -185.11], [-117.25, -182.03], [-163.98, -107.46]], by: k))
+    s4 = polygon(scaled([[-162.96, -106.82], [-116.23, -181.39], [-111.31, -178.31], [-158.04, -103.74]], by: k))
+  }
+  top = extrude(top_shape, 1.6 * k)
+  sketch battens_shape on xy(44.27 * k) {
+    s0 = polygon(scaled([[-179.28, -131.8], [-177.69, -134.35], [-150.58, -117.35], [-152.17, -114.81]], by: k))
+    s1 = polygon(scaled([[-163.35, -157.23], [-161.76, -159.77], [-134.65, -142.77], [-136.24, -140.23]], by: k))
+    s2 = polygon(scaled([[-147.42, -182.65], [-145.83, -185.19], [-118.72, -168.2], [-120.31, -165.65]], by: k))
+  }
+  battens = extrude(battens_shape, 3 * k)
+
+  // benches
+  sketch benches_shape on xy(35.27 * k) {
+    s0 = polygon(scaled([[-198.29, -128.97], [-151.56, -203.53], [-143.77, -198.65], [-190.5, -124.08]], by: k))
+    s1 = polygon(scaled([[-154.23, -101.35], [-107.5, -175.92], [-99.71, -171.03], [-146.44, -96.47]], by: k))
+  }
+  benches = extrude(benches_shape, 1.6 * k)
+  sketch bench_rails_shape on xy(31.77 * k) {
+    s0 = polygon(scaled([[-190.25, -140.68], [-189.4, -142.03], [-138.55, -110.17], [-139.4, -108.82]], by: k))
+    s1 = polygon(scaled([[-159.45, -189.83], [-158.6, -191.18], [-107.75, -159.32], [-108.6, -157.97]], by: k))
+  }
+  bench_rails = extrude(bench_rails_shape, 3.5 * k)
+  leg_11 = tube(along: [[-187.49 * k, -137.54 * k, 18.27 * k], [-173.09 * k, -128.51 * k, 46.27 * k]], d: 3.4 * k, bend: 0)
+  leg_12 = tube(along: [[-143.43 * k, -109.93 * k, 18.27 * k], [-157.84 * k, -118.95 * k, 46.27 * k]], d: 3.4 * k, bend: 0)
+  leg_21 = tube(along: [[-154.57 * k, -190.07 * k, 18.27 * k], [-140.16 * k, -181.05 * k, 46.27 * k]], d: 3.4 * k, bend: 0)
+  leg_22 = tube(along: [[-110.51 * k, -162.46 * k, 18.27 * k], [-124.91 * k, -171.49 * k, 46.27 * k]], d: 3.4 * k, bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,83 @@
+partdown 2
+part "Blue front steps" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#7db6c0"
+  made by saw then "nail" then coat
+  or made by cnc_router
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // a landing and four treads as wide as the door bay, with the uneven spacing measured in the close-ups
+  sketch tread_1_shape on xy(40.65 * k) {
+    s0 = rect(74.3 * k, 9.75 * k, center: [223.45 * k, -77.92 * k])
+  }
+  tread_1 = extrude(tread_1_shape, 1.35 * k)
+  sketch tread_2_shape on xy(34.55 * k) {
+    s0 = rect(74.5 * k, 11.7 * k, center: [223.55 * k, -86.95 * k])
+  }
+  tread_2 = extrude(tread_2_shape, 1.35 * k)
+  sketch tread_3_shape on xy(29.05 * k) {
+    s0 = rect(73.5 * k, 11 * k, center: [224.25 * k, -96.6 * k])
+  }
+  tread_3 = extrude(tread_3_shape, 1.35 * k)
+  sketch tread_4_shape on xy(25.05 * k) {
+    s0 = rect(72.7 * k, 10.4 * k, center: [225.85 * k, -105.6 * k])
+  }
+  tread_4 = extrude(tread_4_shape, 1.35 * k)
+  sketch tread_5_shape on xy(21.25 * k) {
+    s0 = rect(69.9 * k, 10.7 * k, center: [227.45 * k, -114.45 * k])
+  }
+  tread_5 = extrude(tread_5_shape, 1.35 * k)
+
+  // riser boards, nearly closed, with the rotted gaps seen under two of the treads
+  sketch riser_1_shape on xy(35.9 * k) {
+    s0 = rect(73.1 * k, 1.2 * k, center: [223.45 * k, -81.7 * k])
+  }
+  riser_1 = extrude(riser_1_shape, 4.75 * k)
+  sketch riser_2_shape on xy(30.4 * k) {
+    s0 = rect(73.3 * k, 1.2 * k, center: [223.55 * k, -91.7 * k])
+  }
+  riser_2 = extrude(riser_2_shape, 4.15 * k)
+  sketch gap_2_shape on xz(91.7 * k) {
+    s0 = rect(6 * k, 1 * k, center: [212 * k, 34.05 * k])
+    s1 = rect(9 * k, 1 * k, center: [228.5 * k, 34.05 * k])
+  }
+  gap_2 = cut(gap_2_shape, depth: 1.9 * k, both: true)
+  sketch riser_3_shape on xy(26.4 * k) {
+    s0 = rect(72.3 * k, 1.2 * k, center: [224.25 * k, -101 * k])
+  }
+  riser_3 = extrude(riser_3_shape, 2.65 * k)
+  sketch gap_3_shape on xz(101 * k) {
+    s0 = rect(12.3 * k, 1.3 * k, center: [218.65 * k, 28.4 * k])
+    s1 = rect(14.5 * k, 1.3 * k, center: [242.75 * k, 28.4 * k])
+  }
+  gap_3 = cut(gap_3_shape, depth: 1.9 * k, both: true)
+  sketch riser_4_shape on xy(22.6 * k) {
+    s0 = rect(71.5 * k, 1.2 * k, center: [225.85 * k, -109.7 * k])
+  }
+  riser_4 = extrude(riser_4_shape, 2.45 * k)
+  sketch gap_4_shape on xz(109.7 * k) {
+    s0 = rect(11 * k, 0.7 * k, center: [206.5 * k, 24.7 * k])
+  }
+  gap_4 = cut(gap_4_shape, depth: 1.9 * k, both: true)
+  sketch riser_5_shape on xy(14.5 * k) {
+    s0 = rect(68.7 * k, 1.2 * k, center: [227.45 * k, -118.7 * k])
+  }
+  riser_5 = extrude(riser_5_shape, 6.75 * k)
+
+  // blue board along the porch edge above the landing
+  sketch edge_board_shape on xy(42 * k) {
+    s0 = rect(73 * k, 0.85 * k, center: [225.5 * k, -73.47 * k])
+  }
+  edge_board = extrude(edge_board_shape, 1.85 * k)
+  sketch stringers_shape on yz(194 * k) {
+    s0 = polygon(scaled([[-73.05, 14.5], [-73.05, 40.65], [-81.1, 40.65], [-81.1, 34.55], [-91.1, 34.55], [-91.1, 29.05], [-100.4, 29.05], [-100.4, 25.05], [-109.1, 25.05], [-109.1, 21.25], [-118.1, 21.25], [-118.1, 14.5]], by: k))
+  }
+  stringers = extrude(stringers_shape, 1.6 * k)
+  sketch stringers_east_shape on yz(257.5 * k) {
+    s0 = polygon(scaled([[-73.05, 14.5], [-73.05, 40.65], [-81.1, 40.65], [-81.1, 34.55], [-91.1, 34.55], [-91.1, 29.05], [-100.4, 29.05], [-100.4, 25.05], [-109.1, 25.05], [-109.1, 21.25], [-118.1, 21.25], [-118.1, 14.5]], by: k))
+  }
+  stringers_east = extrude(stringers_east_shape, 1.6 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

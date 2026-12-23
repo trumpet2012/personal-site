@@ -1,0 +1,9 @@
+partdown 2
+part "Grass" {
+  material "Soil" (density: 0.0015 g/mm3)
+  color "#66804c"
+  bought
+  // ground heights come from where 13 camera views and the foot of each thing meet the ground
+  shape = import("grass.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

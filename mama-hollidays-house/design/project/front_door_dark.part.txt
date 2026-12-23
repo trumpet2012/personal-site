@@ -1,0 +1,15 @@
+partdown 2
+part "Dark front doorway" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#2c2e2b"
+  made by saw
+  or made by cut
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  sketch dark_shape on xz(-3.4 * k) {
+    s0 = rect(56.4 * k, 79.5 * k, center: [228.5 * k, 84.05 * k])
+  }
+  dark = extrude(dark_shape, 1 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

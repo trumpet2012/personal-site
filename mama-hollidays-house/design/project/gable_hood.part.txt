@@ -1,0 +1,15 @@
+partdown 2
+part "Small tin hood on the back gable" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#3d3d3a"
+  made by bend
+  or made by weld
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  sketch hood_shape on xz(-512.6 * k) {
+    s0 = polygon(scaled([[339.6, 129.4], [355, 129.4], [351.4, 122], [342.6, 122]], by: k))
+  }
+  hood = extrude(hood_shape, 3.6 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

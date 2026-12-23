@@ -1,0 +1,45 @@
+partdown 2
+part "Birdbath with its statue" {
+  material "Concrete" (density: 0.0023 g/mm3)
+  color "#dcd8ca"
+  made by cast
+  or made by carve
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // in the front yard in the July 1998 front photo: two fluted drums, a wide bowl and a tapering figure on top
+  sketch foot_shape on xy(21.46 * k) {
+    s0 = rect(18 * k, 18 * k, center: [100 * k, -580 * k])
+  }
+  foot = extrude(foot_shape, 2.6 * k)
+  sketch drum_low_shape on xy(25.46 * k) {
+    s0 = polygon(scaled([[105.7, -580], [105.28, -578.95], [105.27, -577.82], [104.47, -577.01], [104.03, -575.97], [102.99, -575.53], [102.18, -574.73], [101.05, -574.72], [100, -574.3], [98.95, -574.72], [97.82, -574.73], [97.01, -575.53], [95.97, -575.97], [95.53, -577.01], [94.73, -577.82], [94.72, -578.95], [94.3, -580], [94.72, -581.05], [94.73, -582.18], [95.53, -582.99], [95.97, -584.03], [97.01, -584.47], [97.82, -585.27], [98.95, -585.28], [100, -585.7], [101.05, -585.28], [102.18, -585.27], [102.99, -584.47], [104.03, -584.03], [104.47, -582.99], [105.27, -582.18], [105.28, -581.05]], by: k))
+  }
+  drum_low = extrude(drum_low_shape, 11.4 * k)
+  sketch drum_top_shape on xy(37.46 * k) {
+    s0 = polygon(scaled([[105, -580], [104.59, -579.09], [104.62, -578.09], [103.89, -577.4], [103.54, -576.46], [102.6, -576.11], [101.91, -575.38], [100.91, -575.41], [100, -575], [99.09, -575.41], [98.09, -575.38], [97.4, -576.11], [96.46, -576.46], [96.11, -577.4], [95.38, -578.09], [95.41, -579.09], [95, -580], [95.41, -580.91], [95.38, -581.91], [96.11, -582.6], [96.46, -583.54], [97.4, -583.89], [98.09, -584.62], [99.09, -584.59], [100, -585], [100.91, -584.59], [101.91, -584.62], [102.6, -583.89], [103.54, -583.54], [103.89, -582.6], [104.62, -581.91], [104.59, -580.91]], by: k))
+  }
+  drum_top = extrude(drum_top_shape, 14.8 * k)
+  sketch foot_curve_shape on xz(580 * k) {
+    s0 = polygon(scaled([[100, 23.96], [108.2, 23.96], [106.4, 25.56], [100, 25.56]], by: k))
+  }
+  foot_curve = revolve(foot_curve_shape, axis: y, at: 100 * k)
+  sketch band_shape on xz(580 * k) {
+    s0 = polygon(scaled([[100, 36.76], [105.9, 36.76], [105.9, 37.56], [100, 37.56]], by: k))
+  }
+  band = revolve(band_shape, axis: y, at: 100 * k)
+  sketch neck_shape on xz(580 * k) {
+    s0 = polygon(scaled([[100, 52.16], [105.2, 52.16], [107.6, 54.46], [107.2, 55.76], [100, 55.76]], by: k))
+  }
+  neck = revolve(neck_shape, axis: y, at: 100 * k)
+  sketch bowl_shape on xz(580 * k) {
+    s0 = polygon(scaled([[100, 55.66], [107, 55.66], [113, 58.46], [117, 61.66], [117.2, 63.06], [116, 63.16], [112, 60.66], [104.6, 59.86], [100, 59.86]], by: k))
+  }
+  bowl = revolve(bowl_shape, axis: y, at: 100 * k)
+  sketch figure_shape on xz(580 * k) {
+    s0 = polygon(scaled([[100, 59.76], [103.1, 59.76], [103.1, 63.06], [104.2, 64.46], [104.7, 67.46], [104.1, 69.46], [104.4, 72.46], [103.2, 75.06], [102.2, 78.06], [101, 80.66], [100, 82.06]], by: k))
+  }
+  figure = revolve(figure_shape, axis: y, at: 100 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

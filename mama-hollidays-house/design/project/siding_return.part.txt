@@ -1,0 +1,53 @@
+partdown 2
+part "Back wall beside the wing" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#e8eae6"
+  made by saw then "nail" then coat
+  or made by cnc_router
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // why: clapboards show about 5 in each, counted in seven frames and checked on the photos
+  sketch clapboards_shape on yz(437.8 * k) {
+    s0 = polygon(scaled([[173.95, 31], [173.3, 35.4], [173.95, 35.4], [173.3, 39.8], [173.95, 39.8], [173.3, 44.2], [173.95, 44.2], [173.3, 48.6], [173.95, 48.6], [173.3, 53], [173.95, 53], [173.3, 57.4], [173.95, 57.4], [173.3, 61.8], [173.95, 61.8], [173.3, 66.2], [173.95, 66.2], [173.3, 70.6], [173.95, 70.6], [173.3, 75], [173.95, 75], [173.3, 79.4], [173.95, 79.4], [173.3, 83.8], [173.95, 83.8], [173.3, 88.2], [173.95, 88.2], [173.3, 92.6], [173.95, 92.6], [173.3, 97], [173.95, 97], [173.3, 101.4], [173.95, 101.4], [173.3, 105.8], [173.95, 105.8], [173.3, 110.2], [173.95, 110.2], [173.3, 114.6], [173.95, 114.6], [173.3, 119], [173.95, 119], [173.3, 123.4], [173.95, 123.4], [173.3, 127.8], [173.95, 127.8], [173.3, 132.2], [173.95, 132.2], [173.3, 136.6], [173.95, 136.6], [173.3, 141], [173.95, 141], [173.3, 145.4], [173.95, 145.4], [173.3, 149.8], [173.95, 149.8], [173.3, 154.2], [173.95, 154.2], [173.3, 158.6], [173.95, 158.6], [173.3, 163], [173.95, 163], [173.3, 167], [169, 167], [169, 31]], by: k))
+  }
+  clapboards = extrude(clapboards_shape, 14.15 * k)
+
+  // why: a narrow shaded groove under each lap, so the board lines run unbroken as they do in the footage
+  sketch laps_shape on yz {
+    s0 = rect(1.36 * k, 0.75 * k, center: [173.62 * k, 35.02 * k])
+    s1 = rect(1.36 * k, 0.75 * k, center: [173.62 * k, 39.42 * k])
+    s2 = rect(1.36 * k, 0.75 * k, center: [173.62 * k, 43.83 * k])
+    s3 = rect(1.36 * k, 0.75 * k, center: [173.62 * k, 48.23 * k])
+    s4 = rect(1.36 * k, 0.75 * k, center: [173.62 * k, 52.62 * k])
+    s5 = rect(1.36 * k, 0.75 * k, center: [173.62 * k, 57.03 * k])
+    s6 = rect(1.36 * k, 0.75 * k, center: [173.62 * k, 61.43 * k])
+    s7 = rect(1.36 * k, 0.75 * k, center: [173.62 * k, 65.83 * k])
+    s8 = rect(1.36 * k, 0.75 * k, center: [173.62 * k, 70.22 * k])
+    s9 = rect(1.36 * k, 0.75 * k, center: [173.62 * k, 74.62 * k])
+    s10 = rect(1.36 * k, 0.75 * k, center: [173.62 * k, 79.03 * k])
+    s11 = rect(1.36 * k, 0.75 * k, center: [173.62 * k, 83.43 * k])
+    s12 = rect(1.36 * k, 0.75 * k, center: [173.62 * k, 87.83 * k])
+    s13 = rect(1.36 * k, 0.75 * k, center: [173.62 * k, 92.23 * k])
+    s14 = rect(1.36 * k, 0.75 * k, center: [173.62 * k, 96.62 * k])
+    s15 = rect(1.36 * k, 0.75 * k, center: [173.62 * k, 101.03 * k])
+    s16 = rect(1.36 * k, 0.75 * k, center: [173.62 * k, 105.43 * k])
+    s17 = rect(1.36 * k, 0.75 * k, center: [173.62 * k, 109.83 * k])
+    s18 = rect(1.36 * k, 0.75 * k, center: [173.62 * k, 114.23 * k])
+    s19 = rect(1.36 * k, 0.75 * k, center: [173.62 * k, 118.62 * k])
+    s20 = rect(1.36 * k, 0.75 * k, center: [173.62 * k, 123.03 * k])
+    s21 = rect(1.36 * k, 0.75 * k, center: [173.62 * k, 127.43 * k])
+    s22 = rect(1.36 * k, 0.75 * k, center: [173.62 * k, 131.82 * k])
+    s23 = rect(1.36 * k, 0.75 * k, center: [173.62 * k, 136.23 * k])
+    s24 = rect(1.36 * k, 0.75 * k, center: [173.62 * k, 140.62 * k])
+    s25 = rect(1.36 * k, 0.75 * k, center: [173.62 * k, 145.03 * k])
+    s26 = rect(1.36 * k, 0.75 * k, center: [173.62 * k, 149.43 * k])
+    s27 = rect(1.36 * k, 0.75 * k, center: [173.62 * k, 153.83 * k])
+    s28 = rect(1.36 * k, 0.75 * k, center: [173.62 * k, 158.23 * k])
+    s29 = rect(1.36 * k, 0.75 * k, center: [173.62 * k, 162.62 * k])
+  }
+  laps = cut(laps_shape)
+  color laps.walls "#8b9194"
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,17 @@
+partdown 2
+part "Casing of the inner front door" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#8f978f"
+  made by saw then "nail" then coat
+  or made by cnc_router
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // rough: one side of this casing shows through the screens; what fills the opening is too dark to make out
+  sketch casing_shape on xz(1 * k) {
+    s0 = rect(65 * k, 83.8 * k, center: [228.5 * k, 86.1 * k]) - rect(57 * k, 81 * k, center: [228.5 * k, 83.5 * k])
+  }
+  casing = extrude(casing_shape, 1.4 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

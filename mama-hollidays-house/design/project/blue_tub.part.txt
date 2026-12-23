@@ -1,0 +1,15 @@
+partdown 2
+part "Blue tub by the tank" {
+  material "Polyethylene" (density: 0.00095 g/mm3)
+  color "#3f6c96"
+  made by mold
+  or made by form
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  sketch tub_shape on xz(-116.4 * k) {
+    s0 = polygon(scaled([[-7.6, 13.15], [-4.47, 13.15], [-3.46, 20.56], [-3, 20.56], [-3, 22.65], [-3.69, 22.65], [-3.92, 20.75], [-7.6, 20.75]], by: k))
+  }
+  tub = revolve(tub_shape, axis: y, at: -7.6 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

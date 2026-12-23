@@ -1,0 +1,19 @@
+partdown 2
+part "Power line pipe and meter" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#8b9092"
+  made by bend then "assemble"
+  or made by weld
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  conduit = tube(along: [[458.6 * k, 12.6 * k, 30 * k], [458.6 * k, 12.6 * k, 155.3 * k]], d: 2 * k, bend: 0)
+  sketch meter_shape on xy(61.6 * k) {
+    s0 = rect(4 * k, 9 * k, center: [459 * k, 14.1 * k])
+  }
+  meter = extrude(meter_shape, 14.4 * k)
+  glass = tube(along: [[461 * k, 14.6 * k, 70.4 * k], [463.8 * k, 14.6 * k, 70.4 * k]], d: 5.4 * k, bend: 0)
+  weatherhead = tube(along: [[458.6 * k, 12.6 * k, 154 * k], [462.4 * k, 12.6 * k, 156.8 * k]], d: 3 * k, bend: 0)
+  white_cable = tube(along: [[457.8 * k, 4.6 * k, 160 * k], [457.8 * k, 4.6 * k, 10 * k]], d: 0.8 * k, bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,41 @@
+partdown 2
+part "Gable vents" {
+  material "Vinyl" (density: 0.0014 g/mm3)
+  color "#eeeeea"
+  bought
+  // every number below is an inch, measured from the photos of the brick house; x runs east from the garage, y to the back, z up from the floor
+  let k = 25.4
+
+  // west gable of the garage and the back porch gable
+  sketch west_frame_shape on yz(-0.6 * k) {
+    s0 = rect(18.8 * k, 24.8 * k, center: [64 * k, 150 * k]) - rect(14.8 * k, 20.8 * k, center: [64 * k, 150 * k])
+  }
+  west_frame = extrude(west_frame_shape, 1.6 * k)
+  sketch west_slats_shape on yz(-0.2 * k) {
+    s0 = rect(15.2 * k, 1.6 * k, center: [64 * k, 140.8 * k])
+    s1 = rect(15.2 * k, 1.6 * k, center: [64 * k, 143.4 * k])
+    s2 = rect(15.2 * k, 1.6 * k, center: [64 * k, 146 * k])
+    s3 = rect(15.2 * k, 1.6 * k, center: [64 * k, 148.6 * k])
+    s4 = rect(15.2 * k, 1.6 * k, center: [64 * k, 151.2 * k])
+    s5 = rect(15.2 * k, 1.6 * k, center: [64 * k, 153.8 * k])
+    s6 = rect(15.2 * k, 1.6 * k, center: [64 * k, 156.4 * k])
+    s7 = rect(15.2 * k, 1.6 * k, center: [64 * k, 159 * k])
+  }
+  west_slats = extrude(west_slats_shape, 1 * k)
+  sketch back_frame_shape on xz(-523.2 * k) {
+    s0 = rect(16 * k, 22 * k, center: [693 * k, 136 * k]) - rect(12.4 * k, 18.4 * k, center: [693 * k, 136 * k])
+  }
+  back_frame = extrude(back_frame_shape, 1.1 * k)
+  sketch back_slats_shape on xz(-522.9 * k) {
+    s0 = rect(12.8 * k, 1.6 * k, center: [693 * k, 128.2 * k])
+    s1 = rect(12.8 * k, 1.6 * k, center: [693 * k, 130.8 * k])
+    s2 = rect(12.8 * k, 1.6 * k, center: [693 * k, 133.4 * k])
+    s3 = rect(12.8 * k, 1.6 * k, center: [693 * k, 136 * k])
+    s4 = rect(12.8 * k, 1.6 * k, center: [693 * k, 138.6 * k])
+    s5 = rect(12.8 * k, 1.6 * k, center: [693 * k, 141.2 * k])
+    s6 = rect(12.8 * k, 1.6 * k, center: [693 * k, 143.8 * k])
+  }
+  back_slats = extrude(back_slats_shape, 0.7 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,9 @@
+partdown 2
+part "Block of earth under the farm" {
+  material "Soil" (density: 0.0015 g/mm3)
+  color "#6d5644"
+  bought
+  // carries the land; parts for earlier years wait inside it until the Changes tab lifts them out
+  shape = import("earth_base.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

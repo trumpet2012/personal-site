@@ -1,0 +1,15 @@
+partdown 2
+part "Tin roof of the east shed" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#c4c3bf"
+  made by form then "nail"
+  or made by bend
+  // every number below is an inch, measured from the photos of the brick house; x runs east from the garage, y to the back, z up from the floor
+  let k = 25.4
+  sketch roof_shape on yz(1347.85 * k) {
+    s0 = polygon(scaled([[244.04, 25.03], [286, 61.2], [327.97, 25.03], [327.97, 26.63], [286, 63], [244.04, 26.63]], by: k))
+  }
+  roof = extrude(roof_shape, 148.7 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

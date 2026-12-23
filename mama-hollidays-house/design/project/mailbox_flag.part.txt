@@ -1,0 +1,21 @@
+partdown 2
+part "Red mailbox flag" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#c0392b"
+  made by stamp
+  or made by cut
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // flag folded down along the side
+  sketch arm_shape on xy(30.94 * k) {
+    s0 = rect(0.4 * k, 8.4 * k, center: [-812.25 * k, -933.2 * k])
+  }
+  arm = extrude(arm_shape, 1.1 * k)
+  sketch flag_shape on xy(27.74 * k) {
+    s0 = rect(0.4 * k, 2.4 * k, center: [-812.25 * k, -929.4 * k])
+  }
+  flag = extrude(flag_shape, 3.3 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,24 @@
+partdown 2
+part "Lamp post by the garage" {
+  material "Cast iron" (density: 0.0072 g/mm3)
+  color "#2c2a28"
+  bought
+  // every number below is an inch, measured from the photos of the brick house; x runs east from the garage, y to the back, z up from the floor
+  let k = 25.4
+
+  // stands off the garage corner; the place is good to about 2 ft
+  sketch post_shape on xy(-25.24 * k) {
+    s0 = circle(d: 3.6 * k, center: [-40 * k, -118 * k])
+  }
+  post = extrude(post_shape, 70 * k)
+  sketch lamp_shape on xy(44.76 * k) {
+    s0 = rect(8.4 * k, 8.4 * k, center: [-40 * k, -118 * k])
+  }
+  lamp = extrude(lamp_shape, 11 * k)
+  sketch lamp_top_shape on xy(55.76 * k) {
+    s0 = rect(10.8 * k, 10.8 * k, center: [-40 * k, -118 * k])
+  }
+  lamp_top = extrude(lamp_top_shape, 2.5 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 2
+part "Lightning rods on the ridges" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#8d8c88"
+  made by saw
+  or made by bend
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  rod_west = tube(along: [[227.5 * k, 84 * k, 265 * k], [227.8 * k, 84 * k, 322 * k]], d: 0.8 * k, bend: 0)
+  rod_east = tube(along: [[443.5 * k, 84 * k, 265 * k], [443 * k, 84 * k, 328 * k]], d: 0.8 * k, bend: 0)
+  rod_wing = tube(along: [[355 * k, 372 * k, 260.9 * k], [355 * k, 372 * k, 320 * k]], d: 0.8 * k, bend: 0)
+  cross = tube(along: [[225.5 * k, 84 * k, 313 * k], [230.1 * k, 84 * k, 313 * k]], d: 0.6 * k, bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

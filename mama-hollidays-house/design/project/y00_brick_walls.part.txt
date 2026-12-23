@@ -1,0 +1,99 @@
+partdown 2
+part "Brick walls of the 2000 house" {
+  material "Clay brick" (density: 0.0019 g/mm3)
+  color "#985747"
+  made by "lay brick"
+  or made by cast
+  // every number below is an inch, measured from the photos of the brick house; x runs east from the garage, y to the back, z up from the floor
+  let k = 25.4
+
+  // front: garage part stands forward, then the kitchen, then the wall set back behind the porch
+  sketch garage_front_shape on xz(92 * k) {
+    s0 = rect(308 * k, 132 * k, center: [154 * k, 14 * k]) - rect(29.5 * k, 59 * k, center: [102.25 * k, 44 * k]) - rect(29.5 * k, 59 * k, center: [205.75 * k, 44 * k])
+  }
+  garage_front = extrude(garage_front_shape, 5 * k)
+  sketch kitchen_front_shape on xz(65 * k) {
+    s0 = rect(239 * k, 143 * k, center: [422.5 * k, 19.5 * k]) - rect(60 * k, 34.5 * k, center: [420 * k, 67.75 * k]) - rect(16 * k, 8 * k, center: [360 * k, -17 * k]) - rect(16 * k, 8 * k, center: [497 * k, -17 * k])
+  }
+  kitchen_front = extrude(kitchen_front_shape, 5 * k)
+  sketch porch_wall_shape on xz(-5 * k) {
+    s0 = rect(589 * k, 143 * k, center: [831.5 * k, 19.5 * k]) - rect(30.5 * k, 72.5 * k, center: [672.25 * k, 51.25 * k]) - rect(30 * k, 72.5 * k, center: [768.5 * k, 51.25 * k]) - rect(30.5 * k, 72.5 * k, center: [871.75 * k, 51.25 * k]) - rect(29.5 * k, 72.5 * k, center: [1029.75 * k, 51.25 * k]) - rect(35.5 * k, 86 * k, center: [568.75 * k, 43 * k]) - rect(16 * k, 8 * k, center: [872 * k, -17 * k]) - rect(16 * k, 8 * k, center: [1058 * k, -17 * k])
+  }
+  porch_wall = extrude(porch_wall_shape, 5 * k)
+  sketch step_back_1_shape on xy(-52 * k) {
+    s0 = rect(5 * k, 28 * k, center: [305.5 * k, -83 * k])
+  }
+  step_back_1 = extrude(step_back_1_shape, 136 * k)
+  sketch garage_side_shape on xy(-52 * k) {
+    s0 = rect(5 * k, 271.98 * k, center: [305.5 * k, 67.01 * k])
+  }
+  garage_side = extrude(garage_side_shape, 131 * k)
+  sketch step_back_2_shape on xy(-52 * k) {
+    s0 = rect(5 * k, 71 * k, center: [539.5 * k, -34.5 * k])
+  }
+  step_back_2 = extrude(step_back_2_shape, 143 * k)
+
+  // back wall, with the corner cut out for the side porch
+  sketch back_wall_shape on xz(-388 * k) {
+    s0 = rect(711 * k, 143 * k, center: [770.5 * k, 19.5 * k]) - rect(32.5 * k, 60.5 * k, center: [981.75 * k, 57.75 * k]) - rect(31.5 * k, 60.5 * k, center: [884.25 * k, 57.75 * k]) - rect(29.5 * k, 72.5 * k, center: [740.75 * k, 49.75 * k]) - rect(30.5 * k, 72.5 * k, center: [636.75 * k, 49.75 * k]) - rect(30 * k, 72.5 * k, center: [485.5 * k, 49.75 * k]) - rect(39.5 * k, 86 * k, center: [688.75 * k, 43 * k]) - rect(16 * k, 8 * k, center: [954 * k, -17 * k]) - rect(16 * k, 8 * k, center: [1066 * k, -17 * k])
+  }
+  back_wall = extrude(back_wall_shape, 5 * k)
+  sketch side_door_wall_shape on yz(415 * k) {
+    s0 = rect(118.5 * k, 143 * k, center: [328.75 * k, 19.5 * k]) - rect(36 * k, 84 * k, center: [318 * k, 42 * k])
+  }
+  side_door_wall = extrude(side_door_wall_shape, 5 * k)
+  sketch corner_back_shape on xz(-274.5 * k) {
+    s0 = rect(117 * k, 143 * k, center: [361.5 * k, 19.5 * k]) - rect(31 * k, 37.5 * k, center: [341 * k, 61.75 * k])
+  }
+  corner_back = extrude(corner_back_shape, 5 * k)
+  sketch corner_side_shape on xy(-52 * k) {
+    s0 = rect(5 * k, 71.5 * k, center: [305.5 * k, 238.75 * k])
+  }
+  corner_side = extrude(corner_side_shape, 143 * k)
+  sketch garage_back_shape on xz(-208 * k) {
+    s0 = rect(308 * k, 136 * k, center: [154 * k, 16 * k]) - rect(30 * k, 73.5 * k, center: [129 * k, 44.75 * k]) - rect(37.5 * k, 89 * k, center: [279.25 * k, 36.5 * k])
+  }
+  garage_back = extrude(garage_back_shape, 5 * k)
+
+  // west end, with the wide car opening
+  sketch garage_end_shape on yz(0 * k) {
+    s0 = rect(305 * k, 135 * k, center: [55.5 * k, 15.5 * k]) - rect(231 * k, 133 * k, center: [55.5 * k, 6.5 * k])
+  }
+  garage_end = extrude(garage_end_shape, 5 * k)
+
+  // east end
+  sketch east_end_shape on yz(1121 * k) {
+    s0 = rect(388 * k, 143 * k, center: [194 * k, 19.5 * k])
+  }
+  east_end = extrude(east_end_shape, 5 * k)
+
+  // porch bases
+  sketch porch_front_shape on xy(-52 * k) {
+    s0 = rect(274.5 * k, 73.48 * k, center: [679.25 * k, -36.76 * k])
+  }
+  porch_front = extrude(porch_front_shape, 49.5 * k)
+  sketch porch_back_shape on xy(-52 * k) {
+    s0 = rect(285 * k, 143.98 * k, center: [692 * k, 460.01 * k])
+  }
+  porch_back = extrude(porch_back_shape, 49.5 * k)
+  sketch porch_corner_shape on xy(-52 * k) {
+    s0 = rect(165.98 * k, 179.98 * k, center: [331.99 * k, 298.01 * k])
+  }
+  porch_corner = extrude(porch_corner_shape, 49.5 * k)
+
+  // four steps up to the front door, at the left end of the porch
+  sketch step_1_shape on xy(-52 * k) {
+    s0 = rect(62 * k, 11.48 * k, center: [575 * k, -79.26 * k])
+  }
+  step_1 = extrude(step_1_shape, 45 * k)
+  sketch step_2_shape on xy(-52 * k) {
+    s0 = rect(62 * k, 11.48 * k, center: [575 * k, -90.76 * k])
+  }
+  step_2 = extrude(step_2_shape, 38 * k)
+  sketch step_3_shape on xy(-52 * k) {
+    s0 = rect(62 * k, 11.48 * k, center: [575 * k, -102.26 * k])
+  }
+  step_3 = extrude(step_3_shape, 31 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

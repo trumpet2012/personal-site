@@ -1,0 +1,9 @@
+partdown 2
+part "Oak leaves, lighter" {
+  material "Leaves" (density: 0.0003 g/mm3)
+  color "#566b38"
+  bought
+  // crown shape carved from its outline in ten shots
+  shape = import("oak_leaves_light.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

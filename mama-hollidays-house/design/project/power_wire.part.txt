@@ -1,0 +1,14 @@
+partdown 2
+part "Power line to the house" {
+  material "Steel wire" (density: 0.00785 g/mm3)
+  color "#4a4c4e"
+  made by extrude
+  or made by draw
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // height and direction solved from three shots; no pole is ever seen, so it ends in the trees out east
+  wire = tube(along: [[463 * k, 12.6 * k, 157 * k], [748 * k, -62 * k, 170.5 * k], [1052 * k, -144 * k, 190.5 * k]], d: 0.45 * k, bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,118 @@
+partdown 2
+part "Back shed room wall" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#e8eae6"
+  made by saw then "nail" then coat
+  or made by cnc_router
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // why: clapboards show about 5 in each, counted in seven frames and checked on the photos
+  sketch clapboards_shape on yz(4.05 * k) {
+    s0 = polygon(scaled([[238.95, 33], [238.3, 37.4], [238.95, 37.4], [238.3, 41.8], [238.95, 41.8], [238.3, 46.2], [238.95, 46.2], [238.3, 50.6], [238.95, 50.6], [238.3, 55], [238.95, 55], [238.3, 59.4], [238.95, 59.4], [238.3, 63.8], [238.95, 63.8], [238.3, 68.2], [238.95, 68.2], [238.3, 72.6], [238.95, 72.6], [238.3, 77], [238.95, 77], [238.3, 81.4], [238.95, 81.4], [238.3, 85.8], [238.95, 85.8], [238.3, 90.2], [238.95, 90.2], [238.3, 94.6], [238.95, 94.6], [238.3, 99], [238.95, 99], [238.3, 103.4], [238.95, 103.4], [238.3, 107.8], [238.95, 107.8], [238.3, 112.2], [238.95, 112.2], [238.3, 116.6], [238.95, 116.6], [238.3, 121], [234, 121], [234, 33]], by: k))
+  }
+  clapboards = extrude(clapboards_shape, 185.95 * k)
+
+  // why: a narrow shaded groove under each lap, so the board lines run unbroken as they do in the footage
+  sketch laps_shape on yz {
+    s0 = rect(1.36 * k, 0.75 * k, center: [238.62 * k, 37.02 * k])
+    s1 = rect(1.36 * k, 0.75 * k, center: [238.62 * k, 41.42 * k])
+    s2 = rect(1.36 * k, 0.75 * k, center: [238.62 * k, 45.83 * k])
+    s3 = rect(1.36 * k, 0.75 * k, center: [238.62 * k, 50.23 * k])
+    s4 = rect(1.36 * k, 0.75 * k, center: [238.62 * k, 54.62 * k])
+    s5 = rect(1.36 * k, 0.75 * k, center: [238.62 * k, 59.03 * k])
+    s6 = rect(1.36 * k, 0.75 * k, center: [238.62 * k, 63.43 * k])
+    s7 = rect(1.36 * k, 0.75 * k, center: [238.62 * k, 67.83 * k])
+    s8 = rect(1.36 * k, 0.75 * k, center: [238.62 * k, 72.22 * k])
+    s9 = rect(1.36 * k, 0.75 * k, center: [238.62 * k, 76.62 * k])
+    s10 = rect(1.36 * k, 0.75 * k, center: [238.62 * k, 81.03 * k])
+    s11 = rect(1.36 * k, 0.75 * k, center: [238.62 * k, 85.43 * k])
+    s12 = rect(1.36 * k, 0.75 * k, center: [238.62 * k, 89.83 * k])
+    s13 = rect(1.36 * k, 0.75 * k, center: [238.62 * k, 94.23 * k])
+    s14 = rect(1.36 * k, 0.75 * k, center: [238.62 * k, 98.62 * k])
+    s15 = rect(1.36 * k, 0.75 * k, center: [238.62 * k, 103.03 * k])
+    s16 = rect(1.36 * k, 0.75 * k, center: [238.62 * k, 107.43 * k])
+    s17 = rect(1.36 * k, 0.75 * k, center: [238.62 * k, 111.83 * k])
+    s18 = rect(1.36 * k, 0.75 * k, center: [238.62 * k, 116.23 * k])
+  }
+  laps = cut(laps_shape)
+  color laps.walls "#8b9194"
+
+  // openings for the windows and doors seen in the footage
+  sketch openings_shape on xz {
+    s0 = rect(31 * k, 61 * k, center: [96.5 * k, 77.5 * k])
+  }
+  openings = cut(openings_shape)
+
+  // bare weathered wood where the paint has peeled, scattered as the close shots show
+  sketch peeled_shape on xz(-239 * k) {
+    s0 = rect(21.82 * k, 0.69 * k, center: [43.17 * k, 64.96 * k])
+    s1 = rect(2.87 * k, 0.78 * k, center: [52.65 * k, 87.15 * k])
+    s2 = rect(4.14 * k, 1.22 * k, center: [18.88 * k, 104.47 * k])
+    s3 = rect(6.73 * k, 0.68 * k, center: [68.49 * k, 51.3 * k])
+    s4 = rect(24.71 * k, 1.39 * k, center: [137.54 * k, 91.65 * k])
+    s5 = rect(24.2 * k, 1.12 * k, center: [54.56 * k, 69.9 * k])
+    s6 = rect(29.2 * k, 1.07 * k, center: [55.28 * k, 91.66 * k])
+    s7 = rect(27.16 * k, 0.86 * k, center: [142.12 * k, 56.43 * k])
+    s8 = rect(4.18 * k, 0.76 * k, center: [151.39 * k, 73.74 * k])
+    s9 = rect(4.2 * k, 1.16 * k, center: [20.59 * k, 61.44 * k])
+    s10 = rect(24.65 * k, 1.15 * k, center: [40.9 * k, 47.18 * k])
+    s11 = rect(10.31 * k, 0.68 * k, center: [126.77 * k, 47.58 * k])
+    s12 = rect(20.05 * k, 0.96 * k, center: [21.71 * k, 82.53 * k])
+    s13 = rect(3.44 * k, 0.61 * k, center: [137.37 * k, 47.12 * k])
+    s14 = rect(4.5 * k, 1.11 * k, center: [61.35 * k, 74.55 * k])
+    s15 = rect(15.7 * k, 0.61 * k, center: [50.12 * k, 96.46 * k])
+    s16 = rect(9.96 * k, 0.79 * k, center: [65.02 * k, 95.93 * k])
+    s17 = rect(11.45 * k, 1.21 * k, center: [29.7 * k, 61.47 * k])
+    s18 = rect(13.18 * k, 1.31 * k, center: [139.74 * k, 70.22 * k])
+    s19 = rect(7.24 * k, 0.68 * k, center: [155.63 * k, 100.19 * k])
+    s20 = rect(6.19 * k, 0.93 * k, center: [71.23 * k, 87.46 * k])
+    s21 = rect(9.32 * k, 1.14 * k, center: [48.13 * k, 78.28 * k])
+    s22 = rect(4.95 * k, 0.72 * k, center: [63.7 * k, 65.11 * k])
+    s23 = rect(4.5 * k, 1.18 * k, center: [66.35 * k, 60.4 * k])
+    s24 = rect(17.97 * k, 0.91 * k, center: [25.85 * k, 87.57 * k])
+    s25 = rect(14.54 * k, 1.14 * k, center: [53.29 * k, 51.61 * k])
+    s26 = rect(10.07 * k, 0.64 * k, center: [134.61 * k, 39.1 * k])
+    s27 = rect(5.08 * k, 0.84 * k, center: [43.78 * k, 55.87 * k])
+    s28 = rect(9.51 * k, 0.77 * k, center: [126.69 * k, 82.81 * k])
+    s29 = rect(12.49 * k, 0.84 * k, center: [12.3 * k, 92.16 * k])
+    s30 = rect(17.14 * k, 0.6 * k, center: [19.33 * k, 74.12 * k])
+    s31 = rect(6.9 * k, 0.87 * k, center: [58.26 * k, 109.88 * k])
+    s32 = rect(6.38 * k, 0.95 * k, center: [157.39 * k, 69.55 * k])
+    s33 = rect(27.37 * k, 0.63 * k, center: [36.08 * k, 95.35 * k])
+    s34 = rect(16.26 * k, 1.04 * k, center: [128.92 * k, 87.94 * k])
+    s35 = rect(17.8 * k, 0.77 * k, center: [145.5 * k, 51.8 * k])
+    s36 = rect(10.71 * k, 0.66 * k, center: [27.74 * k, 109.58 * k])
+    s37 = rect(4.43 * k, 1.19 * k, center: [158.06 * k, 95.77 * k])
+    s38 = rect(3.99 * k, 1.11 * k, center: [45.24 * k, 104.83 * k])
+    s39 = rect(5.37 * k, 0.95 * k, center: [17.65 * k, 52.34 * k])
+    s40 = rect(16.55 * k, 0.88 * k, center: [144.29 * k, 42.88 * k])
+    s41 = rect(6.98 * k, 1.18 * k, center: [148.6 * k, 82.6 * k])
+    s42 = rect(15.02 * k, 0.63 * k, center: [30.79 * k, 56.54 * k])
+    s43 = rect(4.65 * k, 1.12 * k, center: [21.61 * k, 38.38 * k])
+    s44 = rect(3.08 * k, 0.68 * k, center: [8.68 * k, 60.93 * k])
+    s45 = rect(11.11 * k, 0.94 * k, center: [121.21 * k, 39.21 * k])
+    s46 = rect(4.16 * k, 0.73 * k, center: [13.04 * k, 95.49 * k])
+    s47 = rect(12.71 * k, 1.03 * k, center: [135.25 * k, 108.74 * k])
+    s48 = rect(12.6 * k, 0.94 * k, center: [132.59 * k, 78.81 * k])
+    s49 = rect(3.48 * k, 1.22 * k, center: [70.53 * k, 109.54 * k])
+    s50 = rect(7.38 * k, 0.78 * k, center: [11.35 * k, 56.45 * k])
+    s51 = rect(6.36 * k, 1.16 * k, center: [15.35 * k, 44.05 * k])
+    s52 = rect(3.38 * k, 0.93 * k, center: [63.11 * k, 100.69 * k])
+    s53 = rect(17.78 * k, 1.02 * k, center: [57.8 * k, 109.07 * k])
+    s54 = rect(3.18 * k, 1.23 * k, center: [155.09 * k, 91.92 * k])
+    s55 = rect(11.4 * k, 0.62 * k, center: [27.69 * k, 51.72 * k])
+    s56 = rect(3.46 * k, 0.96 * k, center: [69.89 * k, 104.75 * k])
+    s57 = rect(3.06 * k, 1.14 * k, center: [66.2 * k, 79.26 * k])
+    s58 = rect(7.43 * k, 1.13 * k, center: [99.57 * k, 38.5 * k])
+    s59 = rect(4.64 * k, 1.33 * k, center: [41.69 * k, 100.04 * k])
+    s60 = rect(11.16 * k, 0.72 * k, center: [141.57 * k, 74.24 * k])
+    s61 = rect(11.5 * k, 1.27 * k, center: [61.73 * k, 78.56 * k])
+    s62 = rect(13.47 * k, 1.26 * k, center: [55.34 * k, 44.06 * k])
+    s63 = rect(2.83 * k, 0.63 * k, center: [20.04 * k, 90.99 * k])
+  }
+  peeled = cut(peeled_shape, depth: 0.56 * k, both: true)
+  color peeled.start "#8f8a7e"
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

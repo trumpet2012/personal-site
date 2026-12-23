@@ -1,0 +1,9 @@
+partdown 2
+part "Whitewash on the oak trunk, 1950s-60s" {
+  material "Paint" (density: 0.0012 g/mm3)
+  color "#d8d5cb"
+  bought
+  // thin coat over the lower trunk, up to the height the photo shows
+  shape = import("y50_oak_paint.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

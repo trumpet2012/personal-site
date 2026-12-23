@@ -1,0 +1,15 @@
+partdown 2
+part "Dark gap where a board is missing" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#232522"
+  made by saw
+  or made by cut
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  sketch gap_shape on xz(-509.5 * k) {
+    s0 = polygon(scaled([[431.4, 41], [431.4, 43.2], [330, 42.2], [330, 41.4]], by: k))
+  }
+  gap = extrude(gap_shape, 0.5 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

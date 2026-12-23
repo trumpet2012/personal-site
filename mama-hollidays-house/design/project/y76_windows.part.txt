@@ -1,0 +1,47 @@
+partdown 2
+part "Dark window frames, 1976" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#24332b"
+  made by saw then "nail" then coat
+  or made by cnc_router
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // two in the west wall
+  sketch west_frames_shape on yz(-2.65 * k) {
+    s0 = rect(32.2 * k, 58.6 * k, center: [39.1 * k, 95.7 * k]) - rect(24.2 * k, 49.6 * k, center: [39.1 * k, 96 * k])
+    s1 = rect(31.7 * k, 58.5 * k, center: [126.9 * k, 95.25 * k]) - rect(23.7 * k, 49.5 * k, center: [126.9 * k, 95.55 * k])
+  }
+  west_frames = extrude(west_frames_shape, 1.7 * k)
+  sketch west_sashes_shape on yz(-1.6 * k) {
+    s0 = rect(24.6 * k, 50 * k, center: [39.1 * k, 96 * k]) - rect(20.7 * k, 22.3 * k, center: [39.1 * k, 83.55 * k]) - rect(20.7 * k, 22.7 * k, center: [39.1 * k, 108.05 * k])
+    s1 = rect(24.1 * k, 49.9 * k, center: [126.9 * k, 95.55 * k]) - rect(20.2 * k, 22.25 * k, center: [126.9 * k, 83.12 * k]) - rect(20.2 * k, 22.65 * k, center: [126.9 * k, 107.58 * k])
+  }
+  west_sashes = extrude(west_sashes_shape, 0.62 * k)
+
+  // one in the shed room
+  sketch shed_frame_shape on xz(-240.65 * k) {
+    s0 = rect(33 * k, 63 * k, center: [96.5 * k, 77.5 * k]) - rect(25 * k, 54 * k, center: [96.5 * k, 77.8 * k])
+  }
+  shed_frame = extrude(shed_frame_shape, 1.7 * k)
+  sketch shed_sash_shape on xz(-239.6 * k) {
+    s0 = rect(25.4 * k, 54.4 * k, center: [96.5 * k, 77.8 * k]) - rect(21.5 * k, 24.5 * k, center: [96.5 * k, 64.25 * k]) - rect(21.5 * k, 24.9 * k, center: [96.5 * k, 90.95 * k])
+  }
+  shed_sash = extrude(shed_sash_shape, 0.62 * k)
+
+  // three in the back gable: the middle one shows only through the tree in front of it
+  sketch gable_frames_shape on xz(-511.2 * k) {
+    s0 = rect(31.3 * k, 58 * k, center: [395 * k, 94.7 * k]) - rect(23.3 * k, 49 * k, center: [395 * k, 95 * k])
+    s1 = rect(31.3 * k, 58 * k, center: [306 * k, 94.7 * k]) - rect(23.3 * k, 49 * k, center: [306 * k, 95 * k])
+    s2 = rect(31.3 * k, 58 * k, center: [244.8 * k, 94.7 * k]) - rect(23.3 * k, 49 * k, center: [244.8 * k, 95 * k])
+  }
+  gable_frames = extrude(gable_frames_shape, 2.2 * k)
+  sketch gable_sashes_shape on xz(-510 * k) {
+    s0 = rect(23.7 * k, 49.4 * k, center: [395 * k, 95 * k]) - rect(19.8 * k, 22 * k, center: [395 * k, 82.7 * k]) - rect(19.8 * k, 22.4 * k, center: [395 * k, 106.9 * k])
+    s1 = rect(23.7 * k, 49.4 * k, center: [306 * k, 95 * k]) - rect(19.8 * k, 22 * k, center: [306 * k, 82.7 * k]) - rect(19.8 * k, 22.4 * k, center: [306 * k, 106.9 * k])
+    s2 = rect(23.7 * k, 49.4 * k, center: [244.8 * k, 95 * k]) - rect(19.8 * k, 22 * k, center: [244.8 * k, 82.7 * k]) - rect(19.8 * k, 22.4 * k, center: [244.8 * k, 106.9 * k])
+  }
+  gable_sashes = extrude(gable_sashes_shape, 0.65 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

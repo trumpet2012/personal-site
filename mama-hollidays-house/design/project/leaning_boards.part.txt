@@ -1,0 +1,21 @@
+partdown 2
+part "Boards against the west chimney" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#8f9896"
+  made by saw
+  or made by cnc_router
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // a dark post on the back side and a pale board on the front side
+  sketch post_shape on xy(12 * k) {
+    s0 = rect(3.8 * k, 3.4 * k, center: [-10.7 * k, 105.9 * k])
+  }
+  post = extrude(post_shape, 37 * k)
+  sketch board_shape on yz(-3.4 * k) {
+    s0 = polygon(scaled([[57.4, 13], [62, 13], [61.6, 56], [58.2, 56]], by: k))
+  }
+  board = extrude(board_shape, 1.2 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

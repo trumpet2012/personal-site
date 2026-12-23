@@ -1,0 +1,33 @@
+partdown 2
+part "Dark space under the steps" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#2b2e2b"
+  made by saw
+  or made by cut
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // drawn as dark sheets behind the risers, so the gaps look into shade
+  sketch sheets_1_shape on xy(14.7 * k) {
+    s0 = rect(61 * k, 0.3 * k, center: [226.5 * k, -78.65 * k])
+  }
+  sheets_1 = extrude(sheets_1_shape, 19.7 * k)
+  sketch edge_gap_shape on xy(43.9 * k) {
+    s0 = rect(72 * k, 0.3 * k, center: [225.5 * k, -73.2 * k])
+  }
+  edge_gap = extrude(edge_gap_shape, 0.55 * k)
+  sketch sheets_2_shape on xy(29.4 * k) {
+    s0 = rect(61 * k, 0.3 * k, center: [226.5 * k, -90.25 * k])
+  }
+  sheets_2 = extrude(sheets_2_shape, 5.1 * k)
+  sketch sheets_3_shape on xy(25.4 * k) {
+    s0 = rect(61 * k, 0.3 * k, center: [226.5 * k, -99.55 * k])
+  }
+  sheets_3 = extrude(sheets_3_shape, 3.6 * k)
+  sketch sheets_4_shape on xy(21.6 * k) {
+    s0 = rect(61 * k, 0.3 * k, center: [226.5 * k, -108.25 * k])
+  }
+  sheets_4 = extrude(sheets_4_shape, 3.4 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

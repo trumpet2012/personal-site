@@ -1,0 +1,20 @@
+partdown 2
+part "Front porch roof" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#b8c1c7"
+  made by form then "nail"
+  or made by bend
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  sketch sheet_shape on yz(-5 * k) {
+    s0 = polygon(scaled([[-80.5, 122.9], [-1, 163.2], [-1, 161.4], [-80.5, 121.1]], by: k))
+  }
+  sheet = extrude(sheet_shape, 466 * k)
+  sketch seams_shape on yz(-5 * k) {
+    s0 = polygon(scaled([[-80.5, 123.7], [-1, 164], [-1, 162.2], [-80.5, 121.9]], by: k))
+  }
+  seams = extrude(seams_shape, 0.7 * k)
+  more_seams = repeat(seams, count: 45, by: [10.44 * k, 0, 0])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

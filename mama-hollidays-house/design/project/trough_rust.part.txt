@@ -1,0 +1,15 @@
+partdown 2
+part "Rust along the bottom of the tin sheet" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#a4694b"
+  made by form
+  or made by bend
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  sketch stain_shape on yz(-7.5 * k) {
+    s0 = polygon(scaled([[242.6, 7], [241.4, 14.5], [222, 12], [205, 16], [190, 11], [172, 15.5], [150, 12], [148, 7]], by: k))
+  }
+  stain = extrude(stain_shape, 0.45 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

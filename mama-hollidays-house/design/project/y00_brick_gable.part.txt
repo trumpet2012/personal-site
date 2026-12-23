@@ -1,0 +1,19 @@
+partdown 2
+part "Brick gables at the two ends" {
+  material "Clay brick" (density: 0.0019 g/mm3)
+  color "#985747"
+  made by "lay brick"
+  or made by cast
+  // every number below is an inch, measured from the photos of the brick house; x runs east from the garage, y to the back, z up from the floor
+  let k = 25.4
+  sketch gable_shape on yz(0 * k) {
+    s0 = polygon(scaled([[-96, 83.02], [207, 83.02], [207, 89], [64, 171.18], [-96, 89.17]], by: k)) - rect(18 * k, 24 * k, center: [64 * k, 150 * k])
+  }
+  gable = extrude(gable_shape, 5 * k)
+  sketch east_gable_shape on yz(1121 * k) {
+    s0 = polygon(scaled([[1, 91.02], [387, 91.02], [387, 100.81], [186, 198.71], [1, 101.88]], by: k))
+  }
+  east_gable = extrude(east_gable_shape, 5 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

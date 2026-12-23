@@ -1,0 +1,22 @@
+partdown 2
+part "Roof of the second shed" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#d9dbd8"
+  made by form then "nail"
+  or made by bend
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // white metal roof, ridge running away from the road; length and width from the aerial, height rough
+  sketch roof_shape on xz(-1061 * k) {
+    s0 = polygon(scaled([[-2782, 89.35], [-2626, 124.95], [-2470, 89.35], [-2470, 87.75], [-2626, 123.25], [-2782, 87.75]], by: k))
+  }
+  roof = extrude(roof_shape, 514 * k)
+  sketch seams_shape on xz(-1059 * k) {
+    s0 = polygon(scaled([[-2782, 90.15], [-2626, 125.75], [-2470, 90.15], [-2470, 88.55], [-2626, 124.05], [-2782, 88.55]], by: k))
+  }
+  seams = extrude(seams_shape, 0.8 * k)
+  more_seams = repeat(seams, count: 26, by: [0, -20.36 * k, 0])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

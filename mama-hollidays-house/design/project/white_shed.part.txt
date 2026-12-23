@@ -1,0 +1,47 @@
+partdown 2
+part "White wood shed" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#e2e2dc"
+  made by saw then "nail" then coat
+  or made by cnc_router
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // wide lapped boards, nine to a side, with corner boards
+  sketch south_boards_shape on yz(-304 * k) {
+    s0 = polygon(scaled([[410.55, 6.5], [411.2, 13.1], [410.55, 13.1], [411.2, 19.7], [410.55, 19.7], [411.2, 26.3], [410.55, 26.3], [411.2, 32.9], [410.55, 32.9], [411.2, 39.5], [410.55, 39.5], [411.2, 46.1], [410.55, 46.1], [411.2, 52.7], [410.55, 52.7], [411.2, 59.3], [410.55, 59.3], [411.2, 65.9], [410.55, 65.9], [411.2, 66.5], [414, 66.5], [414, 6.5]], by: k))
+  }
+  south_boards = extrude(south_boards_shape, 71 * k)
+  sketch north_boards_shape on yz(-304 * k) {
+    s0 = polygon(scaled([[479.45, 6.5], [478.8, 13.1], [479.45, 13.1], [478.8, 19.7], [479.45, 19.7], [478.8, 26.3], [479.45, 26.3], [478.8, 32.9], [479.45, 32.9], [478.8, 39.5], [479.45, 39.5], [478.8, 46.1], [479.45, 46.1], [478.8, 52.7], [479.45, 52.7], [478.8, 59.3], [479.45, 59.3], [478.8, 65.9], [479.45, 65.9], [478.8, 66.5], [476, 66.5], [476, 6.5]], by: k))
+  }
+  north_boards = extrude(north_boards_shape, 71 * k)
+  sketch east_gable_shape on yz(-235 * k) {
+    s0 = polygon(scaled([[414, 6.5], [476, 6.5], [476, 66.5], [445, 85.1], [414, 66.5]], by: k))
+  }
+  east_gable = extrude(east_gable_shape, 2 * k)
+  sketch west_gable_shape on yz(-304 * k) {
+    s0 = polygon(scaled([[414, 6.5], [476, 6.5], [476, 66.5], [445, 85.1], [414, 66.5]], by: k))
+  }
+  west_gable = extrude(west_gable_shape, 2 * k)
+  sketch corners_shape on xy(6.5 * k) {
+    s0 = rect(5.8 * k, 1.8 * k, center: [-301.9 * k, 410.7 * k])
+    s1 = rect(5.8 * k, 1.8 * k, center: [-235.1 * k, 410.7 * k])
+    s2 = rect(5.8 * k, 1.8 * k, center: [-301.9 * k, 479.3 * k])
+    s3 = rect(5.8 * k, 1.8 * k, center: [-235.1 * k, 479.3 * k])
+  }
+  corners = extrude(corners_shape, 58.8 * k)
+
+  // double doors in the end toward the drive
+  sketch doors_shape on xy(9.5 * k) {
+    s0 = rect(0.95 * k, 25.65 * k, center: [-304.52 * k, 431.82 * k])
+    s1 = rect(0.95 * k, 25.65 * k, center: [-304.52 * k, 458.18 * k])
+  }
+  doors = extrude(doors_shape, 53 * k)
+  sketch door_shelf_shape on xy(56.5 * k) {
+    s0 = rect(6.95 * k, 28 * k, center: [-229.47 * k, 443 * k])
+  }
+  door_shelf = extrude(door_shelf_shape, 1.4 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

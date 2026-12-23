@@ -1,0 +1,29 @@
+partdown 2
+part "Two white urns on the front steps, about 1990" {
+  material "Painted iron" (density: 0.0072 g/mm3)
+  color "#e8e8e4"
+  made by cast
+  or made by turn
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // one at each end of the second step, placed from the close photo
+  sketch foot_west_shape on xy(35.95 * k) {
+    s0 = rect(6.2 * k, 6.2 * k, center: [192.8 * k, -88.1 * k])
+  }
+  foot_west = extrude(foot_west_shape, 1.2 * k)
+  sketch urn_shape_west on xz(88.1 * k) {
+    s0 = polygon(scaled([[192.8, 37.1], [195.3, 37.1], [194, 38.55], [193.8, 39.75], [195.4, 40.75], [196.3, 42.55], [196.7, 45.55], [197.7, 46.15], [197.7, 46.85], [196.7, 46.85], [196.2, 45.75], [192.8, 45.35]], by: k))
+  }
+  urn_west = revolve(urn_shape_west, axis: y, at: 192.8 * k)
+  sketch foot_east_shape on xy(35.95 * k) {
+    s0 = rect(6.2 * k, 6.2 * k, center: [254.4 * k, -88.1 * k])
+  }
+  foot_east = extrude(foot_east_shape, 1.2 * k)
+  sketch urn_shape_east on xz(88.1 * k) {
+    s0 = polygon(scaled([[254.4, 37.1], [256.9, 37.1], [255.6, 38.55], [255.4, 39.75], [257, 40.75], [257.9, 42.55], [258.3, 45.55], [259.3, 46.15], [259.3, 46.85], [258.3, 46.85], [257.8, 45.75], [254.4, 45.35]], by: k))
+  }
+  urn_east = revolve(urn_shape_east, axis: y, at: 254.4 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

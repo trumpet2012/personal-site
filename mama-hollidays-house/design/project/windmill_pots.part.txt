@@ -1,0 +1,20 @@
+partdown 2
+part "Pots hanging in the windmill" {
+  material "Polyethylene" (density: 0.00095 g/mm3)
+  color "#3c4a44"
+  made by mold
+  or made by turn
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  sketch pot_top_shape on xz(-54 * k) {
+    s0 = polygon(scaled([[-141.6, 68.4], [-139.29, 68.4], [-138.54, 71.99], [-138.2, 71.99], [-138.2, 73], [-138.71, 73], [-138.88, 72.08], [-141.6, 72.08]], by: k))
+  }
+  pot_top = revolve(pot_top_shape, axis: y, at: -141.6 * k)
+  sketch pot_low_shape on xz(-54 * k) {
+    s0 = polygon(scaled([[-141.6, 36.8], [-138.61, 36.8], [-137.64, 41.01], [-137.2, 41.01], [-137.2, 42.2], [-137.86, 42.2], [-138.08, 41.12], [-141.6, 41.12]], by: k))
+  }
+  pot_low = revolve(pot_low_shape, axis: y, at: -141.6 * k)
+  hangers = tube(along: [[-141.2 * k, 54 * k, 42 * k], [-141.2 * k, 54 * k, 77.05 * k]], d: 0.3 * k, bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

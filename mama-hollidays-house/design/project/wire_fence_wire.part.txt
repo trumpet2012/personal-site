@@ -1,0 +1,22 @@
+partdown 2
+part "Fence wire" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#8d8f8c"
+  made by draw
+  or made by bend
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // three strands
+  line_1_strand_1_1 = tube(along: [[-1772 * k, -764.3 * k, 19.84 * k], [-3480 * k, -764.3 * k, 19.84 * k]], d: 0.45 * k, bend: 0)
+  line_1_strand_1_2 = tube(along: [[-1772 * k, -764.3 * k, 32.84 * k], [-3480 * k, -764.3 * k, 32.84 * k]], d: 0.45 * k, bend: 0)
+  line_1_strand_1_3 = tube(along: [[-1772 * k, -764.3 * k, 45.84 * k], [-3480 * k, -764.3 * k, 45.84 * k]], d: 0.45 * k, bend: 0)
+  line_2_strand_1_1 = tube(along: [[-1214 * k, 413.7 * k, 13.76 * k], [-1550 * k, 461.7 * k, 13.69 * k], [-2000 * k, 502.7 * k, 13.76 * k], [-2346 * k, 521.7 * k, 14.21 * k]], d: 0.45 * k, bend: 0)
+  line_2_strand_2_1 = tube(along: [[-2342.3 * k, 518 * k, 14.21 * k], [-2362.3 * k, 150 * k, 12.77 * k]], d: 0.45 * k, bend: 0)
+  line_2_strand_1_2 = tube(along: [[-1214 * k, 413.7 * k, 26.76 * k], [-1550 * k, 461.7 * k, 26.69 * k], [-2000 * k, 502.7 * k, 26.76 * k], [-2346 * k, 521.7 * k, 27.21 * k]], d: 0.45 * k, bend: 0)
+  line_2_strand_2_2 = tube(along: [[-2342.3 * k, 518 * k, 27.21 * k], [-2362.3 * k, 150 * k, 25.77 * k]], d: 0.45 * k, bend: 0)
+  line_2_strand_1_3 = tube(along: [[-1214 * k, 413.7 * k, 39.76 * k], [-1550 * k, 461.7 * k, 39.69 * k], [-2000 * k, 502.7 * k, 39.76 * k], [-2346 * k, 521.7 * k, 40.21 * k]], d: 0.45 * k, bend: 0)
+  line_2_strand_2_3 = tube(along: [[-2342.3 * k, 518 * k, 40.21 * k], [-2362.3 * k, 150 * k, 38.77 * k]], d: 0.45 * k, bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

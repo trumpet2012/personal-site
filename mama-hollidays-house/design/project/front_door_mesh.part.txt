@@ -1,0 +1,43 @@
+partdown 2
+part "Rusty wire grille in the front door" {
+  material "Steel wire" (density: 0.00785 g/mm3)
+  color "#6a4a38"
+  made by weld
+  or made by bend
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // stapled over the lower half only
+  sketch mesh_shape on xz(71.02 * k) {
+    s0 = rect(23.7 * k, 0.24 * k, center: [226.45 * k, 50.3 * k])
+    s1 = rect(23.7 * k, 0.24 * k, center: [226.45 * k, 52.1 * k])
+    s2 = rect(23.7 * k, 0.24 * k, center: [226.45 * k, 53.9 * k])
+    s3 = rect(23.7 * k, 0.24 * k, center: [226.45 * k, 55.7 * k])
+    s4 = rect(23.7 * k, 0.24 * k, center: [226.45 * k, 57.5 * k])
+    s5 = rect(23.7 * k, 0.24 * k, center: [226.45 * k, 59.3 * k])
+    s6 = rect(23.7 * k, 0.24 * k, center: [226.45 * k, 61.1 * k])
+    s7 = rect(23.7 * k, 0.24 * k, center: [226.45 * k, 62.9 * k])
+    s8 = rect(23.7 * k, 0.24 * k, center: [226.45 * k, 64.7 * k])
+    s9 = rect(23.7 * k, 0.24 * k, center: [226.45 * k, 66.5 * k])
+    s10 = rect(23.7 * k, 0.24 * k, center: [226.45 * k, 68.3 * k])
+    s11 = rect(23.7 * k, 0.24 * k, center: [226.45 * k, 70.1 * k])
+    s12 = rect(23.7 * k, 0.24 * k, center: [226.45 * k, 71.9 * k])
+    s13 = rect(23.7 * k, 0.24 * k, center: [226.45 * k, 73.7 * k])
+    s14 = rect(23.7 * k, 0.24 * k, center: [226.45 * k, 75.5 * k])
+    s15 = rect(0.24 * k, 27.8 * k, center: [216 * k, 63.1 * k])
+    s16 = rect(0.24 * k, 27.8 * k, center: [217.8 * k, 63.1 * k])
+    s17 = rect(0.24 * k, 27.8 * k, center: [219.6 * k, 63.1 * k])
+    s18 = rect(0.24 * k, 27.8 * k, center: [221.4 * k, 63.1 * k])
+    s19 = rect(0.24 * k, 27.8 * k, center: [223.2 * k, 63.1 * k])
+    s20 = rect(0.24 * k, 27.8 * k, center: [225 * k, 63.1 * k])
+    s21 = rect(0.24 * k, 27.8 * k, center: [226.8 * k, 63.1 * k])
+    s22 = rect(0.24 * k, 27.8 * k, center: [228.6 * k, 63.1 * k])
+    s23 = rect(0.24 * k, 27.8 * k, center: [230.4 * k, 63.1 * k])
+    s24 = rect(0.24 * k, 27.8 * k, center: [232.2 * k, 63.1 * k])
+    s25 = rect(0.24 * k, 27.8 * k, center: [234 * k, 63.1 * k])
+    s26 = rect(0.24 * k, 27.8 * k, center: [235.8 * k, 63.1 * k])
+  }
+  mesh = extrude(mesh_shape, 0.2 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

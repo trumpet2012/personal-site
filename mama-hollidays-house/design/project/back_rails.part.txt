@@ -1,0 +1,15 @@
+partdown 2
+part "Blue pipe rails by the back steps" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#8fc3cc"
+  made by bend
+  or made by weld
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // thin pipe on each side: down from the wall, then straight down to the bottom step
+  rail_north = tube(along: [[187.8 * k, 422.4 * k, 62.4 * k], [141 * k, 420.6 * k, 46.5 * k], [136 * k, 419.4 * k, 17 * k]], d: 1.1 * k, bend: 3 * k)
+  rail_south = tube(along: [[187.6 * k, 360.4 * k, 61.9 * k], [141 * k, 361.4 * k, 46 * k], [136 * k, 363 * k, 17 * k]], d: 1.1 * k, bend: 3 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

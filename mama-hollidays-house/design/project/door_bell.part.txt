@@ -1,0 +1,15 @@
+partdown 2
+part "Rusty bell plate by the back door" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#7a5238"
+  made by cut
+  or made by bend
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  sketch plate_shape on xy(86.2 * k) {
+    s0 = rect(0.65 * k, 3.2 * k, center: [187.62 * k, 362.8 * k])
+  }
+  plate = extrude(plate_shape, 4.4 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

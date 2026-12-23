@@ -1,0 +1,21 @@
+partdown 2
+part "Tank skids" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#4c4a45"
+  made by saw then weld
+  or made by bend
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  sketch skids_shape on xy(6.47 * k) {
+    s0 = polygon(scaled([[-865.69, -490.84], [-849.45, -376], [-845.49, -376.56], [-861.73, -491.4]], by: k))
+    s1 = polygon(scaled([[-839.95, -494.48], [-823.71, -379.64], [-819.75, -380.2], [-835.99, -495.04]], by: k))
+  }
+  skids = extrude(skids_shape, 4.2 * k)
+  sketch cross_shape on xy(10.47 * k) {
+    s0 = polygon(scaled([[-863.73, -476.98], [-863.31, -474.01], [-833.61, -478.21], [-834.03, -481.18]], by: k))
+    s1 = polygon(scaled([[-851.97, -393.82], [-851.55, -390.85], [-821.85, -395.05], [-822.27, -398.02]], by: k))
+  }
+  cross = extrude(cross_shape, 0.9 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

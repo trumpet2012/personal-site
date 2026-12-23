@@ -1,0 +1,25 @@
+partdown 2
+part "Rusty skirting sheets" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#9a5637"
+  made by form
+  or made by bend
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // worst at the south and north ends of the back wing, and beside the back steps
+  sketch wing_south_shape on yz(435.7 * k) {
+    s0 = polygon(scaled([[188, 9], [184, 30.8], [236, 33], [226, 9]], by: k))
+  }
+  wing_south = extrude(wing_south_shape, 1 * k)
+  sketch wing_north_shape on yz(435.7 * k) {
+    s0 = polygon(scaled([[412.6, 4], [413.6, 33], [442, 33.2], [446, 24], [443, 4]], by: k))
+  }
+  wing_north = extrude(wing_north_shape, 1 * k)
+  sketch wing_far_shape on yz(435.5 * k) {
+    s0 = polygon(scaled([[449, 4], [444.5, 33.2], [499, 33.2], [498, 4]], by: k))
+  }
+  wing_far = extrude(wing_far_shape, 1 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

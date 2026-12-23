@@ -1,0 +1,22 @@
+partdown 2
+part "Window pane bars" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#7f8683"
+  made by saw
+  param width: length = 889 in 508..1524 "Width over the casing"
+  param height: length = 1625.6 in 762..2286 "Height over the casing"
+  let k = 29.21
+
+  // two panes across and two high in each sash, as the west and south-east close-ups show
+  let w = width - 11.5 * k
+  let h = height / 2 - 6.6 * k
+  sketch bar_plan on xy(-1.38 * k) {
+    s0 = rect(0.9 * k, h, center: [0, height * 0.28 + 0.2 * k])
+    s1 = rect(0.9 * k, h, center: [0, height * 0.73])
+    s2 = rect(w, 0.9 * k, center: [0, height * 0.28 + 0.2 * k])
+    s3 = rect(w, 0.9 * k, center: [0, height * 0.73])
+  }
+  bars = extrude(bar_plan, 0.7 * k)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

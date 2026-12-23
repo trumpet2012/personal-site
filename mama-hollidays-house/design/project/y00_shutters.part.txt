@@ -1,0 +1,91 @@
+partdown 2
+part "Dark blue shutters" {
+  material "Vinyl" (density: 0.0014 g/mm3)
+  color "#454f61"
+  bought
+  // every number below is an inch, measured from the photos of the brick house; x runs east from the garage, y to the back, z up from the floor
+  let k = 25.4
+  sketch east_shape on xz(0.12 * k) {
+    s0 = rect(14.2 * k, 73.5 * k, center: [648.7 * k, 51.25 * k]) - rect(9.8 * k, 32.95 * k, center: [648.7 * k, 33.67 * k]) - rect(9.8 * k, 32.95 * k, center: [648.7 * k, 68.83 * k])
+    s1 = rect(14.2 * k, 73.5 * k, center: [695.8 * k, 51.25 * k]) - rect(9.8 * k, 32.95 * k, center: [695.8 * k, 33.67 * k]) - rect(9.8 * k, 32.95 * k, center: [695.8 * k, 68.83 * k])
+    s2 = rect(14.2 * k, 73.5 * k, center: [745.2 * k, 51.25 * k]) - rect(9.8 * k, 32.95 * k, center: [745.2 * k, 33.67 * k]) - rect(9.8 * k, 32.95 * k, center: [745.2 * k, 68.83 * k])
+    s3 = rect(14.2 * k, 73.5 * k, center: [791.8 * k, 51.25 * k]) - rect(9.8 * k, 32.95 * k, center: [791.8 * k, 33.67 * k]) - rect(9.8 * k, 32.95 * k, center: [791.8 * k, 68.83 * k])
+    s4 = rect(14.2 * k, 73.5 * k, center: [848.2 * k, 51.25 * k]) - rect(9.8 * k, 32.95 * k, center: [848.2 * k, 33.67 * k]) - rect(9.8 * k, 32.95 * k, center: [848.2 * k, 68.83 * k])
+    s5 = rect(14.2 * k, 73.5 * k, center: [895.3 * k, 51.25 * k]) - rect(9.8 * k, 32.95 * k, center: [895.3 * k, 33.67 * k]) - rect(9.8 * k, 32.95 * k, center: [895.3 * k, 68.83 * k])
+    s6 = rect(14.2 * k, 73.5 * k, center: [1006.7 * k, 51.25 * k]) - rect(9.8 * k, 32.95 * k, center: [1006.7 * k, 33.67 * k]) - rect(9.8 * k, 32.95 * k, center: [1006.7 * k, 68.83 * k])
+    s7 = rect(14.2 * k, 73.5 * k, center: [1052.8 * k, 51.25 * k]) - rect(9.8 * k, 32.95 * k, center: [1052.8 * k, 33.67 * k]) - rect(9.8 * k, 32.95 * k, center: [1052.8 * k, 68.83 * k])
+  }
+  east = extrude(east_shape, 1.2 * k)
+  sketch east_backs_shape on xz(0.12 * k) {
+    s0 = rect(10 * k, 68.5 * k, center: [648.7 * k, 51.25 * k])
+    s1 = rect(10 * k, 68.5 * k, center: [695.8 * k, 51.25 * k])
+    s2 = rect(10 * k, 68.5 * k, center: [745.2 * k, 51.25 * k])
+    s3 = rect(10 * k, 68.5 * k, center: [791.8 * k, 51.25 * k])
+    s4 = rect(10 * k, 68.5 * k, center: [848.2 * k, 51.25 * k])
+    s5 = rect(10 * k, 68.5 * k, center: [895.3 * k, 51.25 * k])
+    s6 = rect(10 * k, 68.5 * k, center: [1006.7 * k, 51.25 * k])
+    s7 = rect(10 * k, 68.5 * k, center: [1052.8 * k, 51.25 * k])
+  }
+  east_backs = extrude(east_backs_shape, 0.45 * k)
+  sketch east_panels_shape on xz(0.5 * k) {
+    s0 = rect(7 * k, 30.15 * k, center: [648.7 * k, 33.67 * k])
+    s1 = rect(7 * k, 30.15 * k, center: [648.7 * k, 68.82 * k])
+    s2 = rect(7 * k, 30.15 * k, center: [695.8 * k, 33.67 * k])
+    s3 = rect(7 * k, 30.15 * k, center: [695.8 * k, 68.82 * k])
+    s4 = rect(7 * k, 30.15 * k, center: [745.2 * k, 33.67 * k])
+    s5 = rect(7 * k, 30.15 * k, center: [745.2 * k, 68.82 * k])
+    s6 = rect(7 * k, 30.15 * k, center: [791.8 * k, 33.67 * k])
+    s7 = rect(7 * k, 30.15 * k, center: [791.8 * k, 68.82 * k])
+    s8 = rect(7 * k, 30.15 * k, center: [848.2 * k, 33.67 * k])
+    s9 = rect(7 * k, 30.15 * k, center: [848.2 * k, 68.82 * k])
+    s10 = rect(7 * k, 30.15 * k, center: [895.3 * k, 33.67 * k])
+    s11 = rect(7 * k, 30.15 * k, center: [895.3 * k, 68.82 * k])
+    s12 = rect(7 * k, 30.15 * k, center: [1006.7 * k, 33.67 * k])
+    s13 = rect(7 * k, 30.15 * k, center: [1006.7 * k, 68.82 * k])
+    s14 = rect(7 * k, 30.15 * k, center: [1052.8 * k, 33.67 * k])
+    s15 = rect(7 * k, 30.15 * k, center: [1052.8 * k, 68.82 * k])
+  }
+  east_panels = extrude(east_panels_shape, 0.6 * k)
+  sketch kitchen_shape on xz(70.12 * k) {
+    s0 = rect(14.2 * k, 35.5 * k, center: [381.7 * k, 67.75 * k]) - rect(9.8 * k, 30.1 * k, center: [381.7 * k, 67.75 * k])
+    s1 = rect(14.2 * k, 35.5 * k, center: [458.3 * k, 67.75 * k]) - rect(9.8 * k, 30.1 * k, center: [458.3 * k, 67.75 * k])
+  }
+  kitchen = extrude(kitchen_shape, 1.2 * k)
+  sketch kitchen_backs_shape on xz(70.12 * k) {
+    s0 = rect(10 * k, 30.5 * k, center: [381.7 * k, 67.75 * k])
+    s1 = rect(10 * k, 30.5 * k, center: [458.3 * k, 67.75 * k])
+  }
+  kitchen_backs = extrude(kitchen_backs_shape, 0.45 * k)
+  sketch kitchen_panels_shape on xz(70.5 * k) {
+    s0 = rect(7 * k, 27.3 * k, center: [381.7 * k, 67.75 * k])
+    s1 = rect(7 * k, 27.3 * k, center: [458.3 * k, 67.75 * k])
+  }
+  kitchen_panels = extrude(kitchen_panels_shape, 0.6 * k)
+  sketch garage_shape on xz(97.12 * k) {
+    s0 = rect(14.2 * k, 60 * k, center: [79.2 * k, 44 * k]) - rect(9.8 * k, 26.2 * k, center: [79.2 * k, 29.8 * k]) - rect(9.8 * k, 26.2 * k, center: [79.2 * k, 58.2 * k])
+    s1 = rect(14.2 * k, 60 * k, center: [125.3 * k, 44 * k]) - rect(9.8 * k, 26.2 * k, center: [125.3 * k, 29.8 * k]) - rect(9.8 * k, 26.2 * k, center: [125.3 * k, 58.2 * k])
+    s2 = rect(14.2 * k, 60 * k, center: [182.7 * k, 44 * k]) - rect(9.8 * k, 26.2 * k, center: [182.7 * k, 29.8 * k]) - rect(9.8 * k, 26.2 * k, center: [182.7 * k, 58.2 * k])
+    s3 = rect(14.2 * k, 60 * k, center: [228.8 * k, 44 * k]) - rect(9.8 * k, 26.2 * k, center: [228.8 * k, 29.8 * k]) - rect(9.8 * k, 26.2 * k, center: [228.8 * k, 58.2 * k])
+  }
+  garage = extrude(garage_shape, 1.2 * k)
+  sketch garage_backs_shape on xz(97.12 * k) {
+    s0 = rect(10 * k, 55 * k, center: [79.2 * k, 44 * k])
+    s1 = rect(10 * k, 55 * k, center: [125.3 * k, 44 * k])
+    s2 = rect(10 * k, 55 * k, center: [182.7 * k, 44 * k])
+    s3 = rect(10 * k, 55 * k, center: [228.8 * k, 44 * k])
+  }
+  garage_backs = extrude(garage_backs_shape, 0.45 * k)
+  sketch garage_panels_shape on xz(97.5 * k) {
+    s0 = rect(7 * k, 23.4 * k, center: [79.2 * k, 29.8 * k])
+    s1 = rect(7 * k, 23.4 * k, center: [79.2 * k, 58.2 * k])
+    s2 = rect(7 * k, 23.4 * k, center: [125.3 * k, 29.8 * k])
+    s3 = rect(7 * k, 23.4 * k, center: [125.3 * k, 58.2 * k])
+    s4 = rect(7 * k, 23.4 * k, center: [182.7 * k, 29.8 * k])
+    s5 = rect(7 * k, 23.4 * k, center: [182.7 * k, 58.2 * k])
+    s6 = rect(7 * k, 23.4 * k, center: [228.8 * k, 29.8 * k])
+    s7 = rect(7 * k, 23.4 * k, center: [228.8 * k, 58.2 * k])
+  }
+  garage_panels = extrude(garage_panels_shape, 0.6 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

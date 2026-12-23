@@ -1,0 +1,103 @@
+partdown 2
+part "Dark board fence" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#3b3733"
+  made by saw then "nail"
+  or made by cnc_router
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // from the corner by the ditch up to the gates, then on toward the grain bin
+
+  // where posts stand comes from two photos of the mailbox and one from the road
+  sketch south_post_1_shape on xy(0.82 * k) {
+    s0 = rect(4.4 * k, 4.4 * k, center: [-1765 * k, -765 * k])
+  }
+  south_post_1 = extrude(south_post_1_shape, 57 * k)
+  sketch south_post_2_shape on xy(-0.42 * k) {
+    s0 = rect(4.4 * k, 4.4 * k, center: [-1762.33 * k, -642 * k])
+  }
+  south_post_2 = extrude(south_post_2_shape, 57 * k)
+  sketch south_post_3_shape on xy(-1.05 * k) {
+    s0 = rect(4.4 * k, 4.4 * k, center: [-1759.67 * k, -519 * k])
+  }
+  south_post_3 = extrude(south_post_3_shape, 57 * k)
+  sketch south_post_4_shape on xy(-1.69 * k) {
+    s0 = rect(4.4 * k, 4.4 * k, center: [-1757 * k, -396 * k])
+  }
+  south_post_4 = extrude(south_post_4_shape, 57 * k)
+  sketch south_rail_1_1_shape on xy(17.2 * k) {
+    s0 = polygon(scaled([[-1767.25, -764.95], [-1764.58, -641.95], [-1765.93, -641.92], [-1768.6, -764.92]], by: k))
+  }
+  south_rail_1_1 = extrude(south_rail_1_1_shape, 5 * k)
+  sketch south_rail_1_2_shape on xy(35.2 * k) {
+    s0 = polygon(scaled([[-1767.25, -764.95], [-1764.58, -641.95], [-1765.93, -641.92], [-1768.6, -764.92]], by: k))
+  }
+  south_rail_1_2 = extrude(south_rail_1_2_shape, 5 * k)
+  sketch south_rail_1_3_shape on xy(51.2 * k) {
+    s0 = polygon(scaled([[-1767.25, -764.95], [-1764.58, -641.95], [-1765.93, -641.92], [-1768.6, -764.92]], by: k))
+  }
+  south_rail_1_3 = extrude(south_rail_1_3_shape, 5 * k)
+  sketch south_rail_2_1_shape on xy(16.26 * k) {
+    s0 = polygon(scaled([[-1764.58, -641.95], [-1761.92, -518.95], [-1763.27, -518.92], [-1765.93, -641.92]], by: k))
+  }
+  south_rail_2_1 = extrude(south_rail_2_1_shape, 5 * k)
+  sketch south_rail_2_2_shape on xy(34.26 * k) {
+    s0 = polygon(scaled([[-1764.58, -641.95], [-1761.92, -518.95], [-1763.27, -518.92], [-1765.93, -641.92]], by: k))
+  }
+  south_rail_2_2 = extrude(south_rail_2_2_shape, 5 * k)
+  sketch south_rail_2_3_shape on xy(50.26 * k) {
+    s0 = polygon(scaled([[-1764.58, -641.95], [-1761.92, -518.95], [-1763.27, -518.92], [-1765.93, -641.92]], by: k))
+  }
+  south_rail_2_3 = extrude(south_rail_2_3_shape, 5 * k)
+  sketch south_rail_3_1_shape on xy(15.63 * k) {
+    s0 = polygon(scaled([[-1761.92, -518.95], [-1759.25, -395.95], [-1760.6, -395.92], [-1763.27, -518.92]], by: k))
+  }
+  south_rail_3_1 = extrude(south_rail_3_1_shape, 5 * k)
+  sketch south_rail_3_2_shape on xy(33.63 * k) {
+    s0 = polygon(scaled([[-1761.92, -518.95], [-1759.25, -395.95], [-1760.6, -395.92], [-1763.27, -518.92]], by: k))
+  }
+  south_rail_3_2 = extrude(south_rail_3_2_shape, 5 * k)
+  sketch south_rail_3_3_shape on xy(49.63 * k) {
+    s0 = polygon(scaled([[-1761.92, -518.95], [-1759.25, -395.95], [-1760.6, -395.92], [-1763.27, -518.92]], by: k))
+  }
+  south_rail_3_3 = extrude(south_rail_3_3_shape, 5 * k)
+  sketch north_post_1_shape on xy(-2.99 * k) {
+    s0 = rect(4.4 * k, 4.4 * k, center: [-1727 * k, -146 * k])
+  }
+  north_post_1 = extrude(north_post_1_shape, 57 * k)
+  sketch north_post_2_shape on xy(-3.68 * k) {
+    s0 = rect(4.4 * k, 4.4 * k, center: [-1751 * k, -3 * k])
+  }
+  north_post_2 = extrude(north_post_2_shape, 57 * k)
+  sketch north_post_3_shape on xy(-4.1 * k) {
+    s0 = rect(4.4 * k, 4.4 * k, center: [-1757 * k, 90 * k])
+  }
+  north_post_3 = extrude(north_post_3_shape, 57 * k)
+  sketch north_rail_1_1_shape on xy(13.67 * k) {
+    s0 = polygon(scaled([[-1729.22, -146.37], [-1753.22, -3.37], [-1754.55, -3.6], [-1730.55, -146.6]], by: k))
+  }
+  north_rail_1_1 = extrude(north_rail_1_1_shape, 5 * k)
+  sketch north_rail_1_2_shape on xy(31.67 * k) {
+    s0 = polygon(scaled([[-1729.22, -146.37], [-1753.22, -3.37], [-1754.55, -3.6], [-1730.55, -146.6]], by: k))
+  }
+  north_rail_1_2 = extrude(north_rail_1_2_shape, 5 * k)
+  sketch north_rail_1_3_shape on xy(47.67 * k) {
+    s0 = polygon(scaled([[-1729.22, -146.37], [-1753.22, -3.37], [-1754.55, -3.6], [-1730.55, -146.6]], by: k))
+  }
+  north_rail_1_3 = extrude(north_rail_1_3_shape, 5 * k)
+  sketch north_rail_2_1_shape on xy(13.11 * k) {
+    s0 = polygon(scaled([[-1753.25, -3.14], [-1759.25, 89.86], [-1760.59, 89.77], [-1754.59, -3.23]], by: k))
+  }
+  north_rail_2_1 = extrude(north_rail_2_1_shape, 5 * k)
+  sketch north_rail_2_2_shape on xy(31.11 * k) {
+    s0 = polygon(scaled([[-1753.25, -3.14], [-1759.25, 89.86], [-1760.59, 89.77], [-1754.59, -3.23]], by: k))
+  }
+  north_rail_2_2 = extrude(north_rail_2_2_shape, 5 * k)
+  sketch north_rail_2_3_shape on xy(47.11 * k) {
+    s0 = polygon(scaled([[-1753.25, -3.14], [-1759.25, 89.86], [-1760.59, 89.77], [-1754.59, -3.23]], by: k))
+  }
+  north_rail_2_3 = extrude(north_rail_2_3_shape, 5 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

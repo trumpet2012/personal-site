@@ -1,0 +1,66 @@
+partdown 2
+part "Awning posts, 1976" {
+  material "Painted iron" (density: 0.0072 g/mm3)
+  color "#4a4038"
+  made by bend then weld
+  or made by cast
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // thin iron posts, each a pair of rods with loops between; the outer one is seen in one photo only
+  sketch rods_1_shape on xy(4.74 * k) {
+    s0 = rect(1 * k, 1 * k, center: [50 * k, 424.9 * k])
+    s1 = rect(1 * k, 1 * k, center: [50 * k, 431.1 * k])
+  }
+  rods_1 = extrude(rods_1_shape, 103.99 * k)
+  sketch loops_1_shape on yz(49.75 * k) {
+    s0 = circle(r: 2.55 * k, center: [428 * k, 14.74 * k]) - circle(r: 1.95 * k, center: [428 * k, 14.74 * k])
+    s1 = circle(r: 2.55 * k, center: [428 * k, 24.74 * k]) - circle(r: 1.95 * k, center: [428 * k, 24.74 * k])
+    s2 = circle(r: 2.55 * k, center: [428 * k, 34.74 * k]) - circle(r: 1.95 * k, center: [428 * k, 34.74 * k])
+    s3 = circle(r: 2.55 * k, center: [428 * k, 44.74 * k]) - circle(r: 1.95 * k, center: [428 * k, 44.74 * k])
+    s4 = circle(r: 2.55 * k, center: [428 * k, 54.74 * k]) - circle(r: 1.95 * k, center: [428 * k, 54.74 * k])
+    s5 = circle(r: 2.55 * k, center: [428 * k, 64.74 * k]) - circle(r: 1.95 * k, center: [428 * k, 64.74 * k])
+    s6 = circle(r: 2.55 * k, center: [428 * k, 74.74 * k]) - circle(r: 1.95 * k, center: [428 * k, 74.74 * k])
+    s7 = circle(r: 2.55 * k, center: [428 * k, 84.74 * k]) - circle(r: 1.95 * k, center: [428 * k, 84.74 * k])
+    s8 = circle(r: 2.55 * k, center: [428 * k, 94.74 * k]) - circle(r: 1.95 * k, center: [428 * k, 94.74 * k])
+    s9 = circle(r: 2.55 * k, center: [428 * k, 104.74 * k]) - circle(r: 1.95 * k, center: [428 * k, 104.74 * k])
+  }
+  loops_1 = extrude(loops_1_shape, 0.5 * k)
+  sketch rods_2_shape on xy(6.06 * k) {
+    s0 = rect(1 * k, 1 * k, center: [45 * k, 316.9 * k])
+    s1 = rect(1 * k, 1 * k, center: [45 * k, 323.1 * k])
+  }
+  rods_2 = extrude(rods_2_shape, 102.53 * k)
+  sketch loops_2_shape on yz(44.75 * k) {
+    s0 = circle(r: 2.55 * k, center: [320 * k, 16.06 * k]) - circle(r: 1.95 * k, center: [320 * k, 16.06 * k])
+    s1 = circle(r: 2.55 * k, center: [320 * k, 26.06 * k]) - circle(r: 1.95 * k, center: [320 * k, 26.06 * k])
+    s2 = circle(r: 2.55 * k, center: [320 * k, 36.06 * k]) - circle(r: 1.95 * k, center: [320 * k, 36.06 * k])
+    s3 = circle(r: 2.55 * k, center: [320 * k, 46.06 * k]) - circle(r: 1.95 * k, center: [320 * k, 46.06 * k])
+    s4 = circle(r: 2.55 * k, center: [320 * k, 56.06 * k]) - circle(r: 1.95 * k, center: [320 * k, 56.06 * k])
+    s5 = circle(r: 2.55 * k, center: [320 * k, 66.06 * k]) - circle(r: 1.95 * k, center: [320 * k, 66.06 * k])
+    s6 = circle(r: 2.55 * k, center: [320 * k, 76.06 * k]) - circle(r: 1.95 * k, center: [320 * k, 76.06 * k])
+    s7 = circle(r: 2.55 * k, center: [320 * k, 86.06 * k]) - circle(r: 1.95 * k, center: [320 * k, 86.06 * k])
+    s8 = circle(r: 2.55 * k, center: [320 * k, 96.06 * k]) - circle(r: 1.95 * k, center: [320 * k, 96.06 * k])
+    s9 = circle(r: 2.55 * k, center: [320 * k, 106.06 * k]) - circle(r: 1.95 * k, center: [320 * k, 106.06 * k])
+  }
+  loops_2 = extrude(loops_2_shape, 0.5 * k)
+  sketch rods_3_shape on xy(6.04 * k) {
+    s0 = rect(1 * k, 1 * k, center: [-8 * k, 353.9 * k])
+    s1 = rect(1 * k, 1 * k, center: [-8 * k, 360.1 * k])
+  }
+  rods_3 = extrude(rods_3_shape, 101.11 * k)
+  sketch loops_3_shape on yz(-8.25 * k) {
+    s0 = circle(r: 2.55 * k, center: [357 * k, 16.04 * k]) - circle(r: 1.95 * k, center: [357 * k, 16.04 * k])
+    s1 = circle(r: 2.55 * k, center: [357 * k, 26.04 * k]) - circle(r: 1.95 * k, center: [357 * k, 26.04 * k])
+    s2 = circle(r: 2.55 * k, center: [357 * k, 36.04 * k]) - circle(r: 1.95 * k, center: [357 * k, 36.04 * k])
+    s3 = circle(r: 2.55 * k, center: [357 * k, 46.04 * k]) - circle(r: 1.95 * k, center: [357 * k, 46.04 * k])
+    s4 = circle(r: 2.55 * k, center: [357 * k, 56.04 * k]) - circle(r: 1.95 * k, center: [357 * k, 56.04 * k])
+    s5 = circle(r: 2.55 * k, center: [357 * k, 66.04 * k]) - circle(r: 1.95 * k, center: [357 * k, 66.04 * k])
+    s6 = circle(r: 2.55 * k, center: [357 * k, 76.04 * k]) - circle(r: 1.95 * k, center: [357 * k, 76.04 * k])
+    s7 = circle(r: 2.55 * k, center: [357 * k, 86.04 * k]) - circle(r: 1.95 * k, center: [357 * k, 86.04 * k])
+    s8 = circle(r: 2.55 * k, center: [357 * k, 96.04 * k]) - circle(r: 1.95 * k, center: [357 * k, 96.04 * k])
+  }
+  loops_3 = extrude(loops_3_shape, 0.5 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

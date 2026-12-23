@@ -1,0 +1,37 @@
+partdown 2
+part "Red pipe gates" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#b03a30"
+  made by saw then weld
+  or made by bend
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // a pair of six-rail pipe gates across the track
+  gate_1_rail_1 = tube(along: [[-1755.86 * k, -389.81 * k, 8.29 * k], [-1742.34 * k, -273.69 * k, 8.29 * k]], d: 1.7 * k, bend: 0)
+  gate_1_rail_2 = tube(along: [[-1755.86 * k, -389.81 * k, 16.49 * k], [-1742.34 * k, -273.69 * k, 16.49 * k]], d: 1.7 * k, bend: 0)
+  gate_1_rail_3 = tube(along: [[-1755.86 * k, -389.81 * k, 24.69 * k], [-1742.34 * k, -273.69 * k, 24.69 * k]], d: 1.7 * k, bend: 0)
+  gate_1_rail_4 = tube(along: [[-1755.86 * k, -389.81 * k, 32.89 * k], [-1742.34 * k, -273.69 * k, 32.89 * k]], d: 1.7 * k, bend: 0)
+  gate_1_rail_5 = tube(along: [[-1755.86 * k, -389.81 * k, 41.09 * k], [-1742.34 * k, -273.69 * k, 41.09 * k]], d: 1.7 * k, bend: 0)
+  gate_1_rail_6 = tube(along: [[-1755.86 * k, -389.81 * k, 49.29 * k], [-1742.34 * k, -273.69 * k, 49.29 * k]], d: 1.7 * k, bend: 0)
+  gate_1_upright_1 = tube(along: [[-1755.83 * k, -389.58 * k, 7.69 * k], [-1755.83 * k, -389.58 * k, 49.89 * k]], d: 1.8 * k, bend: 0)
+  gate_1_upright_2 = tube(along: [[-1753.24 * k, -367.3 * k, 7.69 * k], [-1753.24 * k, -367.3 * k, 49.89 * k]], d: 1.8 * k, bend: 0)
+  gate_1_upright_3 = tube(along: [[-1750.48 * k, -343.6 * k, 7.69 * k], [-1750.48 * k, -343.6 * k, 49.89 * k]], d: 1.8 * k, bend: 0)
+  gate_1_upright_4 = tube(along: [[-1747.72 * k, -319.9 * k, 7.69 * k], [-1747.72 * k, -319.9 * k, 49.89 * k]], d: 1.8 * k, bend: 0)
+  gate_1_upright_5 = tube(along: [[-1744.96 * k, -296.2 * k, 7.69 * k], [-1744.96 * k, -296.2 * k, 49.89 * k]], d: 1.8 * k, bend: 0)
+  gate_1_upright_6 = tube(along: [[-1742.37 * k, -273.92 * k, 7.69 * k], [-1742.37 * k, -273.92 * k, 49.89 * k]], d: 1.8 * k, bend: 0)
+  gate_2_rail_1 = tube(along: [[-1741.66 * k, -268.31 * k, 7.66 * k], [-1728.14 * k, -152.19 * k, 7.66 * k]], d: 1.7 * k, bend: 0)
+  gate_2_rail_2 = tube(along: [[-1741.66 * k, -268.31 * k, 15.86 * k], [-1728.14 * k, -152.19 * k, 15.86 * k]], d: 1.7 * k, bend: 0)
+  gate_2_rail_3 = tube(along: [[-1741.66 * k, -268.31 * k, 24.06 * k], [-1728.14 * k, -152.19 * k, 24.06 * k]], d: 1.7 * k, bend: 0)
+  gate_2_rail_4 = tube(along: [[-1741.66 * k, -268.31 * k, 32.26 * k], [-1728.14 * k, -152.19 * k, 32.26 * k]], d: 1.7 * k, bend: 0)
+  gate_2_rail_5 = tube(along: [[-1741.66 * k, -268.31 * k, 40.46 * k], [-1728.14 * k, -152.19 * k, 40.46 * k]], d: 1.7 * k, bend: 0)
+  gate_2_rail_6 = tube(along: [[-1741.66 * k, -268.31 * k, 48.66 * k], [-1728.14 * k, -152.19 * k, 48.66 * k]], d: 1.7 * k, bend: 0)
+  gate_2_upright_1 = tube(along: [[-1741.63 * k, -268.08 * k, 7.06 * k], [-1741.63 * k, -268.08 * k, 49.26 * k]], d: 1.8 * k, bend: 0)
+  gate_2_upright_2 = tube(along: [[-1739.04 * k, -245.8 * k, 7.06 * k], [-1739.04 * k, -245.8 * k, 49.26 * k]], d: 1.8 * k, bend: 0)
+  gate_2_upright_3 = tube(along: [[-1736.28 * k, -222.1 * k, 7.06 * k], [-1736.28 * k, -222.1 * k, 49.26 * k]], d: 1.8 * k, bend: 0)
+  gate_2_upright_4 = tube(along: [[-1733.52 * k, -198.4 * k, 7.06 * k], [-1733.52 * k, -198.4 * k, 49.26 * k]], d: 1.8 * k, bend: 0)
+  gate_2_upright_5 = tube(along: [[-1730.76 * k, -174.7 * k, 7.06 * k], [-1730.76 * k, -174.7 * k, 49.26 * k]], d: 1.8 * k, bend: 0)
+  gate_2_upright_6 = tube(along: [[-1728.17 * k, -152.42 * k, 7.06 * k], [-1728.17 * k, -152.42 * k, 49.26 * k]], d: 1.8 * k, bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

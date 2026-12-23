@@ -1,0 +1,45 @@
+partdown 2
+part "Green windmill tower" {
+  material "Steel angle" (density: 0.00785 g/mm3)
+  color "#4f7f6d"
+  made by weld
+  or made by bend
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // four legs with crossed bracing, as the west photo shows it
+  leg_1 = tube(along: [[-132.13 * k, 69.45 * k, 16.7 * k], [-139.38 * k, 57.62 * k, 76.6 * k]], d: 0.9 * k, bend: 0)
+  leg_2 = tube(along: [[-157.05 * k, 63.47 * k, 16.7 * k], [-145.22 * k, 56.22 * k, 76.6 * k]], d: 0.9 * k, bend: 0)
+  leg_3 = tube(along: [[-151.07 * k, 38.55 * k, 16.7 * k], [-143.82 * k, 50.38 * k, 76.6 * k]], d: 0.9 * k, bend: 0)
+  leg_4 = tube(along: [[-126.15 * k, 44.53 * k, 16.7 * k], [-137.98 * k, 51.78 * k, 76.6 * k]], d: 0.9 * k, bend: 0)
+  ring_1 = tube(along: [[-133.84 * k, 66.66 * k, 30.8 * k], [-154.26 * k, 61.76 * k, 30.8 * k]], d: 0.9 * k, bend: 0)
+  brace_11_a = tube(along: [[-133.84 * k, 66.66 * k, 30.8 * k], [-150.86 * k, 59.68 * k, 48 * k]], d: 0.55 * k, bend: 0)
+  brace_11_b = tube(along: [[-154.26 * k, 61.76 * k, 30.8 * k], [-135.92 * k, 63.26 * k, 48 * k]], d: 0.55 * k, bend: 0)
+  brace_12_a = tube(along: [[-135.92 * k, 63.26 * k, 48 * k], [-148.1 * k, 57.98 * k, 62 * k]], d: 0.55 * k, bend: 0)
+  brace_12_b = tube(along: [[-150.86 * k, 59.68 * k, 48 * k], [-137.62 * k, 60.5 * k, 62 * k]], d: 0.55 * k, bend: 0)
+  brace_13_a = tube(along: [[-137.62 * k, 60.5 * k, 62 * k], [-145.32 * k, 56.28 * k, 76.1 * k]], d: 0.55 * k, bend: 0)
+  brace_13_b = tube(along: [[-148.1 * k, 57.98 * k, 62 * k], [-139.32 * k, 57.72 * k, 76.1 * k]], d: 0.55 * k, bend: 0)
+  ring_2 = tube(along: [[-154.26 * k, 61.76 * k, 30.8 * k], [-149.36 * k, 41.34 * k, 30.8 * k]], d: 0.9 * k, bend: 0)
+  brace_21_a = tube(along: [[-154.26 * k, 61.76 * k, 30.8 * k], [-147.28 * k, 44.74 * k, 48 * k]], d: 0.55 * k, bend: 0)
+  brace_21_b = tube(along: [[-149.36 * k, 41.34 * k, 30.8 * k], [-150.86 * k, 59.68 * k, 48 * k]], d: 0.55 * k, bend: 0)
+  brace_22_a = tube(along: [[-150.86 * k, 59.68 * k, 48 * k], [-145.58 * k, 47.5 * k, 62 * k]], d: 0.55 * k, bend: 0)
+  brace_22_b = tube(along: [[-147.28 * k, 44.74 * k, 48 * k], [-148.1 * k, 57.98 * k, 62 * k]], d: 0.55 * k, bend: 0)
+  brace_23_a = tube(along: [[-148.1 * k, 57.98 * k, 62 * k], [-143.88 * k, 50.28 * k, 76.1 * k]], d: 0.55 * k, bend: 0)
+  brace_23_b = tube(along: [[-145.58 * k, 47.5 * k, 62 * k], [-145.32 * k, 56.28 * k, 76.1 * k]], d: 0.55 * k, bend: 0)
+  ring_3 = tube(along: [[-149.36 * k, 41.34 * k, 30.8 * k], [-128.94 * k, 46.24 * k, 30.8 * k]], d: 0.9 * k, bend: 0)
+  brace_31_a = tube(along: [[-149.36 * k, 41.34 * k, 30.8 * k], [-132.34 * k, 48.32 * k, 48 * k]], d: 0.55 * k, bend: 0)
+  brace_31_b = tube(along: [[-128.94 * k, 46.24 * k, 30.8 * k], [-147.28 * k, 44.74 * k, 48 * k]], d: 0.55 * k, bend: 0)
+  brace_32_a = tube(along: [[-147.28 * k, 44.74 * k, 48 * k], [-135.1 * k, 50.02 * k, 62 * k]], d: 0.55 * k, bend: 0)
+  brace_32_b = tube(along: [[-132.34 * k, 48.32 * k, 48 * k], [-145.58 * k, 47.5 * k, 62 * k]], d: 0.55 * k, bend: 0)
+  brace_33_a = tube(along: [[-145.58 * k, 47.5 * k, 62 * k], [-137.88 * k, 51.72 * k, 76.1 * k]], d: 0.55 * k, bend: 0)
+  brace_33_b = tube(along: [[-135.1 * k, 50.02 * k, 62 * k], [-143.88 * k, 50.28 * k, 76.1 * k]], d: 0.55 * k, bend: 0)
+  ring_4 = tube(along: [[-128.94 * k, 46.24 * k, 30.8 * k], [-133.84 * k, 66.66 * k, 30.8 * k]], d: 0.9 * k, bend: 0)
+  brace_41_a = tube(along: [[-128.94 * k, 46.24 * k, 30.8 * k], [-135.92 * k, 63.26 * k, 48 * k]], d: 0.55 * k, bend: 0)
+  brace_41_b = tube(along: [[-133.84 * k, 66.66 * k, 30.8 * k], [-132.34 * k, 48.32 * k, 48 * k]], d: 0.55 * k, bend: 0)
+  brace_42_a = tube(along: [[-132.34 * k, 48.32 * k, 48 * k], [-137.62 * k, 60.5 * k, 62 * k]], d: 0.55 * k, bend: 0)
+  brace_42_b = tube(along: [[-135.92 * k, 63.26 * k, 48 * k], [-135.1 * k, 50.02 * k, 62 * k]], d: 0.55 * k, bend: 0)
+  brace_43_a = tube(along: [[-135.1 * k, 50.02 * k, 62 * k], [-139.32 * k, 57.72 * k, 76.1 * k]], d: 0.55 * k, bend: 0)
+  brace_43_b = tube(along: [[-137.62 * k, 60.5 * k, 62 * k], [-137.88 * k, 51.72 * k, 76.1 * k]], d: 0.55 * k, bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

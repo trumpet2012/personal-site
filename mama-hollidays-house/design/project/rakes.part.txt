@@ -1,0 +1,39 @@
+partdown 2
+part "Gable edge boards" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#c3c7c6"
+  made by saw then "nail" then coat
+  or made by cnc_router
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // along the west gable, split by the chimney
+  sketch west_boards_shape on yz(-7.5 * k) {
+    s0 = polygon(scaled([[178.2, 165.26], [93.6, 252.14], [93.6, 246.14], [178.2, 159.26]], by: k))
+    s1 = polygon(scaled([[74.4, 252.14], [-10.3, 165.15], [-10.3, 159.15], [74.4, 246.14]], by: k))
+    s2 = polygon(scaled([[250.2, 115.2], [174, 152.5], [174, 147], [250.2, 109.7]], by: k))
+    s3 = polygon(scaled([[-80.5, 120.1], [-1, 160.2], [-1, 154.7], [-80.5, 114.6]], by: k))
+  }
+  west_boards = extrude(west_boards_shape, 1.2 * k)
+
+  // along the east gable
+  sketch east_boards_shape on yz(462.3 * k) {
+    s0 = polygon(scaled([[178.2, 165.26], [99, 246.6], [99, 240.6], [178.2, 159.26]], by: k))
+    s1 = polygon(scaled([[77, 254.81], [-10.3, 165.15], [-10.3, 159.15], [77, 248.81]], by: k))
+  }
+  east_boards = extrude(east_boards_shape, 1.2 * k)
+  sketch east_porch_board_shape on yz(459 * k) {
+    s0 = polygon(scaled([[-80.5, 120.1], [-1, 160.2], [-1, 154.7], [-80.5, 114.6]], by: k))
+  }
+  east_porch_board = extrude(east_porch_board_shape, 1.2 * k)
+
+  // along the back gable and the lean-to beside it
+  sketch north_boards_shape on xz(-517.2 * k) {
+    s0 = polygon(scaled([[262, 165.18], [355, 257.9], [355, 251.9], [262, 159.18]], by: k))
+    s1 = polygon(scaled([[355, 257.9], [448, 165.18], [448, 159.18], [355, 251.9]], by: k))
+    s2 = polygon(scaled([[179, 114.3], [273, 155], [273, 149.5], [179, 108.8]], by: k))
+  }
+  north_boards = extrude(north_boards_shape, 1.2 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

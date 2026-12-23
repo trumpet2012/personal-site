@@ -1,0 +1,19 @@
+partdown 2
+part "Pots on the back shelf" {
+  material "Polyethylene" (density: 0.00095 g/mm3)
+  color "#7f9a93"
+  made by mold
+  or made by turn
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  sketch pot_one_shape on xz(-358 * k) {
+    s0 = polygon(scaled([[185.2, 66.25], [187.31, 66.25], [187.99, 69.84], [188.3, 69.84], [188.3, 70.85], [187.83, 70.85], [187.68, 69.93], [185.2, 69.93]], by: k))
+  }
+  pot_one = revolve(pot_one_shape, axis: y, at: 185.2 * k)
+  sketch pot_two_shape on xz(-333.1 * k) {
+    s0 = polygon(scaled([[185.2, 66.25], [187.31, 66.25], [187.99, 70.15], [188.3, 70.15], [188.3, 71.25], [187.83, 71.25], [187.68, 70.25], [185.2, 70.25]], by: k))
+  }
+  pot_two = revolve(pot_two_shape, axis: y, at: 185.2 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

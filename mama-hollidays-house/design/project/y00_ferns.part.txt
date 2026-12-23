@@ -1,0 +1,9 @@
+partdown 2
+part "Potted ferns on the porch" {
+  material "Leaves" (density: 0.0003 g/mm3)
+  color "#5c7f3d"
+  bought
+  // two ferns in white pots, as in the porch close-up
+  shape = import("y00_ferns.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

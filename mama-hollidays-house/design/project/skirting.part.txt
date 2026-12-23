@@ -1,0 +1,77 @@
+partdown 2
+part "White skirting round the base" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#cdd2d0"
+  made by form
+  or made by bend
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // west side: plain sheets under the porch end, with one leaning loose
+  sketch west_front_shape on yz(0.2 * k) {
+    s0 = polygon(scaled([[64, 7], [64, 29.9], [0, 29.9], [0, 34], [-61, 34], [-61, 30], [-52, 30], [-48, 10]], by: k))
+  }
+  west_front = extrude(west_front_shape, 1 * k)
+  sketch west_loose_shape on yz(-2.6 * k) {
+    s0 = polygon(scaled([[-38, 7.5], [-50, 33], [-61, 33], [-54, 7.5]], by: k))
+  }
+  west_loose = extrude(west_loose_shape, 0.7 * k)
+
+  // back of the shed room, with the dark gap seen below its window
+  sketch shed_back_shape on xz(-237.8 * k) {
+    s0 = polygon(scaled([[10, 8], [4.2, 32.9], [188.8, 32.9], [188.8, 8], [105, 8], [102, 30], [97, 30], [92, 8]], by: k))
+  }
+  shed_back = extrude(shed_back_shape, 1 * k)
+
+  // the back entry: plain white sheets south of the steps, corrugated at the north end
+  sketch entry_south_shape on yz(189.4 * k) {
+    s0 = polygon(scaled([[239.2, 13.6], [239.2, 32.9], [355, 32.9], [355, 13.6]], by: k))
+  }
+  entry_south = extrude(entry_south_shape, 0.9 * k)
+  sketch entry_fold_shape on yz(188.5 * k) {
+    s0 = polygon(scaled([[238.5, 22.4], [238.5, 23.2], [355, 23.2], [355, 22.4]], by: k))
+  }
+  entry_fold = extrude(entry_fold_shape, 1 * k)
+  sketch entry_west_shape on xy(12.5 * k) {
+    s0 = polygon(scaled([[189.9, 469], [189.55, 470.19], [189.9, 471.38], [189.55, 472.56], [189.9, 473.75], [189.55, 474.94], [189.9, 476.12], [189.55, 477.31], [189.9, 478.5], [189.55, 479.69], [189.9, 480.88], [189.55, 482.06], [189.9, 483.25], [189.55, 484.44], [189.9, 485.62], [189.55, 486.81], [189.9, 488], [189.55, 489.19], [189.9, 490.38], [189.55, 491.56], [189.9, 492.75], [189.55, 493.94], [189.9, 495.12], [189.55, 496.31], [189.9, 497.5], [189.55, 498.69], [189.9, 499.88], [189.55, 501.06], [189.9, 502.25], [189.55, 503.44], [189.9, 504.62], [189.55, 505.81], [189.9, 507], [190.15, 507], [189.8, 505.81], [190.15, 504.62], [189.8, 503.44], [190.15, 502.25], [189.8, 501.06], [190.15, 499.88], [189.8, 498.69], [190.15, 497.5], [189.8, 496.31], [190.15, 495.12], [189.8, 493.94], [190.15, 492.75], [189.8, 491.56], [190.15, 490.38], [189.8, 489.19], [190.15, 488], [189.8, 486.81], [190.15, 485.62], [189.8, 484.44], [190.15, 483.25], [189.8, 482.06], [190.15, 480.88], [189.8, 479.69], [190.15, 478.5], [189.8, 477.31], [190.15, 476.12], [189.8, 474.94], [190.15, 473.75], [189.8, 472.56], [190.15, 471.38], [189.8, 470.19], [190.15, 469]], by: k))
+  }
+  entry_west = extrude(entry_west_shape, 21.8 * k)
+  sketch entry_north_shape on xy(5 * k) {
+    s0 = polygon(scaled([[192, 508], [193.17, 508.35], [194.33, 508], [195.5, 508.35], [196.67, 508], [197.83, 508.35], [199, 508], [200.17, 508.35], [201.33, 508], [202.5, 508.35], [203.67, 508], [204.83, 508.35], [206, 508], [207.17, 508.35], [208.33, 508], [209.5, 508.35], [210.67, 508], [211.83, 508.35], [213, 508], [214.17, 508.35], [215.33, 508], [216.5, 508.35], [217.67, 508], [218.83, 508.35], [220, 508], [221.17, 508.35], [222.33, 508], [223.5, 508.35], [224.67, 508], [225.83, 508.35], [227, 508], [228.17, 508.35], [229.33, 508], [230.5, 508.35], [231.67, 508], [232.83, 508.35], [234, 508], [235.17, 508.35], [236.33, 508], [237.5, 508.35], [238.67, 508], [239.83, 508.35], [241, 508], [241, 507.75], [239.83, 508.1], [238.67, 507.75], [237.5, 508.1], [236.33, 507.75], [235.17, 508.1], [234, 507.75], [232.83, 508.1], [231.67, 507.75], [230.5, 508.1], [229.33, 507.75], [228.17, 508.1], [227, 507.75], [225.83, 508.1], [224.67, 507.75], [223.5, 508.1], [222.33, 507.75], [221.17, 508.1], [220, 507.75], [218.83, 508.1], [217.67, 507.75], [216.5, 508.1], [215.33, 507.75], [214.17, 508.1], [213, 507.75], [211.83, 508.1], [210.67, 507.75], [209.5, 508.1], [208.33, 507.75], [207.17, 508.1], [206, 507.75], [204.83, 508.1], [203.67, 507.75], [202.5, 508.1], [201.33, 507.75], [200.17, 508.1], [199, 507.75], [197.83, 508.1], [196.67, 507.75], [195.5, 508.1], [194.33, 507.75], [193.17, 508.1], [192, 507.75]], by: k))
+  }
+  entry_north = extrude(entry_north_shape, 25.6 * k)
+
+  // bent white sheets under the back gable, one end sagging
+  sketch gable_north_shape on xz(-509.2 * k) {
+    s0 = polygon(scaled([[435, 7], [435, 30.8], [372, 30.8], [342, 24], [352, 18], [364, 10], [372, 7]], by: k))
+  }
+  gable_north = extrude(gable_north_shape, 0.8 * k)
+  sketch gable_north_low_shape on xz(-508.4 * k) {
+    s0 = polygon(scaled([[253, 14], [253, 30.8], [341, 30.8], [347, 25], [362, 14]], by: k))
+  }
+  gable_north_low = extrude(gable_north_low_shape, 0.7 * k)
+
+  // east side: a bulging sheet by the chimney, then sheets under the back wing
+  sketch east_front_shape on yz(455.4 * k) {
+    s0 = polygon(scaled([[24, 8], [23, 30.8], [64.5, 30.8], [64.5, 8]], by: k))
+  }
+  east_front = extrude(east_front_shape, 1 * k)
+  sketch east_fold_shape on yz(456.2 * k) {
+    s0 = polygon(scaled([[23.5, 20], [23.5, 20.8], [64.5, 20.8], [64.5, 20]], by: k))
+  }
+  east_fold = extrude(east_fold_shape, 0.8 * k)
+  sketch wing_middle_shape on yz(435.4 * k) {
+    s0 = polygon(scaled([[268, 4], [258, 31], [262, 33.2], [353, 33.2], [351, 4]], by: k))
+  }
+  wing_middle = extrude(wing_middle_shape, 1 * k)
+  sketch wing_white_shape on yz(435.8 * k) {
+    s0 = polygon(scaled([[352.2, 4], [353.4, 33.2], [398.6, 33.2], [398.6, 4]], by: k))
+  }
+  wing_white = extrude(wing_white_shape, 1 * k)
+  sketch wing_lap_shape on yz(435.4 * k) {
+    s0 = polygon(scaled([[405, 4], [405, 33.2], [413, 33.2], [412, 4]], by: k))
+  }
+  wing_lap = extrude(wing_lap_shape, 1 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

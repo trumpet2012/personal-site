@@ -1,0 +1,25 @@
+partdown 2
+part "Yellow curve sign" {
+  material "Aluminium" (density: 0.0027 g/mm3)
+  color "#e0a92c"
+  made by stamp then coat
+  or made by laser
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // faces traffic coming from the east; how far along the road it stood is good to about 15 ft
+  sketch plate_shape on yz(-1650 * k) {
+    s0 = polygon(scaled([[-966.4, 64.5], [-948, 46.1], [-929.6, 64.5], [-948, 82.9]], by: k))
+  }
+  plate = extrude(plate_shape, 0.5 * k)
+  sketch arrow_shape on yz(-1649.5 * k) {
+    s0 = polygon(scaled([[-944, 51.5], [-940.6, 51.5], [-940.6, 65.5], [-945, 71.5], [-949, 71.5], [-949, 68.3], [-946.4, 68.3], [-944, 64.5]], by: k))
+    s1 = polygon(scaled([[-949, 75.5], [-949, 64.5], [-956, 70]], by: k))
+  }
+  arrow = extrude(arrow_shape, 0.2 * k)
+  color arrow "#26241f"
+  stake = tube(along: [[-1651.3 * k, -948 * k, -19.5 * k], [-1651.3 * k, -948 * k, 80.5 * k]], d: 2.4 * k, bend: 0)
+  color stake "#6a6a64"
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

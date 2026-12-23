@@ -1,0 +1,9 @@
+partdown 2
+part "Paved road" {
+  material "Asphalt" (density: 0.0023 g/mm3)
+  color "#8f8d88"
+  bought
+  // line and width from the aerial, height of the bank from the front photos
+  shape = import("road.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

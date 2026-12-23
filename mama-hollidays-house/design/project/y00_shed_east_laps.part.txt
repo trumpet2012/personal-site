@@ -1,0 +1,73 @@
+partdown 2
+part "Board lines of the east shed" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#b9bcb9"
+  made by saw then "nail" then coat
+  or made by cnc_router
+  // every number below is an inch, measured from the photos of the brick house; x runs east from the garage, y to the back, z up from the floor
+  let k = 25.4
+  sketch south_shape on xz(-250.04 * k) {
+    s0 = rect(132.7 * k, 0.7 * k, center: [1422.21 * k, -37.12 * k])
+    s1 = rect(132.7 * k, 0.7 * k, center: [1422.21 * k, -30.12 * k])
+    s2 = rect(132.7 * k, 0.7 * k, center: [1422.21 * k, -23.12 * k])
+    s3 = rect(132.7 * k, 0.7 * k, center: [1422.21 * k, -16.12 * k])
+    s4 = rect(132.7 * k, 0.7 * k, center: [1422.21 * k, -9.12 * k])
+    s5 = rect(132.7 * k, 0.7 * k, center: [1422.21 * k, -2.12 * k])
+    s6 = rect(132.7 * k, 0.7 * k, center: [1422.21 * k, 4.88 * k])
+    s7 = rect(132.7 * k, 0.7 * k, center: [1422.21 * k, 11.88 * k])
+    s8 = rect(132.7 * k, 0.7 * k, center: [1422.21 * k, 18.88 * k])
+    s9 = rect(132.7 * k, 0.7 * k, center: [1422.21 * k, 25.88 * k])
+  }
+  south = extrude(south_shape, 0.12 * k)
+  sketch north_shape on xz(-322.09 * k) {
+    s0 = rect(132.7 * k, 0.7 * k, center: [1422.21 * k, -37.12 * k])
+    s1 = rect(132.7 * k, 0.7 * k, center: [1422.21 * k, -30.12 * k])
+    s2 = rect(132.7 * k, 0.7 * k, center: [1422.21 * k, -23.12 * k])
+    s3 = rect(132.7 * k, 0.7 * k, center: [1422.21 * k, -16.12 * k])
+    s4 = rect(132.7 * k, 0.7 * k, center: [1422.21 * k, -9.12 * k])
+    s5 = rect(132.7 * k, 0.7 * k, center: [1422.21 * k, -2.12 * k])
+    s6 = rect(132.7 * k, 0.7 * k, center: [1422.21 * k, 4.88 * k])
+    s7 = rect(132.7 * k, 0.7 * k, center: [1422.21 * k, 11.88 * k])
+    s8 = rect(132.7 * k, 0.7 * k, center: [1422.21 * k, 18.88 * k])
+    s9 = rect(132.7 * k, 0.7 * k, center: [1422.21 * k, 25.88 * k])
+  }
+  north = extrude(north_shape, 0.12 * k)
+  sketch east_shape on yz(1488.56 * k) {
+    s0 = rect(71.93 * k, 0.7 * k, center: [286 * k, -37.12 * k])
+    s1 = rect(71.93 * k, 0.7 * k, center: [286 * k, -30.12 * k])
+    s2 = rect(71.93 * k, 0.7 * k, center: [286 * k, -23.12 * k])
+    s3 = rect(71.93 * k, 0.7 * k, center: [286 * k, -16.12 * k])
+    s4 = rect(71.93 * k, 0.7 * k, center: [286 * k, -9.12 * k])
+    s5 = rect(71.93 * k, 0.7 * k, center: [286 * k, -2.12 * k])
+    s6 = rect(71.93 * k, 0.7 * k, center: [286 * k, 4.88 * k])
+    s7 = rect(71.93 * k, 0.7 * k, center: [286 * k, 11.88 * k])
+    s8 = rect(71.93 * k, 0.7 * k, center: [286 * k, 18.88 * k])
+    s9 = rect(71.93 * k, 0.7 * k, center: [286 * k, 25.88 * k])
+  }
+  east = extrude(east_shape, 0.12 * k)
+  sketch west_shape on yz(1355.73 * k) {
+    s0 = rect(18.77 * k, 0.7 * k, center: [259.42 * k, -37.12 * k])
+    s1 = rect(18.77 * k, 0.7 * k, center: [312.58 * k, -37.12 * k])
+    s2 = rect(18.77 * k, 0.7 * k, center: [259.42 * k, -30.12 * k])
+    s3 = rect(18.77 * k, 0.7 * k, center: [312.58 * k, -30.12 * k])
+    s4 = rect(18.77 * k, 0.7 * k, center: [259.42 * k, -23.12 * k])
+    s5 = rect(18.77 * k, 0.7 * k, center: [312.58 * k, -23.12 * k])
+    s6 = rect(18.77 * k, 0.7 * k, center: [259.42 * k, -16.12 * k])
+    s7 = rect(18.77 * k, 0.7 * k, center: [312.58 * k, -16.12 * k])
+    s8 = rect(18.77 * k, 0.7 * k, center: [259.42 * k, -9.12 * k])
+    s9 = rect(18.77 * k, 0.7 * k, center: [312.58 * k, -9.12 * k])
+    s10 = rect(18.77 * k, 0.7 * k, center: [259.42 * k, -2.12 * k])
+    s11 = rect(18.77 * k, 0.7 * k, center: [312.58 * k, -2.12 * k])
+    s12 = rect(18.77 * k, 0.7 * k, center: [259.42 * k, 4.88 * k])
+    s13 = rect(18.77 * k, 0.7 * k, center: [312.58 * k, 4.88 * k])
+    s14 = rect(18.77 * k, 0.7 * k, center: [259.42 * k, 11.88 * k])
+    s15 = rect(18.77 * k, 0.7 * k, center: [312.58 * k, 11.88 * k])
+    s16 = rect(18.77 * k, 0.7 * k, center: [259.42 * k, 18.88 * k])
+    s17 = rect(18.77 * k, 0.7 * k, center: [312.58 * k, 18.88 * k])
+    s18 = rect(18.77 * k, 0.7 * k, center: [259.42 * k, 25.88 * k])
+    s19 = rect(18.77 * k, 0.7 * k, center: [312.58 * k, 25.88 * k])
+  }
+  west = extrude(west_shape, 0.12 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

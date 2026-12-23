@@ -1,0 +1,110 @@
+partdown 2
+part "Upper tin roof" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#bec6cc"
+  made by form then "nail"
+  or made by bend
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // why: a rib every 12 in, the usual pitch, counted along both long eaves; this is what sets the size of the house
+  sketch seams_shape on xy(158 * k) {
+    s0 = rect(0.7 * k, 188.8 * k, center: [-7.2 * k, 84 * k])
+    s1 = rect(0.7 * k, 188.8 * k, center: [3.24 * k, 84 * k])
+    s2 = rect(0.7 * k, 188.8 * k, center: [13.67 * k, 84 * k])
+    s3 = rect(0.7 * k, 188.8 * k, center: [24.11 * k, 84 * k])
+    s4 = rect(0.7 * k, 188.8 * k, center: [34.54 * k, 84 * k])
+    s5 = rect(0.7 * k, 188.8 * k, center: [44.98 * k, 84 * k])
+    s6 = rect(0.7 * k, 188.8 * k, center: [55.41 * k, 84 * k])
+    s7 = rect(0.7 * k, 188.8 * k, center: [65.84 * k, 84 * k])
+    s8 = rect(0.7 * k, 188.8 * k, center: [76.28 * k, 84 * k])
+    s9 = rect(0.7 * k, 188.8 * k, center: [86.72 * k, 84 * k])
+    s10 = rect(0.7 * k, 188.8 * k, center: [97.15 * k, 84 * k])
+    s11 = rect(0.7 * k, 188.8 * k, center: [107.59 * k, 84 * k])
+    s12 = rect(0.7 * k, 188.8 * k, center: [118.02 * k, 84 * k])
+    s13 = rect(0.7 * k, 188.8 * k, center: [128.46 * k, 84 * k])
+    s14 = rect(0.7 * k, 188.8 * k, center: [138.89 * k, 84 * k])
+    s15 = rect(0.7 * k, 188.8 * k, center: [149.33 * k, 84 * k])
+    s16 = rect(0.7 * k, 188.8 * k, center: [159.76 * k, 84 * k])
+    s17 = rect(0.7 * k, 188.8 * k, center: [170.2 * k, 84 * k])
+    s18 = rect(0.7 * k, 188.8 * k, center: [180.63 * k, 84 * k])
+    s19 = rect(0.7 * k, 188.8 * k, center: [191.07 * k, 84 * k])
+    s20 = rect(0.7 * k, 188.8 * k, center: [201.5 * k, 84 * k])
+    s21 = rect(0.7 * k, 188.8 * k, center: [211.94 * k, 84 * k])
+    s22 = rect(0.7 * k, 188.8 * k, center: [222.37 * k, 84 * k])
+    s23 = rect(0.7 * k, 188.8 * k, center: [232.81 * k, 84 * k])
+    s24 = rect(0.7 * k, 188.8 * k, center: [243.24 * k, 84 * k])
+    s25 = rect(0.7 * k, 188.8 * k, center: [253.68 * k, 84 * k])
+    s26 = rect(0.7 * k, 188.8 * k, center: [264.11 * k, 84 * k])
+    s27 = rect(0.7 * k, 188.8 * k, center: [274.55 * k, 84 * k])
+    s28 = rect(0.7 * k, 188.8 * k, center: [284.98 * k, 84 * k])
+    s29 = rect(0.7 * k, 188.8 * k, center: [295.42 * k, 84 * k])
+    s30 = rect(0.7 * k, 188.8 * k, center: [305.85 * k, 84 * k])
+    s31 = rect(0.7 * k, 188.8 * k, center: [316.29 * k, 84 * k])
+    s32 = rect(0.7 * k, 188.8 * k, center: [326.72 * k, 84 * k])
+    s33 = rect(0.7 * k, 188.8 * k, center: [337.16 * k, 84 * k])
+    s34 = rect(0.7 * k, 188.8 * k, center: [347.59 * k, 84 * k])
+    s35 = rect(0.7 * k, 188.8 * k, center: [358.03 * k, 84 * k])
+    s36 = rect(0.7 * k, 188.8 * k, center: [368.46 * k, 84 * k])
+    s37 = rect(0.7 * k, 188.8 * k, center: [378.9 * k, 84 * k])
+    s38 = rect(0.7 * k, 188.8 * k, center: [389.33 * k, 84 * k])
+    s39 = rect(0.7 * k, 188.8 * k, center: [399.77 * k, 84 * k])
+    s40 = rect(0.7 * k, 188.8 * k, center: [410.2 * k, 84 * k])
+    s41 = rect(0.7 * k, 188.8 * k, center: [420.64 * k, 84 * k])
+    s42 = rect(0.7 * k, 188.8 * k, center: [431.07 * k, 84 * k])
+    s43 = rect(0.7 * k, 188.8 * k, center: [441.51 * k, 84 * k])
+    s44 = rect(0.7 * k, 188.8 * k, center: [451.94 * k, 84 * k])
+    s45 = rect(0.7 * k, 188.8 * k, center: [462.38 * k, 84 * k])
+  }
+  seams = extrude(seams_shape, 112 * k)
+  sketch seam_height_shape on yz {
+    s0 = polygon(scaled([[-10.5, 168.35], [84, 265.4], [178.5, 168.35], [178.5, 165.35], [84, 262.4], [-10.5, 165.35]], by: k))
+  }
+  seam_height = cut(seam_height_shape, outside: true)
+
+  // slopes of the back wing
+  sketch wing_slopes_shape on xz(-518 * k) {
+    s0 = polygon(scaled([[261.5, 167.28], [355, 260.5], [448.5, 167.28], [448.5, 165.08], [355, 258.3], [261.5, 165.08]], by: k))
+  }
+  wing_slopes = extrude(wing_slopes_shape, 428 * k)
+  sketch wing_seams_shape on xz(-517.7 * k) {
+    s0 = polygon(scaled([[261.5, 168.08], [355, 261.3], [448.5, 168.08], [448.5, 166.08], [355, 259.3], [261.5, 166.08]], by: k))
+  }
+  wing_seams = extrude(wing_seams_shape, 0.7 * k)
+  more_wing_seams = repeat(wing_seams, count: 40, by: [0, -10.44 * k, 0])
+
+  // the back wing stops at the main slope
+  sketch wing_trim_shape on yz {
+    s0 = polygon(scaled([[74, 100], [74, 262.3], [84, 262.3], [178.5, 165.25], [178.5, 100]], by: k))
+  }
+  wing_trim = cut(wing_trim_shape)
+
+  // why: each slope of the back wing is two sheets long; the overlap shows as a line half way up in the east and west photos
+  sketch wing_laps_shape on xz(-517.9 * k) {
+    s0 = polygon(scaled([[400, 215.94], [401.2, 214.74], [401.2, 213.44], [400, 214.63]], by: k))
+    s1 = polygon(scaled([[310, 215.94], [308.8, 214.74], [308.8, 213.44], [310, 214.63]], by: k))
+  }
+  wing_laps = extrude(wing_laps_shape, 333.9 * k)
+  color wing_laps.walls "#8f989e"
+
+  // main slopes
+  sketch main_slopes_shape on yz(-8 * k) {
+    s0 = polygon(scaled([[-10.5, 167.55], [84, 264.6], [178.5, 167.55], [178.5, 165.35], [84, 262.4], [-10.5, 165.35]], by: k))
+  }
+  main_slopes = extrude(main_slopes_shape, 472 * k)
+
+  // hole for the vent pipe
+  sketch vent_hole_shape on xy(300 * k) {
+    s0 = circle(r: 3.2 * k, center: [355 * k, 472 * k])
+  }
+  vent_hole = cut(vent_hole_shape, depth: 60 * k)
+
+  // notches round the two chimneys
+  sketch chimney_notches_shape on xy(300 * k) {
+    s0 = rect(19.95 * k, 19 * k, center: [-10.03 * k, 84 * k])
+    s1 = rect(19.95 * k, 21.8 * k, center: [466.02 * k, 88 * k])
+  }
+  chimney_notches = cut(chimney_notches_shape, depth: 60 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

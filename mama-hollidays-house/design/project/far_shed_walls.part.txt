@@ -1,0 +1,33 @@
+partdown 2
+part "Walls of the second shed" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#7b5a49"
+  made by saw then "nail"
+  or made by cnc_router
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // brown boards; the end toward the road is closed at the top and open below, as the aerial shows it dark
+  sketch front_gable_shape on xz(-557 * k) {
+    s0 = polygon(scaled([[-2773, 86.95], [-2626, 121.95], [-2479, 86.95], [-2479, 66.95], [-2773, 66.95]], by: k))
+  }
+  front_gable = extrude(front_gable_shape, 2 * k)
+  sketch back_gable_shape on xz(-1053 * k) {
+    s0 = polygon(scaled([[-2773, 86.95], [-2626, 121.95], [-2479, 86.95], [-2479, -2.05], [-2773, -2.05]], by: k))
+  }
+  back_gable = extrude(back_gable_shape, 2 * k)
+  sketch sides_shape on xz(-1050.8 * k) {
+    s0 = polygon(scaled([[-2774, -2.05], [-2772, -2.05], [-2772, 86.95], [-2774, 86.95]], by: k))
+    s1 = polygon(scaled([[-2480, -2.05], [-2478, -2.05], [-2478, 86.95], [-2480, 86.95]], by: k))
+  }
+  sides = extrude(sides_shape, 493.6 * k)
+  sketch posts_shape on xy(-3.05 * k) {
+    s0 = rect(5.2 * k, 5.2 * k, center: [-2769 * k, 560 * k])
+    s1 = rect(5.2 * k, 5.2 * k, center: [-2676 * k, 560 * k])
+    s2 = rect(5.2 * k, 5.2 * k, center: [-2576 * k, 560 * k])
+    s3 = rect(5.2 * k, 5.2 * k, center: [-2483 * k, 560 * k])
+  }
+  posts = extrude(posts_shape, 69 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

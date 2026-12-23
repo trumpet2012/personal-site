@@ -1,0 +1,22 @@
+partdown 2
+part "Windmill platform and head" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#8c8d84"
+  made by saw then "nail"
+  or made by cnc_router
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // small board platform, with the bare legs of the head above it
+  sketch platform_shape on xy(77.1 * k) {
+    s0 = polygon(scaled([[-136.43, 62.44], [-150.04, 59.17], [-146.77, 45.56], [-133.16, 48.83]], by: k))
+  }
+  platform = extrude(platform_shape, 1 * k)
+  head_leg_1 = tube(along: [[-139.68 * k, 57.14 * k, 78 * k], [-141.23 * k, 54.6 * k, 91 * k]], d: 0.8 * k, bend: 0)
+  head_leg_2 = tube(along: [[-144.74 * k, 55.92 * k, 78 * k], [-142.2 * k, 54.37 * k, 91 * k]], d: 0.8 * k, bend: 0)
+  head_leg_3 = tube(along: [[-143.52 * k, 50.86 * k, 78 * k], [-141.97 * k, 53.4 * k, 91 * k]], d: 0.8 * k, bend: 0)
+  head_leg_4 = tube(along: [[-138.46 * k, 52.08 * k, 78 * k], [-141 * k, 53.63 * k, 91 * k]], d: 0.8 * k, bend: 0)
+  head = tube(along: [[-141.6 * k, 54 * k, 88 * k], [-141.6 * k, 54 * k, 92.8 * k]], d: 1.5 * k, bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

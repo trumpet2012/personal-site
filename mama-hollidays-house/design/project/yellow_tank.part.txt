@@ -1,0 +1,14 @@
+partdown 2
+part "Yellow tank on the green trailer" {
+  material "Polyethylene" (density: 0.00095 g/mm3)
+  color "#c9cf86"
+  made by mold
+  or made by weld
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  tank = tube(along: [[952.93 * k, -323.4 * k, 60.39 * k], [1039.07 * k, -412.6 * k, 60.39 * k]], d: 43 * k, bend: 0)
+  dome = tube(along: [[950.85 * k, -321.24 * k, 60.39 * k], [1041.15 * k, -414.76 * k, 60.39 * k]], d: 33 * k, bend: 0)
+  cap = tube(along: [[988.01 * k, -359.73 * k, 80.39 * k], [988.01 * k, -359.73 * k, 84.79 * k]], d: 13 * k, bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

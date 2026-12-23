@@ -1,0 +1,37 @@
+partdown 2
+part "Pane bars in the back entry windows" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#868c89"
+  made by saw
+  or made by cnc_router
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // three panes across and two high in each half, counted in the square-on photo
+  sketch bars_shape on yz(189.93 * k) {
+    s0 = rect(0.7 * k, 19.6 * k, center: [407.13 * k, 77.4 * k])
+    s1 = rect(0.7 * k, 19 * k, center: [407.13 * k, 97.9 * k])
+    s2 = rect(0.7 * k, 19.6 * k, center: [414.07 * k, 77.4 * k])
+    s3 = rect(0.7 * k, 19 * k, center: [414.07 * k, 97.9 * k])
+    s4 = rect(0.7 * k, 19.6 * k, center: [322.47 * k, 77.4 * k])
+    s5 = rect(0.7 * k, 19 * k, center: [322.47 * k, 97.9 * k])
+    s6 = rect(0.7 * k, 19.6 * k, center: [330.93 * k, 77.4 * k])
+    s7 = rect(0.7 * k, 19 * k, center: [330.93 * k, 97.9 * k])
+    s8 = rect(0.7 * k, 19.6 * k, center: [348.6 * k, 77.4 * k])
+    s9 = rect(0.7 * k, 19 * k, center: [348.6 * k, 97.9 * k])
+    s10 = rect(0.7 * k, 19.6 * k, center: [356 * k, 77.4 * k])
+    s11 = rect(0.7 * k, 19 * k, center: [356 * k, 97.9 * k])
+    s12 = rect(20.8 * k, 0.7 * k, center: [410.6 * k, 78 * k])
+    s13 = rect(20.8 * k, 0.7 * k, center: [410.6 * k, 98 * k])
+    s14 = rect(20.8 * k, 0.7 * k, center: [410.6 * k, 107.4 * k])
+    s15 = rect(25.4 * k, 0.7 * k, center: [326.7 * k, 78 * k])
+    s16 = rect(25.4 * k, 0.7 * k, center: [326.7 * k, 98 * k])
+    s17 = rect(25.4 * k, 0.7 * k, center: [326.7 * k, 107.4 * k])
+    s18 = rect(22.2 * k, 0.7 * k, center: [352.3 * k, 78 * k])
+    s19 = rect(22.2 * k, 0.7 * k, center: [352.3 * k, 98 * k])
+    s20 = rect(22.2 * k, 0.7 * k, center: [352.3 * k, 107.4 * k])
+  }
+  bars = extrude(bars_shape, 0.2 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

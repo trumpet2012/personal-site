@@ -1,0 +1,45 @@
+partdown 2
+part "Timber tank stand" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#5d6664"
+  made by saw then "nail"
+  or made by cnc_router
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  sketch legs_shape on xy(7 * k) {
+    s0 = rect(3.2 * k, 3.2 * k, center: [-31 * k, 124.5 * k])
+    s1 = rect(3.2 * k, 3.2 * k, center: [-9.35 * k, 124.5 * k])
+    s2 = rect(3.2 * k, 3.2 * k, center: [-31 * k, 159.6 * k])
+    s3 = rect(3.2 * k, 3.2 * k, center: [-9.35 * k, 159.6 * k])
+    s4 = rect(3.2 * k, 3.2 * k, center: [-31 * k, 190.4 * k])
+    s5 = rect(3.2 * k, 3.2 * k, center: [-9.35 * k, 190.4 * k])
+  }
+  legs = extrude(legs_shape, 40 * k)
+  sketch bearers_shape on xy(42.4 * k) {
+    s0 = rect(4.2 * k, 75 * k, center: [-31.1 * k, 157.5 * k])
+    s1 = rect(3.5 * k, 75 * k, center: [-9.45 * k, 157.5 * k])
+  }
+  bearers = extrude(bearers_shape, 4.6 * k)
+  sketch cross_shape on xy(40 * k) {
+    s0 = rect(24.9 * k, 2.8 * k, center: [-20.15 * k, 126 * k])
+    s1 = rect(24.9 * k, 2.8 * k, center: [-20.15 * k, 161 * k])
+    s2 = rect(24.9 * k, 2.8 * k, center: [-20.15 * k, 189 * k])
+  }
+  cross = extrude(cross_shape, 5.4 * k)
+
+  // long rail and the two leaning braces
+  sketch rail_shape on xy(24.4 * k) {
+    s0 = rect(1.4 * k, 46 * k, center: [-33.5 * k, 173 * k])
+  }
+  rail = extrude(rail_shape, 3.6 * k)
+  sketch brace_near_shape on yz(-34.4 * k) {
+    s0 = polygon(scaled([[120.4, 44], [125.4, 44], [163, 10], [158, 10]], by: k))
+  }
+  brace_near = extrude(brace_near_shape, 1.7 * k)
+  sketch brace_far_shape on yz(-7 * k) {
+    s0 = polygon(scaled([[161, 44], [156, 44], [124, 12], [129, 12]], by: k))
+  }
+  brace_far = extrude(brace_far_shape, 1.7 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

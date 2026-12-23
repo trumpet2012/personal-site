@@ -1,0 +1,18 @@
+partdown 2
+part "Windmill tail" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#59605f"
+  made by laser then bend
+  or made by shear
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // the tail stays still while the wheel turns
+  strut = tube(along: [[-140.8 * k, 54 * k, 91.9 * k], [-138.6 * k, 54 * k, 91.9 * k], [-138.6 * k, 54 * k, 94.4 * k]], d: 0.8 * k, bend: 0.6 * k)
+  sketch tail_shape on xz(-54.3 * k) {
+    s0 = polygon(scaled([[-140.8, 93.9], [-140.8, 94.9], [-134, 94.9], [-133, 99.4], [-126, 100.4], [-126, 91.4], [-133, 90.4], [-134, 93.9]], by: k))
+  }
+  tail = extrude(tail_shape, 0.6 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

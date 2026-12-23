@@ -1,0 +1,9 @@
+partdown 2
+part "Bark furrows on the oak" {
+  material "Green oak" (density: 0.001 g/mm3)
+  color "#6f6658"
+  bought
+  // deep upright furrows as in the oak close-up and the 1998 front photo; each furrow is an estimate
+  shape = import("oak_bark.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

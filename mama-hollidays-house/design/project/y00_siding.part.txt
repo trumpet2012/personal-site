@@ -1,0 +1,22 @@
+partdown 2
+part "White lap siding in the gables" {
+  material "Vinyl" (density: 0.0014 g/mm3)
+  color "#e9eae6"
+  made by "nail"
+  // every number below is an inch, measured from the photos of the brick house; x runs east from the garage, y to the back, z up from the floor
+  let k = 25.4
+  sketch east_face_shape on yz(814.6 * k) {
+    s0 = polygon(scaled([[-86, 91.02], [192, 91.02], [192, 196.39], [151, 216.56], [-86, 95.1]], by: k))
+  }
+  east_face = extrude(east_face_shape, 2 * k)
+  sketch west_face_shape on yz(256 * k) {
+    s0 = polygon(scaled([[66, 91.02], [401, 91.02], [401, 94.1], [151, 216.56], [66, 173]], by: k))
+  }
+  west_face = extrude(west_face_shape, 2 * k)
+  sketch porch_face_shape on xz(-522 * k) {
+    s0 = polygon(scaled([[543, 99.9], [843, 99.9], [693, 162.6]], by: k))
+  }
+  porch_face = extrude(porch_face_shape, 2 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

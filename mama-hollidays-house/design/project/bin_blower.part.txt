@@ -1,0 +1,17 @@
+partdown 2
+part "Grain bin blower and unloading tube" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#b9bcb6"
+  made by form then weld
+  or made by cast
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // round fan housing at the foot of the bin, with a duct into the wall; seen from the road
+  fan = tube(along: [[-1350.97 * k, -154.03 * k, 13.21 * k], [-1342.52 * k, -138.13 * k, 13.21 * k]], d: 24 * k, bend: 0)
+  fan_ring = tube(along: [[-1351.91 * k, -155.79 * k, 13.21 * k], [-1350.97 * k, -154.03 * k, 13.21 * k]], d: 25 * k, wall: 0.35 * k, bend: 0)
+  duct = tube(along: [[-1346.74 * k, -146.08 * k, 12.21 * k], [-1358.93 * k, -139.6 * k, 12.21 * k]], d: 15 * k, bend: 0)
+  tube_out = tube(along: [[-1382.14 * k, -172 * k, 76.21 * k], [-1352.45 * k, -179.09 * k, 33.21 * k]], d: 7 * k, bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

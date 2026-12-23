@@ -1,0 +1,18 @@
+partdown 2
+part "White fern pots" {
+  material "Vinyl" (density: 0.0014 g/mm3)
+  color "#e8e7e0"
+  bought
+  // every number below is an inch, measured from the photos of the brick house; x runs east from the garage, y to the back, z up from the floor
+  let k = 25.4
+  sketch pot_1_shape on xy(0 * k) {
+    s0 = circle(d: 13 * k, center: [642 * k, -46 * k])
+  }
+  pot_1 = extrude(pot_1_shape, 13 * k)
+  sketch pot_2_shape on xy(0 * k) {
+    s0 = circle(d: 13 * k, center: [752 * k, -46 * k])
+  }
+  pot_2 = extrude(pot_2_shape, 13 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

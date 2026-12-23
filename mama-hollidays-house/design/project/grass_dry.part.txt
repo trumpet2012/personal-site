@@ -1,0 +1,9 @@
+partdown 2
+part "Worn, dry grass" {
+  material "Soil" (density: 0.0015 g/mm3)
+  color "#76804e"
+  bought
+  // worn and browner patches like those in the footage, their exact outlines are estimates
+  shape = import("grass_dry.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

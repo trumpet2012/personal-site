@@ -1,0 +1,31 @@
+partdown 2
+part "TV antenna, 1970s to 1990s" {
+  material "Aluminium" (density: 0.0027 g/mm3)
+  color "#9a9c9a"
+  made by extrude
+  or made by bend
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // thin pipe with two sets of arms; it turned with the wind or by hand, so the arms point as they did in 1976
+  pipe = tube(along: [[-28.2 * k, 213 * k, 150 * k], [-28.2 * k, 213 * k, 319 * k]], d: 1.5 * k, bend: 0)
+  sketch clamp_low_shape on xy(158 * k) {
+    s0 = rect(2.48 * k, 5.2 * k, center: [-27.96 * k, 213 * k])
+  }
+  clamp_low = extrude(clamp_low_shape, 2 * k)
+  sketch clamp_high_shape on xy(174 * k) {
+    s0 = rect(2.48 * k, 5.2 * k, center: [-27.96 * k, 213 * k])
+  }
+  clamp_high = extrude(clamp_high_shape, 2 * k)
+  upper_boom = tube(along: [[-19.2 * k, 213 * k, 318.2 * k], [-50.2 * k, 213 * k, 318.2 * k]], d: 0.9 * k, bend: 0)
+  upper_arms_1 = tube(along: [[-19.6 * k, 196 * k, 318.2 * k], [-19.6 * k, 230 * k, 318.2 * k]], d: 0.6 * k, bend: 0)
+  upper_arms_2 = tube(along: [[-35.2 * k, 199 * k, 318.2 * k], [-35.2 * k, 227 * k, 318.2 * k]], d: 0.6 * k, bend: 0)
+  upper_arms_3 = tube(along: [[-49.2 * k, 202 * k, 318.2 * k], [-49.2 * k, 224 * k, 318.2 * k]], d: 0.6 * k, bend: 0)
+  lower_boom = tube(along: [[-19.2 * k, 213 * k, 275 * k], [-50.2 * k, 213 * k, 275 * k]], d: 0.9 * k, bend: 0)
+  lower_arms_1 = tube(along: [[-19.6 * k, 196 * k, 275 * k], [-19.6 * k, 230 * k, 275 * k]], d: 0.6 * k, bend: 0)
+  lower_arms_2 = tube(along: [[-35.2 * k, 199 * k, 275 * k], [-35.2 * k, 227 * k, 275 * k]], d: 0.6 * k, bend: 0)
+  lower_arms_3 = tube(along: [[-49.2 * k, 202 * k, 275 * k], [-49.2 * k, 224 * k, 275 * k]], d: 0.6 * k, bend: 0)
+  link = tube(along: [[-19.6 * k, 213 * k, 275 * k], [-19.6 * k, 213 * k, 318.2 * k]], d: 0.7 * k, bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

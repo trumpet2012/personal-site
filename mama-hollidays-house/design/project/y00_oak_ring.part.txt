@@ -1,0 +1,173 @@
+partdown 2
+part "Brick flower ring round the oak" {
+  material "Clay brick" (density: 0.0019 g/mm3)
+  color "#985747"
+  made by "lay brick"
+  or made by cast
+  // every number below is an inch, measured from the photos of the brick house; x runs east from the garage, y to the back, z up from the floor
+  let k = 25.4
+
+  // a low round border, two courses high, as in the photos of the finished yard; its size is an estimate
+  sketch brick_1_shape on xy(-20.12 * k) {
+    s0 = polygon(scaled([[255.2, -501.7], [255.2, -490.68], [259.2, -490.68], [259.2, -501.7]], by: k))
+  }
+  brick_1 = extrude(brick_1_shape, 9 * k)
+  sketch brick_2_shape on xy(-20.26 * k) {
+    s0 = polygon(scaled([[255.18, -490.37], [253.45, -479.48], [257.4, -478.86], [259.13, -489.75]], by: k))
+  }
+  brick_2 = extrude(brick_2_shape, 9 * k)
+  sketch brick_3_shape on xy(-20.41 * k) {
+    s0 = polygon(scaled([[253.38, -479.18], [249.97, -468.7], [253.78, -467.46], [257.18, -477.95]], by: k))
+  }
+  brick_3 = extrude(brick_3_shape, 9 * k)
+  sketch brick_4_shape on xy(-20.55 * k) {
+    s0 = polygon(scaled([[249.85, -468.42], [244.85, -458.59], [248.41, -456.78], [253.42, -466.6]], by: k))
+  }
+  brick_4 = extrude(brick_4_shape, 9 * k)
+  sketch brick_5_shape on xy(-20.68 * k) {
+    s0 = polygon(scaled([[244.69, -458.33], [238.21, -449.41], [241.44, -447.06], [247.92, -455.98]], by: k))
+  }
+  brick_5 = extrude(brick_5_shape, 9 * k)
+  sketch brick_6_shape on xy(-20.8 * k) {
+    s0 = polygon(scaled([[238.01, -449.18], [230.21, -441.38], [233.04, -438.55], [240.84, -446.35]], by: k))
+  }
+  brick_6 = extrude(brick_6_shape, 9 * k)
+  sketch brick_7_shape on xy(-20.9 * k) {
+    s0 = polygon(scaled([[229.98, -441.18], [221.06, -434.7], [223.41, -431.47], [232.33, -437.95]], by: k))
+  }
+  brick_7 = extrude(brick_7_shape, 9 * k)
+  sketch brick_8_shape on xy(-20.98 * k) {
+    s0 = polygon(scaled([[220.8, -434.54], [210.98, -429.54], [212.79, -425.97], [222.61, -430.98]], by: k))
+  }
+  brick_8 = extrude(brick_8_shape, 9 * k)
+  sketch brick_9_shape on xy(-21.04 * k) {
+    s0 = polygon(scaled([[210.69, -429.42], [200.21, -426.01], [201.44, -422.21], [211.93, -425.61]], by: k))
+  }
+  brick_9 = extrude(brick_9_shape, 9 * k)
+  sketch brick_10_shape on xy(-21.08 * k) {
+    s0 = polygon(scaled([[199.91, -425.94], [189.02, -424.22], [189.64, -420.27], [200.53, -421.99]], by: k))
+  }
+  brick_10 = extrude(brick_10_shape, 9 * k)
+  sketch brick_11_shape on xy(-21.1 * k) {
+    s0 = polygon(scaled([[188.71, -424.19], [177.69, -424.19], [177.69, -420.19], [188.71, -420.19]], by: k))
+  }
+  brick_11 = extrude(brick_11_shape, 9 * k)
+  sketch brick_12_shape on xy(-21.1 * k) {
+    s0 = polygon(scaled([[177.38, -424.22], [166.49, -425.94], [165.87, -421.99], [176.75, -420.27]], by: k))
+  }
+  brick_12 = extrude(brick_12_shape, 9 * k)
+  sketch brick_13_shape on xy(-21.07 * k) {
+    s0 = polygon(scaled([[166.19, -426.01], [155.71, -429.42], [154.47, -425.61], [164.96, -422.21]], by: k))
+  }
+  brick_13 = extrude(brick_13_shape, 9 * k)
+  sketch brick_14_shape on xy(-21.03 * k) {
+    s0 = polygon(scaled([[155.42, -429.54], [145.6, -434.54], [143.78, -430.98], [153.61, -425.97]], by: k))
+  }
+  brick_14 = extrude(brick_14_shape, 9 * k)
+  sketch brick_15_shape on xy(-20.97 * k) {
+    s0 = polygon(scaled([[145.34, -434.7], [136.42, -441.18], [134.07, -437.95], [142.99, -431.47]], by: k))
+  }
+  brick_15 = extrude(brick_15_shape, 9 * k)
+  sketch brick_16_shape on xy(-20.89 * k) {
+    s0 = polygon(scaled([[136.19, -441.38], [128.39, -449.18], [125.56, -446.35], [133.36, -438.55]], by: k))
+  }
+  brick_16 = extrude(brick_16_shape, 9 * k)
+  sketch brick_17_shape on xy(-20.81 * k) {
+    s0 = polygon(scaled([[128.19, -449.41], [121.71, -458.33], [118.47, -455.98], [124.95, -447.06]], by: k))
+  }
+  brick_17 = extrude(brick_17_shape, 9 * k)
+  sketch brick_18_shape on xy(-20.71 * k) {
+    s0 = polygon(scaled([[121.55, -458.59], [116.54, -468.42], [112.98, -466.6], [117.99, -456.78]], by: k))
+  }
+  brick_18 = extrude(brick_18_shape, 9 * k)
+  sketch brick_19_shape on xy(-20.6 * k) {
+    s0 = polygon(scaled([[116.43, -468.7], [113.02, -479.18], [109.22, -477.95], [112.62, -467.46]], by: k))
+  }
+  brick_19 = extrude(brick_19_shape, 9 * k)
+  sketch brick_20_shape on xy(-20.49 * k) {
+    s0 = polygon(scaled([[112.95, -479.48], [111.22, -490.37], [107.27, -489.75], [109, -478.86]], by: k))
+  }
+  brick_20 = extrude(brick_20_shape, 9 * k)
+  sketch brick_21_shape on xy(-20.37 * k) {
+    s0 = polygon(scaled([[111.2, -490.68], [111.2, -501.7], [107.2, -501.7], [107.2, -490.68]], by: k))
+  }
+  brick_21 = extrude(brick_21_shape, 9 * k)
+  sketch brick_22_shape on xy(-20.25 * k) {
+    s0 = polygon(scaled([[111.22, -502.01], [112.95, -512.9], [109, -513.52], [107.27, -502.64]], by: k))
+  }
+  brick_22 = extrude(brick_22_shape, 9 * k)
+  sketch brick_23_shape on xy(-20.13 * k) {
+    s0 = polygon(scaled([[113.02, -513.2], [116.43, -523.68], [112.62, -524.92], [109.22, -514.43]], by: k))
+  }
+  brick_23 = extrude(brick_23_shape, 9 * k)
+  sketch brick_24_shape on xy(-20.01 * k) {
+    s0 = polygon(scaled([[116.54, -523.97], [121.55, -533.79], [117.99, -535.61], [112.98, -525.78]], by: k))
+  }
+  brick_24 = extrude(brick_24_shape, 9 * k)
+  sketch brick_25_shape on xy(-19.9 * k) {
+    s0 = polygon(scaled([[121.71, -534.05], [128.19, -542.97], [124.95, -545.32], [118.47, -536.4]], by: k))
+  }
+  brick_25 = extrude(brick_25_shape, 9 * k)
+  sketch brick_26_shape on xy(-19.79 * k) {
+    s0 = polygon(scaled([[128.39, -543.21], [136.19, -551], [133.36, -553.83], [125.56, -546.03]], by: k))
+  }
+  brick_26 = extrude(brick_26_shape, 9 * k)
+  sketch brick_27_shape on xy(-19.69 * k) {
+    s0 = polygon(scaled([[136.42, -551.2], [145.34, -557.68], [142.99, -560.92], [134.07, -554.44]], by: k))
+  }
+  brick_27 = extrude(brick_27_shape, 9 * k)
+  sketch brick_28_shape on xy(-19.6 * k) {
+    s0 = polygon(scaled([[145.6, -557.84], [155.42, -562.85], [153.61, -566.41], [143.78, -561.41]], by: k))
+  }
+  brick_28 = extrude(brick_28_shape, 9 * k)
+  sketch brick_29_shape on xy(-19.53 * k) {
+    s0 = polygon(scaled([[155.71, -562.96], [166.19, -566.37], [164.96, -570.18], [154.47, -566.77]], by: k))
+  }
+  brick_29 = extrude(brick_29_shape, 9 * k)
+  sketch brick_30_shape on xy(-19.47 * k) {
+    s0 = polygon(scaled([[166.49, -566.44], [177.38, -568.17], [176.75, -572.12], [165.87, -570.39]], by: k))
+  }
+  brick_30 = extrude(brick_30_shape, 9 * k)
+  sketch brick_31_shape on xy(-19.43 * k) {
+    s0 = polygon(scaled([[177.69, -568.19], [188.71, -568.19], [188.71, -572.19], [177.69, -572.19]], by: k))
+  }
+  brick_31 = extrude(brick_31_shape, 9 * k)
+  sketch brick_32_shape on xy(-19.41 * k) {
+    s0 = polygon(scaled([[189.02, -568.17], [199.91, -566.44], [200.53, -570.39], [189.64, -572.12]], by: k))
+  }
+  brick_32 = extrude(brick_32_shape, 9 * k)
+  sketch brick_33_shape on xy(-19.41 * k) {
+    s0 = polygon(scaled([[200.21, -566.37], [210.69, -562.96], [211.93, -566.77], [201.44, -570.18]], by: k))
+  }
+  brick_33 = extrude(brick_33_shape, 9 * k)
+  sketch brick_34_shape on xy(-19.43 * k) {
+    s0 = polygon(scaled([[210.98, -562.85], [220.8, -557.84], [222.61, -561.41], [212.79, -566.41]], by: k))
+  }
+  brick_34 = extrude(brick_34_shape, 9 * k)
+  sketch brick_35_shape on xy(-19.48 * k) {
+    s0 = polygon(scaled([[221.06, -557.68], [229.98, -551.2], [232.33, -554.44], [223.41, -560.92]], by: k))
+  }
+  brick_35 = extrude(brick_35_shape, 9 * k)
+  sketch brick_36_shape on xy(-19.54 * k) {
+    s0 = polygon(scaled([[230.21, -551], [238.01, -543.21], [240.84, -546.03], [233.04, -553.83]], by: k))
+  }
+  brick_36 = extrude(brick_36_shape, 9 * k)
+  sketch brick_37_shape on xy(-19.63 * k) {
+    s0 = polygon(scaled([[238.21, -542.97], [244.69, -534.05], [247.92, -536.4], [241.44, -545.32]], by: k))
+  }
+  brick_37 = extrude(brick_37_shape, 9 * k)
+  sketch brick_38_shape on xy(-19.73 * k) {
+    s0 = polygon(scaled([[244.85, -533.79], [249.85, -523.97], [253.42, -525.78], [248.41, -535.61]], by: k))
+  }
+  brick_38 = extrude(brick_38_shape, 9 * k)
+  sketch brick_39_shape on xy(-19.85 * k) {
+    s0 = polygon(scaled([[249.97, -523.68], [253.38, -513.2], [257.18, -514.43], [253.78, -524.92]], by: k))
+  }
+  brick_39 = extrude(brick_39_shape, 9 * k)
+  sketch brick_40_shape on xy(-19.98 * k) {
+    s0 = polygon(scaled([[253.45, -512.9], [255.18, -502.01], [259.13, -502.64], [257.4, -513.52]], by: k))
+  }
+  brick_40 = extrude(brick_40_shape, 9 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

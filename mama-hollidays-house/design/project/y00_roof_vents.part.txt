@@ -1,0 +1,16 @@
+partdown 2
+part "Roof vent pipes" {
+  material "Vinyl" (density: 0.0014 g/mm3)
+  color "#d8d8d4"
+  bought
+  // every number below is an inch, measured from the photos of the brick house; x runs east from the garage, y to the back, z up from the floor
+  let k = 25.4
+
+  // one pipe shows on the back slope
+  sketch pipe_shape on xy(148.78 * k) {
+    s0 = circle(d: 3 * k, center: [470 * k, 300 * k])
+  }
+  pipe = extrude(pipe_shape, 13 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

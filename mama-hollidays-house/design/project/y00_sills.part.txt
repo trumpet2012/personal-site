@@ -1,0 +1,67 @@
+partdown 2
+part "Brick window sills" {
+  material "Clay brick" (density: 0.0019 g/mm3)
+  color "#8f4d3f"
+  made by "lay brick"
+  or made by cast
+  // every number below is an inch, measured from the photos of the brick house; x runs east from the garage, y to the back, z up from the floor
+  let k = 25.4
+  sketch front_1_shape on xy(11.6 * k) {
+    s0 = rect(33.5 * k, 1.9 * k, center: [672.25 * k, -1.05 * k])
+  }
+  front_1 = extrude(front_1_shape, 3.1 * k)
+  sketch front_2_shape on xy(11.6 * k) {
+    s0 = rect(33 * k, 1.9 * k, center: [768.5 * k, -1.05 * k])
+  }
+  front_2 = extrude(front_2_shape, 3.1 * k)
+  sketch front_3_shape on xy(11.6 * k) {
+    s0 = rect(33.5 * k, 1.9 * k, center: [871.75 * k, -1.05 * k])
+  }
+  front_3 = extrude(front_3_shape, 3.1 * k)
+  sketch front_4_shape on xy(11.6 * k) {
+    s0 = rect(32.5 * k, 1.9 * k, center: [1029.75 * k, -1.05 * k])
+  }
+  front_4 = extrude(front_4_shape, 3.1 * k)
+  sketch kitchen_1_shape on xy(47.1 * k) {
+    s0 = rect(63 * k, 1.9 * k, center: [420 * k, -71.05 * k])
+  }
+  kitchen_1 = extrude(kitchen_1_shape, 3.1 * k)
+  sketch garage_1_shape on xy(11.1 * k) {
+    s0 = rect(32.5 * k, 1.9 * k, center: [102.25 * k, -98.05 * k])
+  }
+  garage_1 = extrude(garage_1_shape, 3.1 * k)
+  sketch garage_2_shape on xy(11.1 * k) {
+    s0 = rect(32.5 * k, 1.9 * k, center: [205.75 * k, -98.05 * k])
+  }
+  garage_2 = extrude(garage_2_shape, 3.1 * k)
+  sketch back_1_shape on xy(24.1 * k) {
+    s0 = rect(35.5 * k, 1.9 * k, center: [981.75 * k, 389.05 * k])
+  }
+  back_1 = extrude(back_1_shape, 3.1 * k)
+  sketch back_2_shape on xy(24.1 * k) {
+    s0 = rect(34.5 * k, 1.9 * k, center: [884.25 * k, 389.05 * k])
+  }
+  back_2 = extrude(back_2_shape, 3.1 * k)
+  sketch back_3_shape on xy(10.1 * k) {
+    s0 = rect(32.5 * k, 1.9 * k, center: [740.75 * k, 389.05 * k])
+  }
+  back_3 = extrude(back_3_shape, 3.1 * k)
+  sketch back_4_shape on xy(10.1 * k) {
+    s0 = rect(33.5 * k, 1.9 * k, center: [636.75 * k, 389.05 * k])
+  }
+  back_4 = extrude(back_4_shape, 3.1 * k)
+  sketch back_5_shape on xy(10.1 * k) {
+    s0 = rect(33 * k, 1.9 * k, center: [485.5 * k, 389.05 * k])
+  }
+  back_5 = extrude(back_5_shape, 3.1 * k)
+  sketch garage_back_1_shape on xy(4.6 * k) {
+    s0 = rect(33 * k, 1.9 * k, center: [129 * k, 209.05 * k])
+  }
+  garage_back_1 = extrude(garage_back_1_shape, 3.1 * k)
+  sketch corner_1_shape on xy(39.6 * k) {
+    s0 = rect(34 * k, 1.9 * k, center: [341 * k, 275.55 * k])
+  }
+  corner_1 = extrude(corner_1_shape, 3.1 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

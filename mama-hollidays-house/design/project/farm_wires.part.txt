@@ -1,0 +1,14 @@
+partdown 2
+part "Power line across the farm" {
+  material "Aluminium" (density: 0.0027 g/mm3)
+  color "#3a3a3a"
+  made by draw
+  or made by extrude
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // hangs between the two poles, then to the far bin
+  span = tube(along: [[-765 * k, -525 * k, 272.83 * k], [-1116.05 * k, -407.7 * k, 265.09 * k], [-1446.45 * k, -297.3 * k, 262.98 * k], [-1797.5 * k, -180 * k, 266.24 * k], [-2148.55 * k, -62.7 * k, 275.17 * k], [-2478.95 * k, 47.7 * k, 288.74 * k], [-2830 * k, 165 * k, 308.66 * k]], d: 0.5 * k, bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

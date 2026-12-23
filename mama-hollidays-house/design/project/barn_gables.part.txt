@@ -1,0 +1,21 @@
+partdown 2
+part "White boards in the barn gables" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#dfe0da"
+  made by form
+  or made by bend
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // the white panel at the top of each open end
+  sketch gable_east_shape on yz(-741 * k) {
+    s0 = polygon(scaled([[66, 94.31], [177, 122.44], [288, 94.31]], by: k))
+  }
+  gable_east = extrude(gable_east_shape, 1.2 * k)
+  sketch gable_west_shape on yz(-1194.2 * k) {
+    s0 = polygon(scaled([[66, 94.31], [177, 122.44], [288, 94.31]], by: k))
+  }
+  gable_west = extrude(gable_west_shape, 1.2 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

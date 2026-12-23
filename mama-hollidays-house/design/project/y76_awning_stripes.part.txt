@@ -1,0 +1,27 @@
+partdown 2
+part "Green blocks on the awning edge, 1976" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#4f6b58"
+  made by form then coat
+  or made by bend
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // spaced as the two photos show
+  sketch west_blocks_shape on xy(100.9 * k) {
+    s0 = rect(0.29 * k, 11 * k, center: [-62.2 * k, 410.5 * k])
+    s1 = rect(0.29 * k, 11.5 * k, center: [-62.2 * k, 345.25 * k])
+    s2 = rect(0.29 * k, 10.5 * k, center: [-62.2 * k, 308.75 * k])
+    s3 = rect(0.29 * k, 8 * k, center: [-62.2 * k, 274 * k])
+    s4 = rect(0.29 * k, 7.5 * k, center: [-62.2 * k, 246.25 * k])
+  }
+  west_blocks = extrude(west_blocks_shape, 7.4 * k)
+  sketch north_blocks_shape on xz(-436.35 * k) {
+    s0 = polygon(scaled([[128.6, 113.45], [154, 114.13], [154, 106.73], [128.6, 106.05]], by: k))
+    s1 = polygon(scaled([[36, 110.95], [62, 111.65], [62, 104.25], [36, 103.55]], by: k))
+    s2 = polygon(scaled([[-48, 108.68], [-31, 109.14], [-31, 101.74], [-48, 101.28]], by: k))
+  }
+  north_blocks = extrude(north_blocks_shape, 0.3 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

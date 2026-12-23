@@ -1,0 +1,9 @@
+partdown 2
+part "Vine on the trellis, 1950s-60s" {
+  material "Leaves" (density: 0.0003 g/mm3)
+  color "#4a6240"
+  bought
+  // rough
+  shape = import("y50_vine.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

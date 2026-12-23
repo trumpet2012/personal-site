@@ -1,0 +1,15 @@
+partdown 2
+part "Green trailer wheel centers" {
+  material "Galvanized steel" (density: 0.00785 g/mm3)
+  color "#d9a63a"
+  made by form
+  or made by cast
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  hub_1 = tube(along: [[918.87 * k, -342.4 * k, 17.89 * k], [918.51 * k, -342.74 * k, 17.89 * k]], d: 15.2 * k, bend: 0)
+  hub_2 = tube(along: [[973.1 * k, -290.02 * k, 17.89 * k], [973.46 * k, -289.67 * k, 17.89 * k]], d: 15.2 * k, bend: 0)
+  hub_3 = tube(along: [[1020.29 * k, -447.42 * k, 17.89 * k], [1019.93 * k, -447.77 * k, 17.89 * k]], d: 15.2 * k, bend: 0)
+  hub_4 = tube(along: [[1074.52 * k, -395.04 * k, 17.89 * k], [1074.88 * k, -394.7 * k, 17.89 * k]], d: 15.2 * k, bend: 0)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

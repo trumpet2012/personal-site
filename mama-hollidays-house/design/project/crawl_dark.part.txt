@@ -1,0 +1,21 @@
+partdown 2
+part "Dark space under the house" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#2a2c29"
+  made by saw
+  or made by cut
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // why: every photo shows it unlit under the floor, so thin dark sheets stand a little behind the piers; not part of the house
+  sketch sheets_shape on xy(5 * k) {
+    s0 = polygon(scaled([[4.8, 17.8], [441.8, 17.8], [441.8, 145.5], [422, 145.5], [422, 188], [433.6, 188], [433.6, 505.8], [192.6, 505.8], [192.6, 235.6], [4.8, 235.6]], by: k)) - polygon(scaled([[5.5, 18.5], [441.1, 18.5], [441.1, 144.8], [421.3, 144.8], [421.3, 188.7], [432.9, 188.7], [432.9, 505.1], [193.3, 505.1], [193.3, 234.9], [5.5, 234.9]], by: k))
+  }
+  sheets = extrude(sheets_shape, 24.7 * k)
+  sketch under_porch_end_shape on xy(5 * k) {
+    s0 = rect(0.6 * k, 60.8 * k, center: [14.5 * k, -29.6 * k])
+  }
+  under_porch_end = extrude(under_porch_end_shape, 24.8 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

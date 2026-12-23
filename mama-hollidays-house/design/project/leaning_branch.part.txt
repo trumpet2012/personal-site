@@ -1,0 +1,12 @@
+partdown 2
+part "Branch leaning by the back steps" {
+  material "Green oak" (density: 0.001 g/mm3)
+  color "#6f665b"
+  made by carve
+  or made by cut
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+  branch = tube(along: [[131 * k, 338 * k, 9.5 * k], [145 * k, 347 * k, 29 * k], [162 * k, 355.2 * k, 50.5 * k]], d: 2.2 * k, bend: 20 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

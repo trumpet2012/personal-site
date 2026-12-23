@@ -1,0 +1,83 @@
+partdown 2
+part "White corner boards and friezes" {
+  material "Pine" (density: 0.00045 g/mm3)
+  color "#eff0ec"
+  made by saw then "nail" then coat
+  or made by cnc_router
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // corner boards, lying on the ends of the clapboards
+  sketch corner_shed_shape on xy(30 * k) {
+    s0 = rect(0.83 * k, 6.3 * k, center: [-1.39 * k, 236.65 * k])
+    s1 = rect(4.47 * k, 0.83 * k, center: [1.27 * k, 239.38 * k])
+  }
+  corner_shed = extrude(corner_shed_shape, 89.6 * k)
+  sketch corner_porch_shape on xy(45 * k) {
+    s0 = rect(0.83 * k, 4.9 * k, center: [-1.39 * k, 1.15 * k])
+    s1 = rect(0.83 * k, 4.9 * k, center: [457.38 * k, 1.15 * k])
+  }
+  corner_porch = extrude(corner_porch_shape, 76 * k)
+  sketch corner_entry_shape on xy(31.5 * k) {
+    s0 = rect(0.83 * k, 6.3 * k, center: [188.62 * k, 506.65 * k])
+    s1 = rect(4.47 * k, 0.83 * k, center: [191.26 * k, 509.38 * k])
+  }
+  corner_entry = extrude(corner_entry_shape, 86 * k)
+  sketch entry_post_shape on xy(33 * k) {
+    s0 = rect(0.83 * k, 7 * k, center: [188.62 * k, 426.5 * k])
+  }
+  entry_post = extrude(entry_post_shape, 85 * k)
+  sketch entry_seam_shape on xy(34.5 * k) {
+    s0 = rect(0.83 * k, 2 * k, center: [188.62 * k, 301.6 * k])
+  }
+  entry_seam = extrude(entry_seam_shape, 31.5 * k)
+  sketch corner_joint_shape on xy(45 * k) {
+    s0 = rect(4.4 * k, 0.18 * k, center: [274 * k, 509.06 * k])
+  }
+  corner_joint = extrude(corner_joint_shape, 110 * k)
+  sketch corner_wing_shape on xy(33.5 * k) {
+    s0 = rect(0.83 * k, 6.3 * k, center: [437.38 * k, 506.65 * k])
+    s1 = rect(4.47 * k, 0.83 * k, center: [434.74 * k, 509.38 * k])
+  }
+  corner_wing = extrude(corner_wing_shape, 138 * k)
+  sketch corner_wing_back_shape on xy(33.5 * k) {
+    s0 = rect(0.83 * k, 3.55 * k, center: [437.38 * k, 174.82 * k])
+  }
+  corner_wing_back = extrude(corner_wing_back_shape, 131.5 * k)
+  sketch corner_east_shape on xy(31.5 * k) {
+    s0 = rect(0.83 * k, 4.55 * k, center: [457.38 * k, 171.68 * k])
+  }
+  corner_east = extrude(corner_east_shape, 135.5 * k)
+
+  // old corner board left in the shed wall where the room was once extended
+  sketch old_corner_shape on xy(40 * k) {
+    s0 = rect(4 * k, 0.83 * k, center: [168.5 * k, 239.38 * k])
+  }
+  old_corner = extrude(old_corner_shape, 79 * k)
+
+  // white boards between the upper and lower roofs
+  sketch frieze_back_shape on xy(156.5 * k) {
+    s0 = rect(265 * k, 2 * k, center: [137.5 * k, 175 * k])
+  }
+  frieze_back = extrude(frieze_back_shape, 6.7 * k)
+  sketch frieze_wing_shape on xy(160.5 * k) {
+    s0 = rect(2 * k, 322.5 * k, center: [272 * k, 346.25 * k])
+  }
+  frieze_wing = extrude(frieze_wing_shape, 7.5 * k)
+
+  // shelf under the back windows and the plain boards below the east door
+  sketch shelf_shape on xy(64.2 * k) {
+    s0 = rect(5.54 * k, 61.5 * k, center: [186.27 * k, 332.75 * k])
+  }
+  shelf = extrude(shelf_shape, 1.35 * k)
+  sketch door_patch_shape on xy(35.5 * k) {
+    s0 = rect(1.23 * k, 41 * k, center: [437.59 * k, 400 * k])
+  }
+  door_patch = extrude(door_patch_shape, 2.9 * k)
+  sketch door_patch_top_shape on xy(38.8 * k) {
+    s0 = rect(0.83 * k, 36.5 * k, center: [437.38 * k, 402.25 * k])
+  }
+  door_patch_top = extrude(door_patch_top_shape, 8 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

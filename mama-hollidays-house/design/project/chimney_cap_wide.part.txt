@@ -1,0 +1,23 @@
+partdown 2
+part "Weathered chimney top, east" {
+  material "Clay brick" (density: 0.0019 g/mm3)
+  color "#7b4a3d"
+  made by "lay brick"
+  or made by cast
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // the top courses stick out a little
+  sketch cap_shape on xy(282.05 * k) {
+    s0 = rect(14.4 * k, 23 * k, center: [-7.2 * k, 84 * k])
+  }
+  cap = extrude(cap_shape, 9.35 * k)
+  sketch course_lines_shape on yz(-14.4 * k) {
+    s0 = rect(24 * k, 0.3 * k, center: [84 * k, 284.22 * k])
+    s1 = rect(24 * k, 0.3 * k, center: [84 * k, 286.54 * k])
+    s2 = rect(24 * k, 0.3 * k, center: [84 * k, 288.86 * k])
+  }
+  course_lines = cut(course_lines_shape, depth: 0.5 * k, both: true)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

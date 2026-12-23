@@ -1,0 +1,9 @@
+partdown 2
+part "Oak trunk and limbs" {
+  material "Green oak" (density: 0.001 g/mm3)
+  color "#8b8273"
+  bought
+  // one skin; limbs traced from a bare winter photo of the front, trunk from the 1998 front photo, depth toward and away from the house estimated
+  shape = import("oak_wood.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

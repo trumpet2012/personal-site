@@ -1,0 +1,289 @@
+partdown 2
+part "Whitewashed stone borders, 1950s-60s" {
+  material "Clay brick" (density: 0.0019 g/mm3)
+  color "#dcd9d0"
+  made by "lay brick"
+  or made by cast
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // low rows of whitewashed stone along the front yard and round the oak, with taller blocks at the gap; the yard rows come from the photo, the ring round the oak is partly hidden
+  sketch stone_1_shape on xy(21.53 * k) {
+    s0 = polygon(scaled([[4.18, -359.03], [11.01, -359.26], [11.15, -355.19], [4.32, -354.96]], by: k))
+  }
+  stone_1 = extrude(stone_1_shape, 5.81 * k)
+  sketch stone_2_shape on xy(21.46 * k) {
+    s0 = polygon(scaled([[11.48, -359.58], [18.31, -359.88], [18.52, -355.08], [11.69, -354.79]], by: k))
+  }
+  stone_2 = extrude(stone_2_shape, 6.99 * k)
+  sketch stone_3_shape on xy(21.38 * k) {
+    s0 = polygon(scaled([[18.77, -359.58], [25.59, -360.03], [25.89, -355.53], [19.07, -355.08]], by: k))
+  }
+  stone_3 = extrude(stone_3_shape, 5.77 * k)
+  sketch stone_4_shape on xy(21.29 * k) {
+    s0 = polygon(scaled([[26.26, -359.82], [33.1, -359.77], [33.07, -355.74], [26.24, -355.78]], by: k))
+  }
+  stone_4 = extrude(stone_4_shape, 6.93 * k)
+  sketch stone_5_shape on xy(21.2 * k) {
+    s0 = polygon(scaled([[33.44, -359.64], [40.25, -360.19], [40.56, -356.36], [33.75, -355.81]], by: k))
+  }
+  stone_5 = extrude(stone_5_shape, 6.46 * k)
+  sketch stone_6_shape on xy(21.11 * k) {
+    s0 = polygon(scaled([[40.85, -360.36], [47.68, -360.56], [47.82, -356.09], [40.98, -355.88]], by: k))
+  }
+  stone_6 = extrude(stone_6_shape, 6.11 * k)
+  sketch stone_7_shape on xy(21.02 * k) {
+    s0 = polygon(scaled([[48.27, -360.76], [55.11, -360.7], [55.06, -356.12], [48.23, -356.19]], by: k))
+  }
+  stone_7 = extrude(stone_7_shape, 6.43 * k)
+  sketch stone_8_shape on xy(20.92 * k) {
+    s0 = polygon(scaled([[55.44, -360.49], [62.26, -360.98], [62.56, -356.85], [55.74, -356.35]], by: k))
+  }
+  stone_8 = extrude(stone_8_shape, 5.72 * k)
+  sketch stone_9_shape on xy(20.82 * k) {
+    s0 = polygon(scaled([[62.86, -361], [69.7, -361.17], [69.81, -356.78], [62.97, -356.61]], by: k))
+  }
+  stone_9 = extrude(stone_9_shape, 6.81 * k)
+  sketch stone_10_shape on xy(20.71 * k) {
+    s0 = polygon(scaled([[70.36, -361.13], [77.65, -360.77], [77.44, -356.57], [70.15, -356.93]], by: k))
+  }
+  stone_10 = extrude(stone_10_shape, 6.23 * k)
+  sketch stone_11_shape on xy(20.6 * k) {
+    s0 = polygon(scaled([[78.03, -360.71], [85.34, -360.76], [85.37, -356.39], [78.06, -356.34]], by: k))
+  }
+  stone_11 = extrude(stone_11_shape, 6.98 * k)
+  sketch stone_12_shape on xy(20.48 * k) {
+    s0 = polygon(scaled([[85.91, -360.65], [93.21, -360.45], [93.09, -355.85], [85.79, -356.05]], by: k))
+  }
+  stone_12 = extrude(stone_12_shape, 5.63 * k)
+  sketch stone_13_shape on xy(20.36 * k) {
+    s0 = polygon(scaled([[93.78, -360.28], [101.07, -359.85], [100.82, -355.62], [93.53, -356.05]], by: k))
+  }
+  stone_13 = extrude(stone_13_shape, 6.06 * k)
+  sketch stone_14_shape on xy(20.24 * k) {
+    s0 = polygon(scaled([[101.52, -359.89], [108.82, -359.65], [108.68, -355.41], [101.38, -355.65]], by: k))
+  }
+  stone_14 = extrude(stone_14_shape, 5.9 * k)
+  sketch stone_15_shape on xy(19.92 * k) {
+    s0 = polygon(scaled([[120.96, -353.56], [123.62, -347.29], [120.04, -345.77], [117.38, -352.04]], by: k))
+  }
+  stone_15 = extrude(stone_15_shape, 6.05 * k)
+  sketch stone_16_shape on xy(19.8 * k) {
+    s0 = polygon(scaled([[123.75, -346.92], [126.75, -340.81], [123.25, -339.08], [120.25, -345.19]], by: k))
+  }
+  stone_16 = extrude(stone_16_shape, 6.48 * k)
+  sketch stone_17_shape on xy(19.67 * k) {
+    s0 = polygon(scaled([[126.74, -340.23], [129.7, -334.1], [126.26, -332.44], [123.3, -338.57]], by: k))
+  }
+  stone_17 = extrude(stone_17_shape, 6.7 * k)
+  sketch stone_18_shape on xy(19.31 * k) {
+    s0 = polygon(scaled([[164.25, -359.15], [171.55, -359.16], [171.55, -354.55], [164.25, -354.54]], by: k))
+  }
+  stone_18 = extrude(stone_18_shape, 6.69 * k)
+  sketch stone_19_shape on xy(19.2 * k) {
+    s0 = polygon(scaled([[172.14, -358.95], [179.44, -358.66], [179.26, -354.15], [171.96, -354.44]], by: k))
+  }
+  stone_19 = extrude(stone_19_shape, 6.3 * k)
+  sketch stone_20_shape on xy(19.09 * k) {
+    s0 = polygon(scaled([[180.04, -358.81], [187.32, -358.22], [186.96, -353.69], [179.68, -354.28]], by: k))
+  }
+  stone_20 = extrude(stone_20_shape, 5.95 * k)
+  sketch stone_21_shape on xy(18.98 * k) {
+    s0 = polygon(scaled([[187.75, -358.14], [195.04, -357.79], [194.85, -353.76], [187.56, -354.11]], by: k))
+  }
+  stone_21 = extrude(stone_21_shape, 6.2 * k)
+  sketch stone_22_shape on xy(18.87 * k) {
+    s0 = polygon(scaled([[195.59, -357.99], [202.88, -357.51], [202.61, -353.31], [195.32, -353.79]], by: k))
+  }
+  stone_22 = extrude(stone_22_shape, 6.95 * k)
+  sketch stone_23_shape on xy(18.77 * k) {
+    s0 = polygon(scaled([[203.31, -357.78], [210.61, -357.58], [210.49, -352.92], [203.19, -353.12]], by: k))
+  }
+  stone_23 = extrude(stone_23_shape, 6.12 * k)
+  sketch stone_24_shape on xy(18.66 * k) {
+    s0 = polygon(scaled([[211.2, -357.51], [218.49, -357.05], [218.2, -352.59], [210.91, -353.05]], by: k))
+  }
+  stone_24 = extrude(stone_24_shape, 6.12 * k)
+  sketch stone_25_shape on xy(18.56 * k) {
+    s0 = polygon(scaled([[218.84, -357.07], [226.15, -357.08], [226.16, -352.43], [218.85, -352.42]], by: k))
+  }
+  stone_25 = extrude(stone_25_shape, 5.84 * k)
+  sketch stone_26_shape on xy(18.46 * k) {
+    s0 = polygon(scaled([[226.68, -356.44], [233.99, -356.31], [233.92, -352.46], [226.61, -352.59]], by: k))
+  }
+  stone_26 = extrude(stone_26_shape, 5.96 * k)
+  sketch stone_27_shape on xy(18.36 * k) {
+    s0 = polygon(scaled([[234.56, -356.34], [241.86, -355.93], [241.64, -351.96], [234.34, -352.37]], by: k))
+  }
+  stone_27 = extrude(stone_27_shape, 6.97 * k)
+  sketch stone_28_shape on xy(21.34 * k) {
+    s0 = polygon(scaled([[14.38, -347.25], [12.84, -339.74], [8.15, -340.71], [9.7, -348.22]], by: k))
+  }
+  stone_28 = extrude(stone_28_shape, 6.93 * k)
+  sketch stone_29_shape on xy(21.24 * k) {
+    s0 = polygon(scaled([[12.33, -339.4], [11.02, -331.84], [7.26, -332.5], [8.58, -340.05]], by: k))
+  }
+  stone_29 = extrude(stone_29_shape, 6.45 * k)
+  sketch stone_30_shape on xy(21.15 * k) {
+    s0 = polygon(scaled([[10.56, -330.85], [6.84, -323.88], [3.3, -325.76], [7.03, -332.74]], by: k))
+  }
+  stone_30 = extrude(stone_30_shape, 5.69 * k)
+  sketch stone_31_shape on xy(21.07 * k) {
+    s0 = polygon(scaled([[6.52, -323.44], [2.67, -316.53], [-1.18, -318.68], [2.67, -325.59]], by: k))
+  }
+  stone_31 = extrude(stone_31_shape, 6.14 * k)
+  sketch stone_32_shape on xy(20.99 * k) {
+    s0 = polygon(scaled([[1.68, -315.83], [-4.42, -310.23], [-7.23, -313.29], [-1.13, -318.89]], by: k))
+  }
+  stone_32 = extrude(stone_32_shape, 6.95 * k)
+  sketch stone_33_shape on xy(20.93 * k) {
+    s0 = polygon(scaled([[-4.88, -309.97], [-11.02, -304.41], [-13.95, -307.64], [-7.81, -313.2]], by: k))
+  }
+  stone_33 = extrude(stone_33_shape, 5.8 * k)
+  sketch stone_34_shape on xy(20.88 * k) {
+    s0 = polygon(scaled([[-12.18, -303.91], [-20.19, -300.66], [-21.65, -304.26], [-13.64, -307.51]], by: k))
+  }
+  stone_34 = extrude(stone_34_shape, 5.79 * k)
+  sketch stone_35_shape on xy(20.84 * k) {
+    s0 = polygon(scaled([[-20.41, -300.23], [-28.21, -296.5], [-30.15, -300.56], [-22.35, -304.28]], by: k))
+  }
+  stone_35 = extrude(stone_35_shape, 6.38 * k)
+  sketch stone_36_shape on xy(20.82 * k) {
+    s0 = polygon(scaled([[-29.48, -296.23], [-38.29, -295.36], [-38.71, -299.59], [-29.89, -300.46]], by: k))
+  }
+  stone_36 = extrude(stone_36_shape, 5.69 * k)
+  sketch stone_37_shape on xy(20.8 * k) {
+    s0 = polygon(scaled([[-38.73, -294.8], [-47.55, -293.93], [-48, -298.47], [-39.18, -299.34]], by: k))
+  }
+  stone_37 = extrude(stone_37_shape, 6.59 * k)
+  sketch stone_38_shape on xy(20.8 * k) {
+    s0 = polygon(scaled([[-48.44, -293.9], [-57.26, -294.71], [-56.83, -299.38], [-48.01, -298.56]], by: k))
+  }
+  stone_38 = extrude(stone_38_shape, 6.14 * k)
+  sketch stone_39_shape on xy(20.8 * k) {
+    s0 = polygon(scaled([[-57.79, -295.12], [-66.58, -296.22], [-66.02, -300.7], [-57.23, -299.6]], by: k))
+  }
+  stone_39 = extrude(stone_39_shape, 5.84 * k)
+  sketch stone_40_shape on xy(20.82 * k) {
+    s0 = polygon(scaled([[-67.71, -296.51], [-75.62, -299.99], [-73.73, -304.28], [-65.82, -300.79]], by: k))
+  }
+  stone_40 = extrude(stone_40_shape, 6.68 * k)
+  sketch stone_41_shape on xy(20.84 * k) {
+    s0 = polygon(scaled([[-75.76, -300.71], [-83.82, -303.82], [-82.42, -307.46], [-74.35, -304.35]], by: k))
+  }
+  stone_41 = extrude(stone_41_shape, 6.29 * k)
+  sketch stone_42_shape on xy(20.87 * k) {
+    s0 = polygon(scaled([[-84.84, -304.47], [-91.14, -309.85], [-88.33, -313.14], [-82.03, -307.76]], by: k))
+  }
+  stone_42 = extrude(stone_42_shape, 5.67 * k)
+  sketch stone_43_shape on xy(20.92 * k) {
+    s0 = polygon(scaled([[-91.72, -310.11], [-97.76, -315.78], [-94.72, -319.01], [-88.69, -313.34]], by: k))
+  }
+  stone_43 = extrude(stone_43_shape, 5.84 * k)
+  sketch stone_44_shape on xy(20.97 * k) {
+    s0 = polygon(scaled([[-98.46, -316.49], [-102.73, -323.15], [-98.88, -325.62], [-94.61, -318.97]], by: k))
+  }
+  stone_44 = extrude(stone_44_shape, 5.72 * k)
+  sketch stone_45_shape on xy(21.03 * k) {
+    s0 = polygon(scaled([[-102.61, -323.93], [-106.56, -330.78], [-103.25, -332.69], [-99.31, -325.83]], by: k))
+  }
+  stone_45 = extrude(stone_45_shape, 5.91 * k)
+  sketch stone_46_shape on xy(21.1 * k) {
+    s0 = polygon(scaled([[-107.04, -331.74], [-108.71, -339.23], [-104.55, -340.15], [-102.89, -332.67]], by: k))
+  }
+  stone_46 = extrude(stone_46_shape, 5.85 * k)
+  sketch stone_47_shape on xy(21.18 * k) {
+    s0 = polygon(scaled([[-108.67, -339.85], [-109.99, -347.4], [-105.86, -348.12], [-104.54, -340.57]], by: k))
+  }
+  stone_47 = extrude(stone_47_shape, 6.38 * k)
+  sketch stone_48_shape on xy(21.26 * k) {
+    s0 = polygon(scaled([[-110.19, -348.74], [-108.52, -356.23], [-104.34, -355.29], [-106.01, -347.81]], by: k))
+  }
+  stone_48 = extrude(stone_48_shape, 5.84 * k)
+  sketch stone_49_shape on xy(21.35 * k) {
+    s0 = polygon(scaled([[-108.52, -356.59], [-107.36, -364.17], [-103.08, -363.52], [-104.23, -355.94]], by: k))
+  }
+  stone_49 = extrude(stone_49_shape, 6.93 * k)
+  sketch stone_50_shape on xy(21.44 * k) {
+    s0 = polygon(scaled([[-106.46, -365.08], [-102.79, -372.08], [-99.4, -370.31], [-103.07, -363.3]], by: k))
+  }
+  stone_50 = extrude(stone_50_shape, 6.92 * k)
+  sketch stone_51_shape on xy(21.54 * k) {
+    s0 = polygon(scaled([[-102.6, -372.55], [-98.88, -379.53], [-94.74, -377.33], [-98.46, -370.35]], by: k))
+  }
+  stone_51 = extrude(stone_51_shape, 6.99 * k)
+  sketch stone_52_shape on xy(21.63 * k) {
+    s0 = polygon(scaled([[-97.77, -380.38], [-91.49, -385.78], [-88.67, -382.5], [-94.95, -377.1]], by: k))
+  }
+  stone_52 = extrude(stone_52_shape, 6.36 * k)
+  sketch stone_53_shape on xy(21.72 * k) {
+    s0 = polygon(scaled([[-91.21, -386.04], [-85.22, -391.76], [-81.96, -388.35], [-87.95, -382.63]], by: k))
+  }
+  stone_53 = extrude(stone_53_shape, 6.35 * k)
+  sketch stone_54_shape on xy(21.8 * k) {
+    s0 = polygon(scaled([[-83.94, -392], [-76.19, -395.82], [-74.23, -391.83], [-81.98, -388.01]], by: k))
+  }
+  stone_54 = extrude(stone_54_shape, 5.69 * k)
+  sketch stone_55_shape on xy(21.87 * k) {
+    s0 = polygon(scaled([[-75.5, -395.74], [-67.6, -399.23], [-65.94, -395.48], [-73.85, -391.99]], by: k))
+  }
+  stone_55 = extrude(stone_55_shape, 6.36 * k)
+  sketch stone_56_shape on xy(21.92 * k) {
+    s0 = polygon(scaled([[-66.53, -399.92], [-57.71, -400.76], [-57.28, -396.26], [-66.1, -395.42]], by: k))
+  }
+  stone_56 = extrude(stone_56_shape, 6.61 * k)
+  sketch stone_57_shape on xy(21.96 * k) {
+    s0 = polygon(scaled([[-57.34, -400.95], [-48.58, -402.23], [-47.93, -397.77], [-56.69, -396.5]], by: k))
+  }
+  stone_57 = extrude(stone_57_shape, 5.74 * k)
+  sketch stone_58_shape on xy(21.98 * k) {
+    s0 = polygon(scaled([[-47.49, -402.05], [-38.7, -400.93], [-39.24, -396.68], [-48.03, -397.79]], by: k))
+  }
+  stone_58 = extrude(stone_58_shape, 6.23 * k)
+  sketch stone_59_shape on xy(21.98 * k) {
+    s0 = polygon(scaled([[-38.18, -400.66], [-29.43, -399.33], [-30, -395.52], [-38.76, -396.85]], by: k))
+  }
+  stone_59 = extrude(stone_59_shape, 6.49 * k)
+  sketch stone_60_shape on xy(21.96 * k) {
+    s0 = polygon(scaled([[-28.53, -399.13], [-20.49, -395.97], [-22.02, -392.08], [-30.06, -395.25]], by: k))
+  }
+  stone_60 = extrude(stone_60_shape, 6.44 * k)
+  sketch stone_61_shape on xy(21.93 * k) {
+    s0 = polygon(scaled([[-20.02, -395.53], [-12.15, -391.98], [-13.8, -388.3], [-21.68, -391.86]], by: k))
+  }
+  stone_61 = extrude(stone_61_shape, 6.83 * k)
+  sketch stone_62_shape on xy(21.87 * k) {
+    s0 = polygon(scaled([[-11.2, -391.56], [-4.77, -386.34], [-7.62, -382.83], [-14.06, -388.04]], by: k))
+  }
+  stone_62 = extrude(stone_62_shape, 6.75 * k)
+  sketch stone_63_shape on xy(21.81 * k) {
+    s0 = polygon(scaled([[-4.33, -385.94], [1.87, -380.44], [-1.23, -376.94], [-7.43, -382.44]], by: k))
+  }
+  stone_63 = extrude(stone_63_shape, 6.47 * k)
+  sketch stone_64_shape on xy(21.73 * k) {
+    s0 = polygon(scaled([[2.77, -379.46], [6.46, -372.47], [2.57, -370.42], [-1.12, -377.41]], by: k))
+  }
+  stone_64 = extrude(stone_64_shape, 5.65 * k)
+  sketch stone_65_shape on xy(21.63 * k) {
+    s0 = polygon(scaled([[6.66, -372.23], [10.96, -365.6], [7.21, -363.16], [2.9, -369.79]], by: k))
+  }
+  stone_65 = extrude(stone_65_shape, 6.46 * k)
+  sketch stone_66_shape on xy(21.54 * k) {
+    s0 = polygon(scaled([[11.03, -364.16], [12.37, -356.61], [8.56, -355.94], [7.22, -363.49]], by: k))
+  }
+  stone_66 = extrude(stone_66_shape, 6.17 * k)
+  sketch stone_67_shape on xy(21.44 * k) {
+    s0 = polygon(scaled([[12.79, -356.17], [14.09, -348.61], [9.74, -347.87], [8.44, -355.42]], by: k))
+  }
+  stone_67 = extrude(stone_67_shape, 5.86 * k)
+  sketch block_1_shape on xy(20.11 * k) {
+    s0 = rect(8 * k, 6.8 * k, center: [113.5 * k, -357.5 * k])
+  }
+  block_1 = extrude(block_1_shape, 10.6 * k)
+  sketch block_2_shape on xy(19.44 * k) {
+    s0 = rect(8 * k, 6.8 * k, center: [159.5 * k, -357 * k])
+  }
+  block_2 = extrude(block_2_shape, 10.6 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

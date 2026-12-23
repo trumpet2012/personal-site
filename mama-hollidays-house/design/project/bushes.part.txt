@@ -1,0 +1,9 @@
+partdown 2
+part "Bushes" {
+  material "Leaves" (density: 0.0003 g/mm3)
+  color "#4d6a36"
+  bought
+  // by the steps, the porch corner, the back wing and out east
+  shape = import("bushes.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

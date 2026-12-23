@@ -1,0 +1,34 @@
+partdown 2
+part "Brick piers" {
+  material "Clay brick" (density: 0.0019 g/mm3)
+  color "#93503f"
+  made by "lay brick"
+  or made by cast
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // front row and the east side, set out from the front and south-east photos; the west ones are in shade there and are spaced to match
+  sketch piers_shape on xy(4 * k) {
+    s0 = rect(12.9 * k, 10.5 * k, center: [449.05 * k, -66.25 * k])
+    s1 = rect(10.6 * k, 10.5 * k, center: [6.7 * k, -66.25 * k])
+  }
+  piers = extrude(piers_shape, 25 * k)
+  sketch front_piers_shape on xy(4 * k) {
+    s0 = rect(7.1 * k, 11.5 * k, center: [358.25 * k, -64.75 * k])
+    s1 = rect(12 * k, 11.5 * k, center: [292 * k, -64.75 * k])
+    s2 = rect(12 * k, 11.5 * k, center: [124 * k, -64.75 * k])
+  }
+  front_piers = extrude(front_piers_shape, 30.4 * k)
+  sketch house_piers_shape on xy(4 * k) {
+    s0 = rect(12.6 * k, 15.8 * k, center: [449.3 * k, 9.1 * k])
+    s1 = rect(11.6 * k, 12.8 * k, center: [7.2 * k, 7.6 * k])
+  }
+  house_piers = extrude(house_piers_shape, 25.8 * k)
+  sketch joint_piers_shape on xy(4 * k) {
+    s0 = rect(8.6 * k, 24 * k, center: [451.3 * k, 160 * k])
+    s1 = rect(10.3 * k, 12.5 * k, center: [429.15 * k, 180.75 * k])
+  }
+  joint_piers = extrude(joint_piers_shape, 26.4 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

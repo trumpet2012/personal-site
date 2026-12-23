@@ -1,0 +1,18 @@
+partdown 2
+part "Dark screen in the front door" {
+  material "Fiberglass screen" (density: 0.0006 g/mm3)
+  color "#3f433e"
+  made by "weave"
+  or made by cut
+  // every number below is a picture unit; k gives its real size, set from the doors and the roof ribs
+  let k = 29.21
+
+  // two panels set in the door, turning with it
+  sketch screen_shape on xz(70.1 * k) {
+    s0 = rect(22.46 * k, 26.96 * k, center: [226.45 * k, 63.1 * k])
+    s1 = rect(22.46 * k, 33.96 * k, center: [226.45 * k, 96 * k])
+  }
+  screen = extrude(screen_shape, 0.2 * k)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

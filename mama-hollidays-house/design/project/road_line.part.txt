@@ -1,0 +1,9 @@
+partdown 2
+part "Yellow road line" {
+  material "Paint" (density: 0.0015 g/mm3)
+  color "#c9a94a"
+  bought
+  // seen in the earlier front photo and the aerial
+  shape = import("road_line.stl", unit: "inch")
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
